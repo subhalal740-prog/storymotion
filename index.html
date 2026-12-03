@@ -707,14 +707,26 @@ const hc=$('#handlesCanvas'),hg=hc.getContext('2d');let box=null;
 function layerBounds(layer){if(!layer||!layer.visible)return null;let d=layer.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800).data,minX=800,minY=800,maxX=-1,maxY=-1;for(let y=0;y<800;y++)for(let x=0;x<800;x++)if(d[(y*800+x)*4+3]>8){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}let ox=layer.ox||0,oy=layer.oy||0;return maxX<0?null:{left:minX+ox,top:minY+oy,right:maxX+1+ox,bottom:maxY+1+oy}}
 function dots(b){let offset=24,mid=(b.top+b.bottom)/2;return {del:{x:b.left-offset,y:b.top-offset},rotate:{x:b.right+offset,y:b.top-offset},size:{x:b.right+offset,y:b.bottom+offset},left:{x:b.left,y:mid},right:{x:b.right,y:mid}}}
 function drawFrame(){hg.clearRect(0,0,800,800);let layer=current();box=frameId&&layer?.id===frameId?layerBounds(layer):null;if(!box)return;let b=box,k=800/Math.max(1,can.getBoundingClientRect().width),radius=Math.max(12,Math.min(35,9*k));hg.save();hg.lineWidth=Math.max(2,1.3*k);hg.strokeStyle='#34404c';hg.setLineDash([6,4]);hg.strokeRect(b.left,b.top,b.right-b.left,b.bottom-b.top);hg.setLineDash([]);let ds=dots(b);for(let [name,p] of Object.entries(ds)){hg.beginPath();hg.fillStyle='#fff';hg.strokeStyle='#66717b';hg.arc(p.x,p.y,radius,0,Math.PI*2);hg.fill();hg.stroke();if(name==='del'||name==='rotate'||name==='size'){hg.fillStyle='#222';hg.textAlign='center';hg.textBaseline='middle';hg.font='bold '+Math.round(radius*1.35)+'px Arial';hg.fillText(name==='del'?'×':name==='rotate'?'↻':'↘',p.x,p.y)}}hg.restore()}
-function photoHit(p){for(let l of [...layers].reverse()){if(l.name!=='Photo'||!l.visible)continue;let b=layerBounds(l);if(b&&p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom)return l}return null}
+/* OISPSUI-BgDrag: a touch must land on an ACTUAL opaque pixel of the layer.
+   The bounding box alone is not enough - a cut-out's box covers big empty
+   transparent areas, and that empty area belongs to the BACKGROUND, not to
+   the cut-out. Without this, touching the red next to the artwork moved the
+   photo alone and the background never budged. */
+function layerPixelHit(l,p){
+let x=Math.floor(p.x),y=Math.floor(p.y);
+if(x<0||y<0||x>799||y>799)return false;
+try{let d=l.canvas.getContext('2d',{willReadFrequently:true}).getImageData(x,y,1,1).data;
+return d[3]>16}catch(e){return true}}
+function photoHit(p){for(let l of [...layers].reverse()){
+if(l.name!=='Photo'||!l.visible)continue;let b=layerBounds(l);
+if(b&&p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom&&layerPixelHit(l,p))return l}return null}
 function isBgLayer(l){return !!l&&(l.name==='Background'||l.name==='Background colour')}
 /* OISPSUI-BgDrag: the base Background plate owns the whole canvas, so the
    gesture is reachable even when the plate is empty */
 function bgHit(p){for(let l of [...layers].reverse()){
 if(!isBgLayer(l)||!l.visible)continue;let b=layerBounds(l);
 if(!b){if(l.fullBleed&&p.x>=0&&p.x<=800&&p.y>=0&&p.y<=800)return l;continue}
-if(p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom)return l}return null}
+if(p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom&&layerPixelHit(l,p))return l}return null}
 
 function hitHandle(p){if(!box)return null;let pts=dots(box),threshold=24*800/Math.max(can.getBoundingClientRect().width,1);for(let [name,v] of Object.entries(pts))if(Math.hypot(p.x-v.x,p.y-v.y)<threshold)return name;return null}
 function captureLayerDrag(e,p,kind){let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(g.canvas,0,0);layerDrag={id:e.pointerId,x:p.x,y:p.y,copy:c,changed:false,kind,box:{...box},baseMatrix:(current()&&current().matrix)?current().matrix.slice():null}}
