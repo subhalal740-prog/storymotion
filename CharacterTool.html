@@ -8342,12 +8342,37 @@ select{ font-size:11px !important; padding:5px 6px !important; color:#ffffff !im
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   }
+
+  /* ---------- OISPS · ORIGINAL IMAGE SIZE PRESERVATION ----------
+     Source image hamesha App.W x App.H (original pixels) me rehta hai.
+     Fit / Zoom sirf VIEW transform hai (Studio.view) — App.W/App.H kabhi
+     nahi badalte. Display transform alag data me (rigPackage().layers[].transform). */
+  function sourceAssetDataURL() {
+    try {
+      if (!App.imgData || !App.W || !App.H) return null;
+      var c = document.createElement('canvas'); c.width = App.W; c.height = App.H;
+      c.getContext('2d').putImageData(App.imgData, 0, 0);
+      return c.toDataURL('image/png');
+    } catch (e) { return null; }
+  }
+  function boneLenOf(p) {
+    try {
+      if (!p || !p.pivot) return 0;
+      var par = Layers.byId(p.parent);
+      if (!par || !par.pivot) return 0;
+      var dx = p.pivot.x - par.pivot.x, dy = p.pivot.y - par.pivot.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    } catch (e) { return 0; }
+  }
   function rigPackage() {
     const b = App.cut.bbox;
     const rot = Pose.getRotation();
     return {
       v: 2, tool: 'rig-studio-v4', savedAt: new Date().toISOString(),
       source: { w: App.W, h: App.H },
+      width: App.W, height: App.H,
+      /* OISPS · original pixels stay in the package (full resolution, never resized) */
+      assets: (function () { var d = sourceAssetDataURL(); return d ? [{ id: 'src0', w: App.W, h: App.H, image: d }] : []; })(),
       bbox: { x: b.x, y: b.y, w: b.w, h: b.h },
       order: Layers.idsInOrder(),
       pose: rot,
@@ -8366,7 +8391,13 @@ select{ font-size:11px !important; padding:5px 6px !important; color:#ffffff !im
           id: p.id, label: p.label, kind: p.kind || 'part', z: p.z,
           x: p.x, y: p.y, w: p.w, h: p.h, ox: o.x, oy: o.y,
           pivot: p.pivot ? { x: p.pivot.x, y: p.pivot.y } : null,
-          rotation: rot[p.id] || 0
+          rotation: rot[p.id] || 0,
+          /* OISPS · display transform alag data me — source pixels kabhi nahi badalte */
+          transform: { x: o.x, y: o.y, scale: 1, rot: (rot[p.id] || 0),
+                       pivot: p.pivot ? { x: p.pivot.x, y: p.pivot.y } : null,
+                       w: p.w, h: p.h, srcW: App.W, srcH: App.H },
+          bone: { length: boneLenOf(p), angle: 0 },
+          joint: { x: p.pivot ? p.pivot.x : 0, y: p.pivot ? p.pivot.y : 0, enabled: !!p.pivot }
         };
       })
     };
@@ -8375,12 +8406,15 @@ select{ font-size:11px !important; padding:5px 6px !important; color:#ffffff !im
      Wahi channel jo character cards use karte hain: PNG data-URI ko
      localStorage['hilao.charImg'] me daal ke animations.html kholte hain,
      to wahan putla isi character ka ban jata hai. Kuch server par nahi jata. */
-  function sendToAnimations(target) {
+  async function sendToAnimations(target) {
     if (!App.cut) { U.toast('Pehle character cut karo'); return; }
     try {
       const cv = compositeCanvas();
-      /* card ke liye chhoti image kaafi hai — localStorage bharne se bachao */
-      const MAXH = 420;
+      /* OISPS · ORIGINAL resolution: full-res PNG IndexedDB me (kabhi downscale nahi),
+         localStorage me sirf preview (fallback). Animation Tool full-res hi padhega. */
+      let fullRes = '';
+      try { fullRes = cv.toDataURL('image/png'); } catch (e) {}
+      const MAXH = 900;
       const k = Math.min(1, MAXH / cv.height);
       const out = document.createElement('canvas');
       out.width = Math.max(1, Math.round(cv.width * k));
@@ -8395,6 +8429,30 @@ select{ font-size:11px !important; padding:5px 6px !important; color:#ffffff !im
         return;
       }
       try { localStorage.setItem('hilao.charName', nm); } catch (e) {}
+      /* OISPS · full-resolution character IndexedDB me (original pixels, no downscale) */
+      try {
+        if (fullRes) {
+          const ck = 'char:' + Date.now() + ':' + Math.floor(Math.random() * 1e6);
+          /* AWAIT: navigation se pehle full-res likhna hi padega,
+             warna Animation Tool ko sirf preview milega. */
+          await new Promise(function (res) {
+            try {
+              const rq = indexedDB.open('StoryMotionRigTransfer', 1);
+              rq.onupgradeneeded = function () { try { rq.result.createObjectStore('transfer'); } catch (e) {} };
+              rq.onerror = function () { res(); };
+              rq.onsuccess = function () {
+                const db = rq.result;
+                try {
+                  const t = db.transaction('transfer', 'readwrite');
+                  t.objectStore('transfer').put(fullRes, ck);
+                  t.oncomplete = function () { try { localStorage.setItem('hilao.charKey', ck); } catch (e) {} db.close(); res(); };
+                  t.onerror = function () { db.close(); res(); };
+                } catch (e) { db.close(); res(); }
+              };
+            } catch (e) { res(); }
+          });
+        }
+      } catch (e) {}
       U.toast('Character Animations page par bheja');
       setTimeout(function () {
         if (target === 'actionanim') {

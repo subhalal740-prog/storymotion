@@ -558,7 +558,7 @@ h1{ font-size:20px !important; letter-spacing:-.4px !important; }
 <div class="toast" id="toast"></div>
 
 <script>
-(function () {
+(async function () {
   "use strict";
 
   /* ---------- query params (Hilao Studio se aata hai) ---------- */
@@ -566,6 +566,27 @@ h1{ font-size:20px !important; letter-spacing:-.4px !important; }
   var charName = (q.get('name') || 'My character').trim();
   var charImg  = q.get('img') || '';
   if (!charImg) { try { charImg = localStorage.getItem('hilao.charImg') || ''; } catch (e) {} }
+  /* OISPS · ORIGINAL resolution: IndexedDB ka full-res character (preview nahi) */
+  try {
+    var ck = localStorage.getItem('hilao.charKey') || '';
+    if (ck) {
+      var full = await new Promise(function (res) {
+        try {
+          var rq = indexedDB.open('StoryMotionRigTransfer', 1);
+          rq.onupgradeneeded = function () { try { rq.result.createObjectStore('transfer'); } catch (e) {} };
+          rq.onerror = function () { res(''); };
+          rq.onsuccess = function () {
+            try {
+              var g = rq.result.transaction('transfer', 'readonly').objectStore('transfer').get(ck);
+              g.onsuccess = function () { var v = g.result; res(typeof v === 'string' ? v : (v && v.image) || ''); };
+              g.onerror = function () { res(''); };
+            } catch (e) { res(''); }
+          };
+        } catch (e) { res(''); }
+      });
+      if (full) charImg = full;
+    }
+  } catch (e) {}
   var charId   = q.get('id') || '';
   document.getElementById('selName').textContent = charName;
   document.getElementById('selMeta').textContent = 'Selected · ' + (q.get('cat') || 'Desi');

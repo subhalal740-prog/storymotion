@@ -1256,10 +1256,31 @@
      me hota hai. Pehle Studio khaali khulta tha aur "Upload puppet" dabana padta tha.
      Ab URL me ?char=auto ho (ya page putla se aaya ho) to wahi character apne aap load
      ho jata hai. Upload button phir bhi kaam karta hai. */
-  (function autoPuppet() {
+  (async function autoPuppet() {
     if (q.get('char') === 'off') return;
     var src = '';
     try { src = localStorage.getItem('hilao.charImg') || ''; } catch (e) { return; }
+    /* OISPS · ORIGINAL resolution: IndexedDB ka full-res character pehle */
+    try {
+      var ck = localStorage.getItem('hilao.charKey') || '';
+      if (ck) {
+        var full = await new Promise(function (res) {
+          try {
+            var rq = indexedDB.open('StoryMotionRigTransfer', 1);
+            rq.onupgradeneeded = function () { try { rq.result.createObjectStore('transfer'); } catch (e) {} };
+            rq.onerror = function () { res(''); };
+            rq.onsuccess = function () {
+              try {
+                var g = rq.result.transaction('transfer', 'readonly').objectStore('transfer').get(ck);
+                g.onsuccess = function () { var v = g.result; res(typeof v === 'string' ? v : (v && v.image) || ''); };
+                g.onerror = function () { res(''); };
+              } catch (e) { res(''); }
+            };
+          } catch (e) { res(''); }
+        });
+        if (full) src = full;
+      }
+    } catch (e) {}
     if (!src || src.length < 200) return;
     try {
       setStatus('run', 'Putla load ho raha hai…', 4);
