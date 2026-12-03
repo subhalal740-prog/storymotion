@@ -934,10 +934,13 @@ if(fingers.size===2){stopStroke(true);if(layerDrag?.changed){if(bakeGroup())stat
 let pt=point(e),selectedHandle=mode!=='draw'&&mode!=='erase'?hitHandle(pt):null;
 if(selectedHandle){if(!writable()){e.preventDefault();return}if(selectedHandle==='del'){let l=current();if(layers.length>1){layers=layers.filter(x=>x.id!==l.id);frameId=null;selectLayer(layers[layers.length-1].id);state();hint.textContent='Photo delete ho gayi.'}e.preventDefault();return}captureLayerDrag(e,pt,selectedHandle);e.preventDefault();return}
 let hit=mode!=='draw'&&mode!=='erase'?photoHit(pt):null;if(hit){selectLayer(hit.id);frameId=hit.id;drawFrame();if(writable())captureLayerDrag(e,pt,'move');e.preventDefault();return}
-/* OISPSUI-BgDrag: finger on background -> background + all layers above it move together */
-if(mode!=='draw'&&mode!=='erase'&&mode!=='move'){
+/* OISPSUI-BgDrag: finger on background -> background + all layers above it move together.
+   The base Background plate behaves this way even while the Move tool is on,
+   because the user is dragging the backdrop, not one layer. A 'Background colour'
+   block keeps the old Move-tool behaviour (move the selected layer). */
+if(mode!=='draw'&&mode!=='erase'){
 let bg=bgHit(pt);
-if(bg){
+if(bg&&!bg.locked&&(bg.name==='Background'||mode!=='move')){
 let idx=layers.indexOf(bg);
 let members=layers.slice(idx).filter(l=>l.visible);
 if(members.length){
