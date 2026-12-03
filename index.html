@@ -713,7 +713,7 @@ function drawFrame(){hg.clearRect(0,0,800,800);let layer=current();box=frameId&&
    the cut-out. Without this, touching the red next to the artwork moved the
    photo alone and the background never budged. */
 function layerPixelHit(l,p){
-let x=Math.floor(p.x),y=Math.floor(p.y);
+let x=Math.floor(p.x-(l.ox||0)),y=Math.floor(p.y-(l.oy||0));
 if(x<0||y<0||x>799||y>799)return false;
 try{let d=l.canvas.getContext('2d',{willReadFrequently:true}).getImageData(x,y,1,1).data;
 return d[3]>16}catch(e){return true}}
