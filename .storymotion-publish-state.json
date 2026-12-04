@@ -39,7 +39,7 @@
   "sha256": "75d55d0c670194b6d3662baae9d4dac878387cd389dfad052278ecd13e44d010",
   "md5": "98db8db31f69f1dac420a84eefab78a8",
   "size": 2645132,
-  "role": "Character Tool R162 FINAL - legacy entry  [OISPS]"
+  "role": "Character Tool R162 FINAL - legacy entry  [OISPS:"
  },
  "character-tracing.html": {
   "file_id": "1e3kwYFQrgrTeR_vO_90OgFSv71_eFPn0",
@@ -95,7 +95,7 @@
   "sha256": "08515d8f8e34b3a2aa48de7eb8fbd5180a19b04d4d6cc40aca707b8d637fe1de",
   "md5": "99abe0037eb292d1e4382203a7c754e7",
   "size": 70256,
-  "role": "Animation Tool - reads the FULL-RES character from IndexedDB  [OISPS]"
+  "role": "Animation Tool - reads the FULL-RDS character from IndexedDB  [OISPS]"
  },
  "actionanim.js": {
   "file_id": "1NVxjnt3qmGWZvta1xFOpIkEhrb3g2akT",
