@@ -1,0 +1,107 @@
+{
+ "index.html": {
+  "file_id": "1belrv7HpEEDptM8ace4obf0i0RjJckam",
+  "sha256": "5f185a6f4567b38bff6b7045c37aca5c7cce088a577c5eb3d4153abf400ae514",
+  "md5": "5f55a324ced76538add862a07070dd42",
+  "size": 19391966,
+  "role": "StoryMotion permanent hub - 'Sab ek jagah'  [OISPS: original-resolution parts + payload v2 | UI: corner three-dot menu for My Parts / Rig Editor / Master Rig (open menu never covers the canvas) | UI: one-finger drag on the background moves the background AND every layer above it together (works with the Move tool active too) | UI: PIXEL-ACCURATE PICKING - a touch must land on an actual opaque pixel | UI: PIXEL-ART EDITOR - the coloured background reaches the bottom tool panel (no dead strip) and the whole editor is styled as pixel art; the Effects menu has 'Pixel art' and 'Pixel art fine' for the artwork itself - DISPLAY ONLY, the exported pixels stay untouched | UI: CUT/CROP MARKER - the dashed frame + round handles are on the canvas while the crop tools are open and survive a background drag | UI: the hint bar has a fixed height, so a drag never moves the canvas under the finger | UI: COMPACT MOBILE TOOLBAR - a tight single scrolling row on a phone (58px tall, 62px buttons, 28px icons); the desktop layout is unchanged]"
+ },
+ "start.html": {
+  "file_id": "1Yr6oU8DIL0c1R-73Q3P8i4_O07ZbLz94",
+  "sha256": "e1bf9473bf6ac5f138c481a4e8a6f7e0c24b51a34c1d3681c672e25f899ce5aa",
+  "md5": "4a3fe29bbb1e5ea41fc27e112cf13dc5",
+  "size": 1116,
+  "role": "Character Tool launcher -> rig.html"
+ },
+ "rig.html": {
+  "file_id": "10HC823jugIjCXaJs63OiVZDgNbLs6PeT",
+  "sha256": "75d55d0c670194b6d3662baae9d4dac878387cd389dfad052278ecd13e44d010",
+  "md5": "98db8db31f69f1dac420a84eefab78a8",
+  "size": 2645132,
+  "role": "Character Tool R162 FINAL  [OISPS: source asset + per-part transform/bone/joint]"
+ },
+ "rig_unlocked.html": {
+  "file_id": "10HC823jugIjCXaJs63OiVZDgNbLs6PeT",
+  "sha256": "75d55d0c670194b6d3662baae9d4dac878387cd389dfad052278ecd13e44d010",
+  "md5": "98db8db31f69f1dac420a84eefab78a8",
+  "size": 2645132,
+  "role": "Character Tool R162 FINAL - mirror  [OISPS]"
+ },
+ "CharacterTool.html": {
+  "file_id": "10HC823jugIjCXaJs63OiVZDgNbLs6PeT",
+  "sha256": "75d55d0c670194b6d3662baae9d4dac878387cd389dfad052278ecd13e44d010",
+  "md5": "98db8db31f69f1dac420a84eefab78a8",
+  "size": 2645132,
+  "role": "Character Tool R162 FINAL - legacy entry  [OISPS]"
+ },
+ "rig (1).html": {
+  "file_id": "10HC823jugIjCXaJs63OiVZDgNbLs6PeT",
+  "sha256": "75d55d0c670194b6d3662baae9d4dac878387cd389dfad052278ecd13e44d010",
+  "md5": "98db8db31f69f1dac420a84eefab78a8",
+  "size": 2645132,
+  "role": "Character Tool R162 FINAL - legacy entry  [OISPS]"
+ },
+ "character-tracing.html": {
+  "file_id": "1e3kwYFQrgrTeR_vO_90OgFSv71_eFPn0",
+  "sha256": "d63ef36cb808bb3cb616d9dc67239beeac6577adf7642ba3edbfb016e15119f6",
+  "md5": "516792ea78f7fe4a55e9d2bc51d07255",
+  "size": 746421,
+  "role": "Character Tracing / Parts Editor"
+ },
+ "scene-editor.html": {
+  "file_id": "1xGk1jSoGDhqRkjIV4GbkUNKOswoiahPa",
+  "sha256": "fd777c6c60534b10d587b1d096a9786afdd59608f3fb05b0e7e270ca659dd692",
+  "md5": "9ed95f0433fd585790b384eaa1689968",
+  "size": 4086271,
+  "role": "Scene Editor"
+ },
+ "hilao.html": {
+  "file_id": "1sDy0-50RgwEI7lq4VkFh-0s2f7ef5T2y",
+  "sha256": "06cd3d9046bec19cdaaeb835388ac2243f86e1ae9eebbf3b0c6d93b70e943087",
+  "md5": "ba2b9ee19702c2db691bffcb0966c152",
+  "size": 5790574,
+  "role": "Hilao Studio"
+ },
+ "posewalk.html": {
+  "file_id": "1mQfd16uSZcJN8yk9LVwrT53G5gzmko6f",
+  "sha256": "53ef331d242f696d46909d34497f59a640757b9d12ec40f557913123379dcb7f",
+  "md5": "501054de9860b2e5d2502f56bb1f86c2",
+  "size": 393163,
+  "role": "PoseWalk Studio"
+ },
+ "photo-rig-editor.html": {
+  "file_id": "1B_bsHBBA2Zo4sNeHLqWnjPZ-3um9JdGw",
+  "sha256": "51d923210c8b1c63c32cce09e15bec73e85fcd9516866ba3d3d22fef7c29559c",
+  "md5": "b4eaf74dfb64c4b97ce9357633f01700",
+  "size": 45079,
+  "role": "Rigging Tool - Rig Editor  [OISPS: accepts payload v2, full-res canvas, assets+transform saved]"
+ },
+ "photo-rig-editor (1).html": {
+  "file_id": "1FRiFC06IcbD-o1DUp8GxNi42bEWKIxUV",
+  "sha256": "797c88a51a9276929129ef54f86ef37ef83d9c7401cae41ee6bbc8c8affd5c92",
+  "md5": "986a60e8367bd423d24c6ff5e05d44ff",
+  "size": 45192,
+  "role": "Rigging Tool mirror  [OISPS]"
+ },
+ "photo-rig-master-test.html": {
+  "file_id": "1W10MZzKMJrbnRWHJX6k64HLyWA_pFysP",
+  "sha256": "85296e784c4b8a1b91906a5e5b0eb4bd2d7f40118989b3510deb8232dfeb42fb",
+  "md5": "0ae1595e376a379b0e6f0dcd4c5422cf",
+  "size": 1139868,
+  "role": "Master Rig editor  [OISPS]"
+ },
+ "animations.html": {
+  "file_id": "1dplYK-bxvzhYlTdofSKByTPcEaexHws7",
+  "sha256": "08515d8f8e34b3a2aa48de7eb8fbd5180a19b04d4d6cc40aca707b8d637fe1de",
+  "md5": "99abe0037eb292d1e4382203a7c754e7",
+  "size": 70256,
+  "role": "Animation Tool - reads the FULL-RES character from IndexedDB  [OISPS]"
+ },
+ "actionanim.js": {
+  "file_id": "1NVxjnt3qmGWZvta1xFOpIkEhrb3g2akT",
+  "sha256": "090d4e1af1c2573fa77485c1f583b21df62009b257de974ef51a3800966ed510",
+  "md5": "96b3f1daaca71ed08bc792174d4d5b04",
+  "size": 66995,
+  "role": "Action/Walk animation engine - reads the FULL-RES character  [OISPS]"
+ }
+}
