@@ -1,0 +1,119 @@
+name: StoryMotion Restore (Hub + Character Tool R162)
+
+# Google Drive is the SOURCE OF TRUTH for the permanent StoryMotion Pages site.
+#
+# Every 15 minutes this workflow reads the restore manifest from Drive,
+# verifies each file's SHA-256, and writes it into the repo. Any accidental
+# overwrite of index.html self-heals within 15 minutes - no token needed.
+#
+# To publish a new build:
+#   1) upload the new index.html to Drive (make it public / link-shared)
+#   2) update that file's file_id + sha256 in the manifest on Drive
+#   3) done - the site updates itself, and you can trigger it immediately
+#      with the "Run workflow" button.
+#
+# A state file (.storymotion-publish-state.json) stores file_id/sha256/size per
+# path, so a file is downloaded ONLY when its Drive file_id or size changed.
+# Steady state costs ~3 KB (the manifest) and makes no commit.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-hub.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: storymotion-restore
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pull hub + Character Tool from Google Drive
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, urllib.request
+          from pathlib import Path
+
+          MANIFEST_ID = "13A5I-9MIy6T8g60fVVe_CcHJ6sYW0_zB"
+          DL = "https://drive.usercontent.google.com/download?id={id}&export=download&confirm=t"
+          STATE = Path(".storymotion-publish-state.json")
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              return urllib.request.urlopen(req, timeout=300).read()
+
+          manifest = json.loads(get(DL.format(id=MANIFEST_ID)).decode("utf-8"))
+          state = json.loads(STATE.read_text()) if STATE.exists() else {}
+          changed, new_state = [], {}
+
+          for path, spec in manifest["files"].items():
+              prev = state.get(path, {})
+              same = (prev.get("file_id") == spec["file_id"]
+                      and prev.get("sha256") == spec["sha256"]
+                      and prev.get("size") == spec["size"])
+              target = Path(path)
+              if same and target.exists() and target.stat().st_size == spec["size"]:
+                  print("up-to-date %s" % path)
+                  new_state[path] = spec
+                  continue
+
+              data = get(DL.format(id=spec["file_id"]))
+              got = hashlib.sha256(data).hexdigest()
+              if got != spec["sha256"]:
+                  raise SystemExit("ABORT %s: sha256 %s != %s" % (path, got, spec["sha256"]))
+              if len(data) != spec["size"]:
+                  raise SystemExit("ABORT %s: size %d != %d" % (path, len(data), spec["size"]))
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
+              changed.append(path)
+              new_state[path] = spec
+              print("restored %s (%d bytes)" % (path, len(data)))
+
+          Path("/tmp/storymotion_changed.json").write_text(json.dumps(changed))
+          # the state file must land INSIDE the repo, otherwise the commit step
+          # has nothing to add and `git add` fails on the missing path
+          STATE.write_text(json.dumps(new_state, indent=1) + "\n")
+          print("changed: %s" % changed)
+          PY
+
+      - name: Stage the restored files
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          changed = json.load(open("/tmp/storymotion_changed.json"))
+          paths = list(changed)
+          state = pathlib.Path(".storymotion-publish-state.json")
+          if state.exists():
+              paths.append(".storymotion-publish-state.json")
+          # 'git add -- <p>' per path: manifest paths may contain spaces
+          for p in paths:
+              subprocess.run(["git", "add", "--", p], check=True)
+          staged = subprocess.run(["git", "diff", "--cached", "--name-only", "-z"],
+                                  capture_output=True, text=True).stdout
+          n = len([x for x in staged.split("\0") if x])
+          pathlib.Path("/tmp/storymotion_staged").write_text(str(n))
+          print("staged files: %d" % n)
+          PY
+
+      - name: Commit and push
+        run: |
+          if [ "$(cat /tmp/storymotion_staged)" = "0" ]; then
+            echo "Already up to date - nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore StoryMotion hub from Drive"
+          git push origin HEAD:main
