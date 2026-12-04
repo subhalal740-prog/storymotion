@@ -597,7 +597,7 @@ function decodeEmbedded(s){let t=atob(s),b=new Uint8Array(t.length);for(let i=0;
   <div class="wrap">
     <div class="brand"><span class="dot"></span><span class="eyebrow">STORYMOTION</span></div>
     <h1><span>Character Tracing</span></h1>
-    <p class="sub">Sirf Character Tracing / Parts Editor (My Parts Upload + Layer Control).</p>
+    <p class="sub">Sirf Character Tracing / Parts Editor (Locked BG + Layer Order + My Parts Upload).</p>
     <div class="grid" style="margin-top:20px">
       <button type="button" class="card tracing-photo-button" aria-label="Character Tracing / Parts Editor" style="width:100%;cursor:pointer">
         <svg class="tracing-photo-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2"/><path d="M3 16l4.6-4.7a2 2 0 0 1 2.9 0L16 17"/><path d="M14 15l1.6-1.6a2 2 0 0 1 2.9 0L21 16"/></svg>
@@ -614,7 +614,7 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
 <div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp1</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp2</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -704,7 +704,7 @@ function setProjectBounds(b){projectBounds={...b};let f=$('#canvasFrame');f.styl
 function newLayer(name){let c=document.createElement('canvas');c.width=c.height=800;let l={id:++nextId,name,visible:true,locked:false,canvas:c,pixArt:null};layers.push(l);selectLayer(l.id);return l}
 function selectLayer(id){activeId=id;let l=layers.find(l=>l.id===id);g=l?l.canvas.getContext('2d',{willReadFrequently:true}):null;if(frameId!==id)frameId=null;renderList();drawFrame();if(toolFrameOn&&!syncingFrame)syncToolFrame()}
 function current(){return layers.find(l=>l.id===activeId)}
-function writable(){let l=current();if(!l||l.locked){hint.textContent='Layer locked hai. Pehle unlock karein.';return false}return true}
+function writable(){let l=current();if(!l)return false;if(isBaseBg(l)){hint.textContent='Background Layer 0 par locked hai — ye move nahi hoga.';return false}if(l.locked){hint.textContent='Layer locked hai. Pehle unlock karein.';return false}return true}
 /* OISPSUI-BgDrag: layers carry a live ox/oy offset while a background group
    drag is running, so the drag preview never touches the saved pixels */
 function render(){display.clearRect(0,0,800,800);
@@ -806,20 +806,8 @@ function captureLayerDrag(e,p,kind){let c=document.createElement('canvas');c.wid
    During the drag the translation is only a render offset (fast, lossless);
    bakeGroup() bakes it into the pixels and the OISPS matrix on release. */
 let groupLive=false;
-function captureGroupDrag(e,pt,members){
-layerDrag={id:e.pointerId,x:pt.x,y:pt.y,changed:false,kind:'group',members,box:null,ox:0,oy:0,cancel:false}
-groupLive=true;
-}
-function alterGroup(pt){
-let a=layerDrag,dx=Math.round(pt.x-a.x),dy=Math.round(pt.y-a.y);
-if(!a.changed&&Math.hypot(dx,dy)<4)return;
-if(dx===a.ox&&dy===a.oy)return;
-if(!a.changed)hint.textContent='Background aur uske upar ki layers ek saath move ho rahi hain.';
-a.ox=dx;a.oy=dy;
-for(let l of a.members){l.ox=dx;l.oy=dy}
-a.changed=true;
-render()
-}
+function captureGroupDrag(){groupLive=false}
+function alterGroup(){}
 function bakeGroup(){
 let a=layerDrag;if(!a||a.kind!=='group')return true;
 let dx=a.ox||0,dy=a.oy||0;
@@ -842,8 +830,44 @@ return true}
 function alterLayer(pt){let a=layerDrag,b=a.box;g.clearRect(0,0,800,800);g.save();let op=null;if(a.kind==='move'){g.drawImage(a.copy,pt.x-a.x,pt.y-a.y);op=[1,0,0,1,pt.x-a.x,pt.y-a.y]}else if(a.kind==='rotate'){let cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2,angle=Math.atan2(pt.y-cy,pt.x-cx)-Math.atan2(a.y-cy,a.x-cx);g.translate(cx,cy);g.rotate(angle);g.translate(-cx,-cy);g.drawImage(a.copy,0,0);let co=Math.cos(angle),si=Math.sin(angle);op=[co,si,-si,co,cx-co*cx+si*cy,cy-si*cx-co*cy]}else{let width=Math.max(1,b.right-b.left),anchor=a.kind==='left'?b.right:b.left,scale=a.kind==='left'?(b.right-pt.x)/width:(pt.x-b.left)/width;scale=Math.max(.1,Math.min(5,scale));let sy=a.kind==='size'?scale:1;g.translate(anchor,a.kind==='size'?b.top:0);g.scale(scale,sy);g.translate(-anchor,a.kind==='size'?-b.top:0);g.drawImage(a.copy,0,0);let ay=a.kind==='size'?b.top:0;op=[scale,0,0,sy,anchor-scale*anchor,ay-sy*ay]}g.restore();let lay=current();if(lay&&op&&a.baseMatrix){lay.matrix=oispsMul(op,a.baseMatrix)}a.changed=true;render()}
 const eyeIcon='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>',closedIcon='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M2 12s3.5-6 10-6c4.5 0 7.5 3 9.2 5.2M19 16.5c-2 1-4.3 1.5-7 1.5-6.5 0-10-6-10-6"/></svg>',lockIcon='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>',unlockIcon='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3"/></svg>';
 function isBaseBg(l){return !!l&&(l.name==='Background'||!!l.fullBleed)}
-function partMinIndex(l){if(!l||isBaseBg(l))return 0;let idx=0;if(isBgLayer(l)){while(idx<layers.length&&isBaseBg(layers[idx]))idx++}else{while(idx<layers.length&&isBgLayer(layers[idx]))idx++}return idx}
-function layerDisplayName(l){if(!l)return '';if(l.name!=='Photo')return l.name;let photos=layers.filter(x=>x.name==='Photo').sort((a,b)=>a.id-b.id);return photos.length<=1?'Photo':'Photo '+(photos.indexOf(l)+1)}
+function enforceBgBottom(){
+  let base=[],bgCol=[],rest=[];
+  for(let l of layers){
+    if(isBaseBg(l)){l.locked=true;l.ox=0;l.oy=0;base.push(l)}
+    else if(l.name==='Background colour'){bgCol.push(l)}
+    else{rest.push(l)}
+  }
+  layers=base.concat(bgCol,rest);
+}
+function partMinIndex(l){
+  enforceBgBottom();
+  if(!l||isBaseBg(l))return 0;
+  let idx=0;
+  if(l.name==='Background colour'){while(idx<layers.length&&isBaseBg(layers[idx]))idx++;return Math.max(1,idx)}
+  while(idx<layers.length&&isBgLayer(layers[idx]))idx++;
+  return Math.max(1,idx);
+}
+function layerDisplayName(l){
+  if(!l)return '';
+  if(l.partLabel)return l.partLabel;
+  if(l.name!=='Photo')return l.name;
+  let photos=layers.filter(x=>x.name==='Photo'&&!x.partLabel).sort((a,b)=>a.id-b.id);
+  return photos.length<=1?'Photo':'Photo '+(photos.indexOf(l)+1);
+}
+function layerPosHint(l){
+  if(!l)return '';
+  if(isBaseBg(l))return 'Background (Layer 0) hamesha sabse peeche aur locked rehta hai.';
+  let i=layers.indexOf(l),minIdx=partMinIndex(l),topIdx=layers.length-1,label=layerDisplayName(l);
+  if(topIdx>minIdx&&i>=minIdx&&i<topIdx){
+    let low=label.toLowerCase();
+    let baseMsg=/leg|pant|tang|head|face|torso|traso/.test(low)
+      ?(label+' Beech Me Hai - Upar wale part ke peeche, Background ke upar')
+      :'Haath Beech Me Hai - Traso ke peeche, Background ke upar';
+    return l.locked?(baseMsg+' (Locked)'):baseMsg;
+  }
+  if(topIdx>minIdx&&i===topIdx)return label+' Sabse Upar Hai (Background ke upar)';
+  return label+' selected (Background ke upar)';
+}
 function selectedPart(){if(!frameId)return null;let l=current();if(!l||l.id!==frameId||isBaseBg(l)||!l.visible)return null;return l}
 function syncSelectionBar(){
   let bar=$('#selectionBar');if(!bar)return;
@@ -883,9 +907,9 @@ function renderList(){
     let title=document.createElement('span');
     title.textContent=label;
     select.append(thumb,title);
-    if(isBaseBg(l)){let tag=document.createElement('small');tag.className='layer-bg-badge';tag.textContent='BG';select.append(tag)}
+    if(isBaseBg(l)){let lt=document.createElement('span');lt.className='layer-lock-tag';lt.setAttribute('aria-label','Background Locked');lt.innerHTML=lockIcon;let tag=document.createElement('small');tag.className='layer-bg-badge';tag.textContent='BG';select.append(lt,tag)}
     else if(l.locked){let lt=document.createElement('span');lt.className='layer-lock-tag';lt.setAttribute('aria-label','Locked');lt.innerHTML=lockIcon;select.append(lt)}
-    select.onclick=()=>{syncingFrame=true;selectLayer(l.id);syncingFrame=false;frameId=isBaseBg(l)?null:(l.visible?l.id:null);drawFrame();hint.textContent=label+' selected'};
+    select.onclick=()=>{syncingFrame=true;selectLayer(l.id);syncingFrame=false;frameId=isBaseBg(l)?null:(l.visible?l.id:null);drawFrame();hint.textContent=layerPosHint(l)};
     let vis=document.createElement('button');
     vis.type='button';
     vis.innerHTML=l.visible?eyeIcon:closedIcon;
@@ -896,12 +920,12 @@ function renderList(){
   }
   syncSelectionBar();
 }
-$('#layerBack').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l),minIdx=partMinIndex(l);if(i<=minIdx)return;layers.splice(i,1);layers.splice(minIdx,0,l);frameId=l.id;state();hint.textContent=layerDisplayName(l)+' sabse peeche chala gaya.'};
-$('#layerFront').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0||i>=layers.length-1)return;layers.splice(i,1);layers.push(l);frameId=l.id;state();hint.textContent=layerDisplayName(l)+' sabse aage aa gaya.'};
-$('#layerUp').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0||i>=layers.length-1)return;[layers[i],layers[i+1]]=[layers[i+1],layers[i]];frameId=l.id;state();hint.textContent=layerDisplayName(l)+' 1 layer aage aa gaya.'};
-$('#layerDown').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l),minIdx=partMinIndex(l);if(i<=minIdx)return;[layers[i],layers[i-1]]=[layers[i-1],layers[i]];frameId=l.id;state();hint.textContent=layerDisplayName(l)+' 1 layer peeche chala gaya.'};
-$('#layerLock').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;l.locked=!l.locked;frameId=l.id;state();hint.textContent=layerDisplayName(l)+(l.locked?' lock ho gaya.':' unlock ho gaya.')};
-$('#layerDuplicate').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0)return;let copy={id:++nextId,name:l.name,visible:true,locked:false,canvas:cloneCanvas(l.canvas),bgFill:l.bgFill||null,fullBleed:false,pixArt:l.pixArt||null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null};layers.splice(i+1,0,copy);selectLayer(copy.id);frameId=copy.id;state();hint.textContent=layerDisplayName(copy)+' duplicate ho gayi.'};
+$('#layerBack').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l),minIdx=partMinIndex(l);if(i<=minIdx){hint.textContent=layerPosHint(l);return}layers.splice(i,1);layers.splice(minIdx,0,l);enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
+$('#layerFront').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0||i>=layers.length-1)return;layers.splice(i,1);layers.push(l);enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
+$('#layerUp').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0||i>=layers.length-1)return;[layers[i],layers[i+1]]=[layers[i+1],layers[i]];enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
+$('#layerDown').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l),minIdx=partMinIndex(l);if(i<=minIdx){hint.textContent=layerPosHint(l);return}[layers[i],layers[i-1]]=[layers[i-1],layers[i]];enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
+$('#layerLock').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l||isBaseBg(l))return;l.locked=!l.locked;frameId=l.id;state();hint.textContent=layerDisplayName(l)+(l.locked?' lock ho gaya.':' unlock ho gaya.')};
+$('#layerDuplicate').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0)return;let copy={id:++nextId,name:l.name,visible:true,locked:false,canvas:cloneCanvas(l.canvas),bgFill:l.bgFill||null,fullBleed:false,pixArt:l.pixArt||null,partLabel:l.partLabel?(l.partLabel+' 2'):null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null};layers.splice(i+1,0,copy);selectLayer(copy.id);frameId=copy.id;state();hint.textContent=layerDisplayName(copy)+' duplicate ho gayi.'};
 $('#layerDelete').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l||l.locked||layers.length<2)return;let nm=layerDisplayName(l);layers=layers.filter(x=>x.id!==l.id);frameId=null;syncingFrame=true;selectLayer(layers[layers.length-1].id);syncingFrame=false;state();hint.textContent=nm+' delete ho gayi.'};
 function cloneCanvas(source){let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(source,0,0);return c}
 // Added inside the photo editor closure; open a separate tab so the photo editor session stays intact.
@@ -927,7 +951,8 @@ function cleanPartFileName(fileName,fallbackIdx){
 }
 function addPartToCanvas(part){
   let cut=partImage(part);
-  newLayer('Photo');
+  let nl=newLayer('Photo');
+  nl.partLabel=part.name||null;
   g.drawImage(cut,0,0);
   if(part.uploadedImg){
     let ui=part.uploadedImg;
@@ -1043,11 +1068,11 @@ if($('#partsUploadInput')){$('#partsUploadInput').onchange=async e=>{
   }
 }}
 $('#partsOpen').onclick=()=>{let el=$('#partsPanel');el.hidden=!el.hidden;$('#partsOpen').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden){$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');renderParts()}};$('#partsClose').onclick=()=>{$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false')};
-function snapshot(){return {activeId,bounds:{...projectBounds},parts:parts.slice(),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
-function restore(v){parts=(v.parts||[]).slice();renderParts();setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});selectLayer(v.activeId);render();buttons()}
-function state(){history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons()}
-window.__LDEBUG=()=>({pos,parts:parts.map(p=>({id:p.id,name:p.name})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
-function init(colorValue){stageChoice=colorValue||'';parts=[];nextPartId=0;$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');renderParts();setProjectBounds({x:0,y:0,w:800,h:800});resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=colorValue;g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
+function snapshot(){return {activeId,bounds:{...projectBounds},parts:parts.slice(),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
+function restore(v){parts=(v.parts||[]).slice();renderParts();setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);render();buttons()}
+function state(){enforceBgBottom();history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons()}
+window.__LDEBUG=()=>({pos,parts:parts.map(p=>({id:p.id,name:p.name})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
+function init(colorValue){stageChoice=colorValue||'';parts=[];nextPartId=0;$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');renderParts();setProjectBounds({x:0,y:0,w:800,h:800});resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=colorValue;g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
 document.querySelectorAll('#backgroundScreen .color-choice').forEach(b=>b.addEventListener('click',()=>{editorOrigin='background';init(b.dataset.color)}));
 const recentPhotos=[];
 function drawRecent(){grid.replaceChildren();for(const entry of recentPhotos){const button=document.createElement('button'),img=document.createElement('img');button.type='button';button.setAttribute('aria-label','Photo editor mein kholein: '+entry.file.name);img.src=entry.url;img.alt=entry.file.name;button.appendChild(img);button.onclick=()=>openGalleryPhoto(entry.file,false);grid.appendChild(button)}$('#galleryNote').textContent=recentPhotos.length?'Aapki chuni hui photos · Sirf is session mein. Dobara kholne par original photo khulegi.':'Tracing ke liye character ki photo chunein.'}
@@ -1222,28 +1247,12 @@ can.addEventListener('pointerdown',e=>{if(fingers.size>=2)return;fingers.set(e.p
 if(fingers.size===2){stopStroke(true);if(layerDrag?.changed){if(bakeGroup())state();syncToolFrame();}layerDrag=null;pan=null;let d=distance();if(d>=8){let pm=pinchMid();pinch={distance:d,scale:viewScale,mid:pm,panX,panY};}gestureBlocked=false;e.preventDefault();return}
 let pt=point(e),selectedHandle=mode!=='draw'&&mode!=='erase'?hitHandle(pt):null;
 if(selectedHandle){if(!writable()){e.preventDefault();return}if(selectedHandle==='del'){let l=current();if(layers.length>1){layers=layers.filter(x=>x.id!==l.id);frameId=null;syncingFrame=true;selectLayer(layers[layers.length-1].id);syncingFrame=false;state();hint.textContent='Photo delete ho gayi.'}e.preventDefault();return}captureLayerDrag(e,pt,selectedHandle);e.preventDefault();return}
-let hit=mode!=='draw'&&mode!=='erase'?photoHit(pt):null;if(hit){selectLayer(hit.id);frameId=hit.id;drawFrame();pt=point(e);if(writable())captureLayerDrag(e,pt,'move');e.preventDefault();return}
-/* OISPSUI-BgDrag: finger on background -> background + all layers above it move together.
-   The base Background plate behaves this way even while the Move tool is on,
-   because the user is dragging the backdrop, not one layer. A 'Background colour'
-   block keeps the old Move-tool behaviour (move the selected layer). */
-if(mode!=='draw'&&mode!=='erase'){
-let bg=bgHit(pt);
-if(bg&&!bg.locked&&(bg.name==='Background'||mode!=='move')){
-let idx=layers.indexOf(bg);
-let members=layers.slice(idx).filter(l=>l.visible);
-if(members.length){
-/* OISPSUI-CropMark: the marker stays on the layer that is actually moving - the frame
-   follows the artwork instead of blinking out of existence. */
-if(frameId&&!members.some(l=>l.id===frameId))frameId=null;
-drawFrame();
-/* OISPSUI-StableLayout: write the hint first, then read the start point again - the
-   bottom panel has just changed its height, so the canvas has moved
-   and the finger would otherwise be measured against the old spot. */
-pt=point(e);
-captureGroupDrag(e,pt,members);
-e.preventDefault();return}
-}
+let hit=mode!=='draw'&&mode!=='erase'?photoHit(pt):null;if(hit){selectLayer(hit.id);frameId=hit.id;drawFrame();hint.textContent=layerPosHint(hit);pt=point(e);if(writable())captureLayerDrag(e,pt,'move');e.preventDefault();return}
+/* Background hamesha Layer 0 par locked rehta hai — khali BG touch se sirf deselect / view pan hota hai, BG kabhi move nahi hota */
+if(mode!=='draw'&&mode!=='erase'&&mode!=='move'){
+  if(frameId&&!toolFrameOn){frameId=null;drawFrame();hint.textContent='';}
+  if(viewScale>1.02){pan={id:e.pointerId,x:e.clientX,y:e.clientY,startX:panX,startY:panY}}
+  e.preventDefault();return;
 }
 
 if(frameId&&mode!=='draw'&&mode!=='erase'){if(!toolFrameOn)frameId=null;drawFrame();pan={id:e.pointerId,x:e.clientX,y:e.clientY,startX:panX,startY:panY};e.preventDefault();return}
@@ -1256,7 +1265,7 @@ showView();hint.textContent='Zoom: '+Math.round(viewScale*100)+'% · Fit → Res
 if(gestureBlocked)return;if(layerDrag&&layerDrag.id===e.pointerId){let pt=point(e);if(layerDrag.kind==='group')alterGroup(pt);else alterLayer(pt)}else if(drawing){let p=point(e);g.lineTo(p.x,p.y);g.stroke();changed=true;render()}else if(pan&&pan.id===e.pointerId){panX=pan.startX+e.clientX-pan.x;panY=pan.startY+e.clientY-pan.y;showView()}e.preventDefault()});
 function end(e){if(!fingers.has(e.pointerId))return;let hadPinch=!!pinch;fingers.delete(e.pointerId);if(hadPinch){pinch=null;pan=null;gestureBlocked=true}else if(drawing&&!gestureBlocked){if(!changed){let p=point(e);g.lineTo(p.x+.01,p.y+.01);g.stroke();changed=true}stopStroke(true)}if(!fingers.size){let bgTap=!!(layerDrag&&layerDrag.kind==='group'&&!layerDrag.changed&&!layerDrag.cancel&&!gestureBlocked);if(layerDrag?.changed){if(bakeGroup())state();}layerDrag=null;pan=null;pinch=null;gestureBlocked=false;if(bgTap){if(frameId){frameId=null;drawFrame();hint.textContent=''}}else{syncToolFrame()}}}
 can.addEventListener('pointerup',end);can.addEventListener('pointercancel',e=>{stopStroke(false);if(layerDrag&&layerDrag.kind==='group')layerDrag.cancel=true;end(e)});
-$('#addMediaClose').onclick=()=>{$('#addMediaScreen').hidden=true};$('#addChoosePhoto').onclick=()=>$('#overlayFile').click();$('#addFolders').onclick=()=>$('#overlayFile').click();$('#addBackgrounds').onclick=()=>{$('#addBackgroundScreen').hidden=false};$('#addBackgroundBack').onclick=()=>{$('#addBackgroundScreen').hidden=true};document.querySelectorAll('.add-color-choice').forEach(btn=>btn.onclick=()=>{stageChoice=btn.dataset.addColor;newLayer('Background colour');g.save();g.fillStyle=btn.dataset.addColor;g.fillRect(100,100,600,600);g.restore();frameId=current().id;state();$('#addBackgroundScreen').hidden=true;$('#addMediaScreen').hidden=true;hint.textContent='Colour background beech mein add ho gaya.'});
+$('#addMediaClose').onclick=()=>{$('#addMediaScreen').hidden=true};$('#addChoosePhoto').onclick=()=>$('#overlayFile').click();$('#addFolders').onclick=()=>$('#overlayFile').click();$('#addBackgrounds').onclick=()=>{$('#addBackgroundScreen').hidden=false};$('#addBackgroundBack').onclick=()=>{$('#addBackgroundScreen').hidden=true};document.querySelectorAll('.add-color-choice').forEach(btn=>btn.onclick=()=>{stageChoice=btn.dataset.addColor;newLayer('Background colour');g.save();g.fillStyle=btn.dataset.addColor;g.fillRect(100,100,600,600);g.restore();enforceBgBottom();frameId=current().id;state();$('#addBackgroundScreen').hidden=true;$('#addMediaScreen').hidden=true;hint.textContent='Colour background beech mein add ho gaya.'});
 $('#overlayFile').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return;let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();let scale=Math.min(600/im.naturalWidth,600/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;newLayer('Photo');g.drawImage(im,(800-w)/2,(800-h)/2,w,h);frameId=current().id;state();$('#addMediaScreen').hidden=true;hint.textContent='Photo beech mein add ho gayi.'}catch(err){hint.textContent='Photo nahi khuli. Dusri file chunein.'}finally{URL.revokeObjectURL(url)}};
 })();
 </script>
