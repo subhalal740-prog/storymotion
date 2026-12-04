@@ -1,10 +1,10 @@
 {
  "index.html": {
-  "file_id": "1belrv7HpEEDptM8ace4obf0i0RjJckam",
-  "sha256": "5f185a6f4567b38bff6b7045c37aca5c7cce088a577c5eb3d4153abf400ae514",
-  "md5": "5f55a324ced76538add862a07070dd42",
-  "size": 19391966,
-  "role": "StoryMotion permanent hub - 'Sab ek jagah'  [OISPS: original-resolution parts + payload v2 | UI: corner three-dot menu for My Parts / Rig Editor / Master Rig (open menu never covers the canvas) | UI: one-finger drag on the background moves the background AND every layer above it together (works with the Move tool active too) | UI: PIXEL-ACCURATE PICKING - a touch must land on an actual opaque pixel | UI: PIXEL-ART EDITOR - the coloured background reaches the bottom tool panel (no dead strip) and the whole editor is styled as pixel art; the Effects menu has 'Pixel art' and 'Pixel art fine' for the artwork itself - DISPLAY ONLY, the exported pixels stay untouched | UI: CUT/CROP MARKER - the dashed frame + round handles are on the canvas while the crop tools are open and survive a background drag | UI: the hint bar has a fixed height, so a drag never moves the canvas under the finger | UI: COMPACT MOBILE TOOLBAR - a tight single scrolling row on a phone (58px tall, 62px buttons, 28px icons); the desktop layout is unchanged]"
+  "file_id": "13pPsJ6BB1dIxwfkHEE6t2em3gRaP9D4l",
+  "sha256": "6a6ef9a1bb95b2acb0afd7d2ce8b5896aa213c9704f8d742570c4b85ea71b173",
+  "md5": "79d3ee39da6944ddc3e9a4d769c2dda8",
+  "size": 19392347,
+  "role": "StoryMotion permanent hub - 'Sab ek jagah'  [OISPS: original-resolution parts + payload v2 | UI: corner three-dot menu for My Parts / Rig Editor / Master Rig | UI: one-finger drag on the background moves the background AND every layer above it | UI: PIXEL-ACCURATE PICKING - a touch must land on an actual opaque pixel | UI: PIXEL-ART EDITOR - the coloured background reaches the bottom tool panel | UI: CUT/CROP MARKER - the dashed frame + round handles are on the canvas | UI: the hint bar has a fixed height, so a drag never moves the canvas under the finger | UI: COMPACT MOBILE TOOLBAR - a tight single scrolling row on a phone (58px tall, 62px buttons, 28px icons); the desktop layout is unchanged | UI: BUILD STAMP - the dock prints the build id | UI: the '18-Part Character \u0912\u094b\u0932\u0947\u0902' button is removed from the Choose media screen]"
  },
  "start.html": {
   "file_id": "1Yr6oU8DIL0c1R-73Q3P8i4_O07ZbLz94",
@@ -103,5 +103,12 @@
   "md5": "96b3f1daaca71ed08bc792174d4d5b04",
   "size": 66995,
   "role": "Action/Walk animation engine - reads the FULL-RES character  [OISPS]"
+ },
+ "StoryMotion-Editor-Gallery-TEST.html": {
+  "file_id": "16nQxNQO90F1HdMDZlymKT5weV5AaHQh6",
+  "sha256": "beae394ba124ff1a76ea742b5f811c027245c2e57c38dd5268c1c52342dc799c",
+  "md5": "71ede0791433fdefe673fadaf1049a90",
+  "size": 19313002,
+  "role": "StoryMotion editor - gallery/test entry point (a second editor page on the same site) [UI: COMPACT MOBILE TOOLBAR - the same 58px/62px/28px compact row | UI: BUILD STAMP - the dock prints the build id]"
  }
 }
