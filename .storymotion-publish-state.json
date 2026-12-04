@@ -1,10 +1,10 @@
 {
  "index.html": {
-  "file_id": "13pPsJ6BB1dIxwfkHEE6t2em3gRaP9D4l",
-  "sha256": "6a6ef9a1bb95b2acb0afd7d2ce8b5896aa213c9704f8d742570c4b85ea71b173",
-  "md5": "79d3ee39da6944ddc3e9a4d769c2dda8",
-  "size": 19392347,
-  "role": "StoryMotion permanent hub - 'Sab ek jagah'  [OISPS: original-resolution parts + payload v2 | UI: corner three-dot menu for My Parts / Rig Editor / Master Rig | UI: one-finger drag on the background moves the background AND every layer above it | UI: PIXEL-ACCURATE PICKING - a touch must land on an actual opaque pixel | UI: PIXEL-ART EDITOR - the coloured background reaches the bottom tool panel | UI: CUT/CROP MARKER - the dashed frame + round handles are on the canvas | UI: the hint bar has a fixed height, so a drag never moves the canvas under the finger | UI: COMPACT MOBILE TOOLBAR - a tight single scrolling row on a phone (58px tall, 62px buttons, 28px icons); the desktop layout is unchanged | UI: BUILD STAMP - the dock prints the build id | UI: the '18-Part Character \u0912\u094b\u0932\u0947\u0902' button is removed from the Choose media screen]"
+  "file_id": "1iV8OSfbMirtLY9EeaEAcGpnU7hPgT8d7",
+  "sha256": "8bca258b0355175a5cb27bfdf37ce7411a1085ca1df168cf6bdf929d749b25ea",
+  "md5": "8992cb374a7b5ca3017bbf186e1b22db",
+  "size": 19392925,
+  "role": "StoryMotion permanent hub - 'Sab ek jagah'  [OISPS: original-resolution parts + payload v2 | UI: corner three-dot menu for My Parts / Rig Editor / Master Rig | UI: one-finger drag on the background moves the background AND every layer above it | UI: PIXEL-ACCURATE PICKING - a touch must land on an actual opaque pixel | UI: PIXEL-ART EDITOR - the coloured background reaches the bottom tool panel | UI: CUT/CROP MARKER - the dashed frame + round handles are on the canvas | UI: the hint bar has a fixed height, so a drag never moves the canvas under the finger | UI: COMPACT MOBILE TOOLBAR - a tight single scrolling row on a phone (58px tall, 62px buttons, 28px icons); the desktop layout is unchanged | UI: BUILD STAMP - the dock prints the build id | UI: the '18-Part Character \u0912\u094b\u0932\u0947\u0902' button is removed from the Choose media screen] | UI: COMPACT EDITOR PANEL - the status hint floats over the stage instead of taking a row, so the bottom panel is just the toolbar"
  },
  "start.html": {
   "file_id": "1Yr6oU8DIL0c1R-73Q3P8i4_O07ZbLz94",
@@ -105,10 +105,10 @@
   "role": "Action/Walk animation engine - reads the FULL-RES character  [OISPS]"
  },
  "StoryMotion-Editor-Gallery-TEST.html": {
-  "file_id": "16nQxNQO90F1HdMDZlymKT5weV5AaHQh6",
-  "sha256": "beae394ba124ff1a76ea742b5f811c027245c2e57c38dd5268c1c52342dc799c",
-  "md5": "71ede0791433fdefe673fadaf1049a90",
-  "size": 19313002,
-  "role": "StoryMotion editor - gallery/test entry point (a second editor page on the same site) [UI: COMPACT MOBILE TOOLBAR - the same 58px/62px/28px compact row | UI: BUILD STAMP - the dock prints the build id]"
+  "file_id": "1bquodqs2Ox32TAj0sRkeo6V-YbJkLhqT",
+  "sha256": "d273acd0dc4f8810961d0a1e96fa888f3b87eb3013503d816de088c684c4e996",
+  "md5": "d5f3a51a9f24a3ea5169ab680d2147ee",
+  "size": 19313643,
+  "role": "StoryMotion editor - gallery/test entry point (a second editor page on the same site) [UI: COMPACT MOBILE TOOLBAR - the same 58px/62px/28px compact row | UI: BUILD STAMP - the dock prints the build id] | UI: COMPACT EDITOR PANEL - the status hint floats over the stage instead of taking a row, so the bottom panel is just the toolbar"
  }
 }
