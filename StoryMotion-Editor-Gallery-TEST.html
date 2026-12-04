@@ -614,7 +614,7 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
 <div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp2</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp3</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -943,6 +943,188 @@ $('#openPhotoRig').onclick=async()=>{
 };
 
 function partImage(part){let c=cloneCanvas(part.source),q=c.getContext('2d');q.globalCompositeOperation='destination-in';q.drawImage(part.mask,0,0);q.globalCompositeOperation='source-over';return c}
+function partThumbUrl(part){
+  if(part._thumb)return part._thumb;
+  let cut=partImage(part),bb=layerBounds({canvas:cut,visible:true}),thumb=document.createElement('canvas');
+  thumb.width=thumb.height=72;
+  if(bb){let w=bb.right-bb.left,h=bb.bottom-bb.top,scale=Math.min(64/w,64/h);thumb.getContext('2d').drawImage(cut,bb.left,bb.top,w,h,(72-w*scale)/2,(72-h*scale)/2,w*scale,h*scale)}
+  part._thumb=thumb.toDataURL('image/png');
+  return part._thumb;
+}
+/* OISPSUI-PersistentParts: keep My Parts saved permanently in IndexedDB until user taps Delete */
+const PARTS_DB_NAME='StoryMotionMyPartsDB',PARTS_DB_VER=1,PARTS_STORE='parts',PARTS_MAX_ORIG=2500000;
+let partsLoaded=false,partsLoadPromise=null,partsDbOk=true,partsDbErr=false,partsOrderSeq=0,partsPersistAsked=false;
+const partsTabId=(Math.random().toString(36).slice(2)+Date.now().toString(36));
+let partsBC=null;
+try{if(typeof BroadcastChannel!=='undefined'){partsBC=new BroadcastChannel('storymotion-my-parts-v1');partsBC.onmessage=e=>{if(e&&e.data&&e.data.from!==partsTabId)reloadPartsFromDB()}}}catch(e){}
+function notifyPartsChanged(){try{if(partsBC)partsBC.postMessage({from:partsTabId,t:Date.now()})}catch(e){}}
+function canvasToPngBlob(c){
+  return new Promise((resolve,reject)=>{
+    if(c.toBlob){c.toBlob(b=>b?resolve(b):reject(Error('PNG encode failed')),'image/png');return}
+    try{let du=c.toDataURL('image/png'),bin=atob(du.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);resolve(new Blob([u],{type:'image/png'}))}catch(e){reject(e)}
+  });
+}
+async function blobToImage(blob){
+  let url=URL.createObjectURL(blob);
+  try{let im=new Image();im.src=url;await im.decode();return im}
+  finally{URL.revokeObjectURL(url)}
+}
+function openPartsDB(){
+  if(!partsPersistAsked){partsPersistAsked=true;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
+  return new Promise((resolve,reject)=>{
+    if(typeof indexedDB==='undefined'){reject(Error('IndexedDB unavailable'));return}
+    let req=indexedDB.open(PARTS_DB_NAME,PARTS_DB_VER);
+    req.onupgradeneeded=()=>{let db=req.result;if(!db.objectStoreNames.contains(PARTS_STORE))db.createObjectStore(PARTS_STORE,{keyPath:'id'})};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||Error('DB open failed'));
+    req.onblocked=()=>reject(Error('DB blocked'));
+  });
+}
+async function savePartToDB(part){
+  try{
+    let [sourceBlob,maskBlob]=await Promise.all([canvasToPngBlob(part.source),canvasToPngBlob(part.mask)]);
+    let rec={
+      id:part.id,
+      name:part.name,
+      order:typeof part.order==='number'?part.order:part.id,
+      sourceBlob,
+      maskBlob,
+      maskEdited:!!part.maskEdited,
+      origBlob:(part._origBlob&&!part.maskEdited&&part._origBlob.size<=PARTS_MAX_ORIG)?part._origBlob:null,
+      origMeta:(part.uploadedImg&&!part.maskEdited)?{naturalW:part.uploadedImg.naturalW,naturalH:part.uploadedImg.naturalH,scale:part.uploadedImg.scale,dx:part.uploadedImg.dx,dy:part.uploadedImg.dy}:null,
+      savedAt:Date.now()
+    };
+    let db=await openPartsDB();
+    try{
+      await new Promise((resolve,reject)=>{
+        let tx=db.transaction(PARTS_STORE,'readwrite');
+        tx.objectStore(PARTS_STORE).put(rec);
+        tx.oncomplete=resolve;
+        tx.onerror=()=>reject(tx.error);
+        tx.onabort=()=>reject(tx.error||Error('Save aborted'));
+      });
+    }finally{db.close()}
+    partsDbOk=true;partsDbErr=false;
+    notifyPartsChanged();
+    return true;
+  }catch(e){
+    partsDbOk=false;partsDbErr=true;
+    return false;
+  }
+}
+async function renamePartInDB(id,newName){
+  try{
+    let db=await openPartsDB();
+    try{
+      await new Promise((resolve,reject)=>{
+        let tx=db.transaction(PARTS_STORE,'readwrite'),st=tx.objectStore(PARTS_STORE);
+        let gr=st.get(id);
+        gr.onsuccess=()=>{let r=gr.result;if(r){r.name=newName;r.savedAt=Date.now();st.put(r)}};
+        tx.oncomplete=resolve;
+        tx.onerror=()=>reject(tx.error);
+        tx.onabort=()=>reject(tx.error||Error('Rename aborted'));
+      });
+    }finally{db.close()}
+    notifyPartsChanged();
+    return true;
+  }catch(e){return false}
+}
+async function deletePartFromDB(id){
+  try{
+    let db=await openPartsDB();
+    try{
+      await new Promise((resolve,reject)=>{
+        let tx=db.transaction(PARTS_STORE,'readwrite');
+        tx.objectStore(PARTS_STORE).delete(id);
+        tx.oncomplete=resolve;
+        tx.onerror=()=>reject(tx.error);
+        tx.onabort=()=>reject(tx.error||Error('Delete aborted'));
+      });
+    }finally{db.close()}
+    notifyPartsChanged();
+    return true;
+  }catch(e){return false}
+}
+async function decodePartRecord(rec){
+  let [srcIm,maskIm]=await Promise.all([blobToImage(rec.sourceBlob),blobToImage(rec.maskBlob)]);
+  let srcC=document.createElement('canvas');srcC.width=srcC.height=800;
+  srcC.getContext('2d',{willReadFrequently:true}).drawImage(srcIm,0,0,800,800);
+  let maskC=document.createElement('canvas');maskC.width=maskC.height=800;
+  maskC.getContext('2d',{willReadFrequently:true}).drawImage(maskIm,0,0,800,800);
+  let uploadedImg=null,_origBlob=null;
+  if(!rec.maskEdited){
+    if(rec.origBlob&&rec.origMeta){
+      try{
+        let oim=await blobToImage(rec.origBlob);
+        uploadedImg={img:oim,naturalW:rec.origMeta.naturalW||oim.naturalWidth,naturalH:rec.origMeta.naturalH||oim.naturalHeight,scale:rec.origMeta.scale,dx:rec.origMeta.dx,dy:rec.origMeta.dy};
+        _origBlob=rec.origBlob;
+      }catch(e){uploadedImg=null}
+    }
+    if(!uploadedImg){
+      uploadedImg={img:srcIm,naturalW:800,naturalH:800,scale:1,dx:0,dy:0};
+    }
+  }
+  return {id:rec.id,name:String(rec.name||('Part '+rec.id)),order:typeof rec.order==='number'?rec.order:rec.id,source:srcC,mask:maskC,layer:null,hi:null,maskEdited:!!rec.maskEdited,uploadedImg,_origBlob,_thumb:null};
+}
+async function readAllPartsFromDB(){
+  let db=await openPartsDB();
+  let recs=[];
+  try{
+    recs=await new Promise((resolve,reject)=>{
+      let tx=db.transaction(PARTS_STORE,'readonly');
+      let req=tx.objectStore(PARTS_STORE).getAll();
+      req.onsuccess=()=>resolve(req.result||[]);
+      req.onerror=()=>reject(req.error);
+    });
+  }finally{db.close()}
+  recs.sort((a,b)=>((a.order??a.id)-(b.order??b.id))||((a.id??0)-(b.id??0)));
+  let out=[];
+  for(let r of recs){
+    try{
+      if(r&&r.sourceBlob&&r.maskBlob)out.push(await decodePartRecord(r));
+    }catch(e){}
+  }
+  return out;
+}
+function ensurePartsLoaded(){
+  if(partsLoaded)return Promise.resolve(parts);
+  if(partsLoadPromise)return partsLoadPromise;
+  partsLoadPromise=(async()=>{
+    try{
+      let loaded=await readAllPartsFromDB();
+      let seen=new Set(parts.map(p=>p.id));
+      let merged=[...loaded.filter(p=>!seen.has(p.id)),...parts];
+      merged.sort((a,b)=>((a.order??a.id)-(b.order??b.id))||((a.id??0)-(b.id??0)));
+      parts=merged;
+      for(let p of parts){
+        if(typeof p.id==='number'&&p.id>nextPartId)nextPartId=p.id;
+        let ord=typeof p.order==='number'?p.order:p.id;
+        if(typeof ord==='number'&&ord>partsOrderSeq)partsOrderSeq=ord;
+      }
+      partsDbOk=true;partsDbErr=false;
+    }catch(e){
+      partsDbOk=false;partsDbErr=true;
+    }finally{
+      partsLoaded=true;
+      renderParts();
+    }
+    return parts;
+  })();
+  return partsLoadPromise;
+}
+async function reloadPartsFromDB(){
+  try{
+    let loaded=await readAllPartsFromDB();
+    parts=loaded;
+    for(let p of parts){
+      if(typeof p.id==='number'&&p.id>nextPartId)nextPartId=p.id;
+      let ord=typeof p.order==='number'?p.order:p.id;
+      if(typeof ord==='number'&&ord>partsOrderSeq)partsOrderSeq=ord;
+    }
+    partsLoaded=true;partsDbOk=true;partsDbErr=false;
+    renderParts();
+  }catch(e){}
+}
 function cleanPartFileName(fileName,fallbackIdx){
   let raw=String(fileName||'').replace(/\.[^.]+$/,'').replace(/[_\-]+/g,' ').replace(/\s+/g,' ').trim();
   if(!raw)return 'Part '+fallbackIdx;
@@ -954,7 +1136,7 @@ function addPartToCanvas(part){
   let nl=newLayer('Photo');
   nl.partLabel=part.name||null;
   g.drawImage(cut,0,0);
-  if(part.uploadedImg){
+  if(part.uploadedImg&&!part.maskEdited){
     let ui=part.uploadedImg;
     let l=current();
     l.src={img:ui.img,naturalW:ui.naturalW,naturalH:ui.naturalH,scale:ui.scale,dx:ui.dx,dy:ui.dy};
@@ -971,34 +1153,44 @@ function renderParts(){
   let list=$('#partsList'),cnt=$('#partsCount'),note=$('#partsNote');
   if(!list)return;
   if(cnt)cnt.textContent=parts.length?`(${parts.length})`:'';
-  if(note)note.textContent=parts.length
-    ?`${parts.length} part${parts.length>1?'s':''} saved · + Canvas se jodein ya Rig Editor kholein`
-    :'Gallery se 1 ya ek saath kai body parts upload karein';
+  if(!partsLoaded&&!parts.length){
+    if(note)note.textContent='Saved parts load ho rahe hain…';
+    list.replaceChildren();
+    let ld=document.createElement('div');ld.className='part-empty';ld.textContent='Saved parts load ho rahe hain…';
+    list.appendChild(ld);
+    return;
+  }
+  if(note){
+    if(parts.length){
+      note.textContent=`${parts.length} part${parts.length>1?'s':''} saved · Delete karne tak hamesha rahenge`+(partsDbErr?' (storage limit)':'');
+    }else{
+      note.textContent='Gallery se body parts upload karein · Delete karne tak save rahenge';
+    }
+  }
   list.replaceChildren();
   if(!parts.length){
     let empty=document.createElement('div');
     empty.className='part-empty';
-    empty.textContent='Abhi koi part nahi hai. Upar "Upload Body Part" dabakar gallery se dalein ya Free Crop use karein.';
+    empty.textContent='Abhi koi part nahi hai. Upar "Upload Body Part" dabakar gallery se dalein — delete karne tak hamesha save rahenge.';
     list.appendChild(empty);
     return;
   }
   for(let part of parts){
     let row=document.createElement('div');row.className='part-row';
     let img=document.createElement('img');img.className='part-thumb';img.alt='';
-    let cut=partImage(part),bb=layerBounds({canvas:cut,visible:true}),thumb=document.createElement('canvas');
-    thumb.width=thumb.height=72;
-    if(bb){let w=bb.right-bb.left,h=bb.bottom-bb.top,scale=Math.min(64/w,64/h);thumb.getContext('2d').drawImage(cut,bb.left,bb.top,w,h,(72-w*scale)/2,(72-h*scale)/2,w*scale,h*scale)}
-    img.src=thumb.toDataURL('image/png');
+    img.src=partThumbUrl(part);
     let name=document.createElement('b');name.className='part-title';name.title='Naam badalne ke liye tap karein';
     let nt=document.createElement('span');nt.textContent=part.name;
     let ne=document.createElement('span');ne.className='pt-edit';ne.textContent='✎';
     name.append(nt,ne);
-    name.onclick=()=>{
+    name.onclick=async()=>{
       let nn=prompt('Part ka naam likhein:',part.name);
       if(nn===null)return;
       nn=nn.trim();if(!nn)return;
       parts=parts.map(x=>x.id===part.id?{...x,name:nn}:x);
-      state();renderParts();
+      renderParts();
+      await renamePartInDB(part.id,nn);
+      hint.textContent='Part ka naam "'+nn+'" save ho gaya.';
     };
     let acts=document.createElement('div');acts.className='part-actions';
     let addBtn=document.createElement('button');addBtn.type='button';addBtn.className='pa-add';addBtn.textContent='+ Canvas';addBtn.setAttribute('aria-label','Add '+part.name+' to canvas');
@@ -1008,14 +1200,21 @@ function renderParts(){
     let save=document.createElement('button');save.type='button';save.textContent='PNG ↓';save.setAttribute('aria-label','Download '+part.name+' PNG');
     save.onclick=()=>{let a=document.createElement('a');a.download=(part.name.replace(/[\\/:*?"<>|]+/g,'_').trim()||'Part')+'.png';a.href=partImage(part).toDataURL('image/png');a.click()};
     let remove=document.createElement('button');remove.type='button';remove.className='pa-del';remove.textContent='Delete';remove.setAttribute('aria-label','Delete '+part.name);
-    remove.onclick=()=>{if(!confirm('Part '+part.name+' delete karein?'))return;parts=parts.filter(x=>x.id!==part.id);state();renderParts()};
+    remove.onclick=async()=>{
+      if(!confirm('Part "'+part.name+'" permanent delete karein?'))return;
+      parts=parts.filter(x=>x.id!==part.id);
+      renderParts();
+      await deletePartFromDB(part.id);
+      hint.textContent=part.name+' My Parts se delete ho gaya.';
+    };
     acts.append(addBtn,edit,save,remove);
     row.append(img,name,acts);
-    list.append(row);
+    list.appendChild(row);
   }
 }
-if($('#partsUploadBtn')){$('#partsUploadBtn').onclick=e=>{
+if($('#partsUploadBtn')){$('#partsUploadBtn').onclick=async e=>{
   e.preventDefault();
+  await ensurePartsLoaded();
   if(parts.length>=100){alert('Maximum 100 parts save ho sakte hain.');return}
   $('#partsUploadInput').click();
 }}
@@ -1023,9 +1222,10 @@ if($('#partsUploadInput')){$('#partsUploadInput').onchange=async e=>{
   let files=Array.from(e.target.files||[]);
   e.target.value='';
   if(!files.length)return;
+  await ensurePartsLoaded();
   let btn=$('#partsUploadBtn');
-  if(btn){btn.disabled=true;btn.querySelector('span').textContent='Uploading…'}
-  let added=0,failed=0,room=Math.max(0,100-parts.length);
+  if(btn){btn.disabled=true;btn.querySelector('span').textContent='Saving…'}
+  let added=0,failed=0,persistWarn=false,room=Math.max(0,100-parts.length);
   let batch=files.slice(0,room);
   let skipped=files.length-batch.length;
   for(let file of batch){
@@ -1048,31 +1248,36 @@ if($('#partsUploadInput')){$('#partsUploadInput').onchange=async e=>{
       }
       mg.putImageData(mid,0,0);
       let pid=++nextPartId;
+      let pord=++partsOrderSeq;
       let pname=cleanPartFileName(file.name,pid);
-      parts=[...parts,{id:pid,name:pname,source:srcC,mask:maskC,layer:null,hi:null,uploadedImg:{img:im,naturalW:nw,naturalH:nh,scale,dx,dy}}];
+      let newPart={id:pid,name:pname,order:pord,source:srcC,mask:maskC,layer:null,hi:null,maskEdited:false,uploadedImg:{img:im,naturalW:nw,naturalH:nh,scale,dx,dy},_origBlob:(file.size<=PARTS_MAX_ORIG?file:null),_thumb:null};
+      parts=[...parts,newPart];
+      let savedOk=await savePartToDB(newPart);
+      if(!savedOk)persistWarn=true;
       added++;
     }catch(err){failed++}
     finally{URL.revokeObjectURL(url)}
   }
   if(btn){btn.disabled=false;btn.querySelector('span').textContent='Upload Body Part'}
   if(added){
-    state();
     renderParts();
     $('#partsPanel').hidden=false;
     $('#partsOpen').setAttribute('aria-expanded','true');
     let extra=skipped?` (${skipped} limit ke kaaran chhute)`:'';
     if(failed)extra+=` (${failed} nahi khuli)`;
-    hint.textContent=`${added} body part${added>1?'s':''} My Parts mein save ho ${added>1?'gaye':'gaya'}.${extra}`;
+    if(persistWarn)extra+=' (browser storage full/off)';
+    hint.textContent=`${added} body part${added>1?'s':''} hamesha ke liye save ho ${added>1?'gaye':'gaya'}.${extra}`;
   }else if(failed){
     hint.textContent='Image nahi khuli. Dusri file chunein.';
   }
 }}
-$('#partsOpen').onclick=()=>{let el=$('#partsPanel');el.hidden=!el.hidden;$('#partsOpen').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden){$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');renderParts()}};$('#partsClose').onclick=()=>{$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false')};
-function snapshot(){return {activeId,bounds:{...projectBounds},parts:parts.slice(),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
-function restore(v){parts=(v.parts||[]).slice();renderParts();setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);render();buttons()}
+$('#partsOpen').onclick=async()=>{let el=$('#partsPanel');el.hidden=!el.hidden;$('#partsOpen').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden){$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');renderParts();if(!partsLoaded){await ensurePartsLoaded();renderParts()}}};$('#partsClose').onclick=()=>{$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false')};
+ensurePartsLoaded();
+function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
+function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);render();buttons()}
 function state(){enforceBgBottom();history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons()}
-window.__LDEBUG=()=>({pos,parts:parts.map(p=>({id:p.id,name:p.name})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
-function init(colorValue){stageChoice=colorValue||'';parts=[];nextPartId=0;$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');renderParts();setProjectBounds({x:0,y:0,w:800,h:800});resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=colorValue;g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
+window.__LDEBUG=()=>({pos,partsLoaded,partsDbOk,parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
+function init(colorValue){stageChoice=colorValue||'';$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');ensurePartsLoaded().then(()=>renderParts());renderParts();setProjectBounds({x:0,y:0,w:800,h:800});resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=colorValue;g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
 document.querySelectorAll('#backgroundScreen .color-choice').forEach(b=>b.addEventListener('click',()=>{editorOrigin='background';init(b.dataset.color)}));
 const recentPhotos=[];
 function drawRecent(){grid.replaceChildren();for(const entry of recentPhotos){const button=document.createElement('button'),img=document.createElement('img');button.type='button';button.setAttribute('aria-label','Photo editor mein kholein: '+entry.file.name);img.src=entry.url;img.alt=entry.file.name;button.appendChild(img);button.onclick=()=>openGalleryPhoto(entry.file,false);grid.appendChild(button)}$('#galleryNote').textContent=recentPhotos.length?'Aapki chuni hui photos · Sirf is session mein. Dobara kholne par original photo khulegi.':'Tracing ke liye character ki photo chunein.'}
@@ -1186,7 +1391,7 @@ function oispsBuildPart(layer,mask){
 function oispsSourceLayer(){return layers.find(l=>l&&l.src&&l.src.img)||null}
 function oispsSourceInfo(){let l=oispsSourceLayer();if(!l)return null;return{w:l.src.naturalW,h:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy,matrix:l.matrix.slice(),m0:l.m0.slice()}}
 function oispsAssets(){let l=oispsSourceLayer();if(!l)return[];try{let c=document.createElement('canvas');c.width=l.src.naturalW;c.height=l.src.naturalH;c.getContext('2d').drawImage(l.src.img,0,0);return[{id:'src0',w:l.src.naturalW,h:l.src.naturalH,image:c.toDataURL('image/png')}]}catch(e){return[]}}
-$('#freeApply').onclick=()=>{if(outlinePending())return;let data=fm.getImageData(0,0,800,800).data,any=false;for(let i=3;i<data.length;i+=4)if(data[i]){any=true;break}if(!any){$('#freeMessage').textContent='Pehle hissa select karein.';return}let name=$('#partName').value.trim();if(!name){$('#freeMessage').textContent='Part ka naam likhein.';$('#partName').focus();return}let _oldP=freePartId!==null?parts.find(x=>x.id===freePartId):null;let _srcLayer=_oldP&&_oldP.layer!=null?layers.find(l=>l.id===_oldP.layer):current();let part={id:freePartId??++nextPartId,name,source:cloneCanvas(freeBase),mask:cloneCanvas(freeMask),layer:_srcLayer?_srcLayer.id:null};part.hi=oispsBuildPart(_srcLayer,part.mask);if(freePartId!==null){let i=parts.findIndex(x=>x.id===freePartId);if(i<0){$('#freeMessage').textContent='Part nahi mila.';return}parts=parts.map(x=>x.id===freePartId?part:x)}else parts=[...parts,part];freeScreen.hidden=true;state();renderParts();$('#partsPanel').hidden=false;$('#partsOpen').setAttribute('aria-expanded','true');hint.textContent='Part save hua. Original photo safe hai.'};
+$('#freeApply').onclick=async()=>{if(outlinePending())return;let data=fm.getImageData(0,0,800,800).data,any=false;for(let i=3;i<data.length;i+=4)if(data[i]){any=true;break}if(!any){$('#freeMessage').textContent='Pehle hissa select karein.';return}let name=$('#partName').value.trim();if(!name){$('#freeMessage').textContent='Part ka naam likhein.';$('#partName').focus();return}await ensurePartsLoaded();let _oldP=freePartId!==null?parts.find(x=>x.id===freePartId):null;let _srcLayer=freePartId!==null?(_oldP&&_oldP.layer!=null?layers.find(l=>l.id===_oldP.layer):null):current();let part={id:freePartId??++nextPartId,name,order:(_oldP&&typeof _oldP.order==='number')?_oldP.order:++partsOrderSeq,source:cloneCanvas(freeBase),mask:cloneCanvas(freeMask),layer:_srcLayer?_srcLayer.id:null,maskEdited:true,uploadedImg:null,_origBlob:null,_thumb:null};part.hi=oispsBuildPart(_srcLayer,part.mask);if(freePartId!==null){let i=parts.findIndex(x=>x.id===freePartId);if(i<0){$('#freeMessage').textContent='Part nahi mila.';return}parts=parts.map(x=>x.id===freePartId?part:x)}else parts=[...parts,part];freeScreen.hidden=true;renderParts();$('#partsPanel').hidden=false;$('#partsOpen').setAttribute('aria-expanded','true');let savedOk=await savePartToDB(part);hint.textContent=savedOk?'Part hamesha ke liye save hua. Original photo safe hai.':'Part save hua (storage full/off).'};
 async function freePerson(){let l={canvas:freeBase};let busy=$('#freeBusy');busy.hidden=false;try{let img=l.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800),d=img.data,minX=800,minY=800,maxX=-1,maxY=-1;for(let y=0;y<800;y++)for(let x=0;x<800;x++)if(d[(y*800+x)*4+3]>2){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}if(maxX<0)throw Error('Photo khaali hai');let w=maxX-minX+1,h=maxY-minY+1,c=document.createElement('canvas');c.width=c.height=320;let q=c.getContext('2d');q.fillStyle='#fff';q.fillRect(0,0,320,320);q.drawImage(l.canvas,minX,minY,w,h,0,0,320,320);let px=q.getImageData(0,0,320,320).data,v=new Float32Array(3*320*320),max=1,N=320*320,mean=[.485,.456,.406],std=[.229,.224,.225];for(let i=0;i<px.length;i+=4)max=Math.max(max,px[i],px[i+1],px[i+2]);for(let i=0;i<N;i++)for(let k=0;k<3;k++)v[k*N+i]=(px[i*4+k]/max-mean[k])/std[k];let sess=await getBgSession(),out=await sess.run({[sess.inputNames[0]]:new ort.Tensor('float32',v,[1,3,320,320])}),a=out[sess.outputNames[0]].data,lo=Infinity,hi=-Infinity;for(let z of a){lo=Math.min(lo,z);hi=Math.max(hi,z)}if(hi-lo<1e-8)throw Error('Person nahi mila');let mask=q.createImageData(320,320);for(let i=0;i<N;i++){let v=Math.round(255*Math.max(0,Math.min(1,(a[i]-lo)/(hi-lo))));mask.data[i*4]=mask.data[i*4+1]=mask.data[i*4+2]=255;mask.data[i*4+3]=v}q.putImageData(mask,0,0);fm.clearRect(0,0,800,800);fm.drawImage(c,minX,minY,w,h);freeSave();freeRender();$('#freeMessage').textContent='Selection ko Brush / Erase se theek kar sakte hain.'}catch(e){$('#freeMessage').textContent='Person select nahi hua: '+e.message}finally{busy.hidden=true}}
 $('#freePerson').onclick=()=>{if(!outlinePending())freePerson()};
 /* OISPSUI-PixelArt: the pixel-art treatment is a DISPLAY treatment only. The layer's
