@@ -676,8 +676,8 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <section id="editorScreen" class="editor-screen" hidden>
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
-<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Size panel"><header class="np-head"><div class="np-title-wrap"><span id="npTitle" class="np-title">NAAP</span><span id="npSavedBadge" class="np-saved" hidden>Saved: 0 px</span></div><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-row"><div class="np-readout"><span class="np-ab-tag">A↔B</span><span id="npAbVal" class="np-ab-val">0 px</span><span id="npAbSub" class="np-ab-sub"></span></div><button type="button" id="npSave" class="np-btn">Save Naap</button><button type="button" id="npMatch" class="np-btn np-btn-match" disabled>Match</button></div><div class="np-row"><span class="np-field-lbl">Jod:</span><button type="button" id="npMinus" class="np-btn np-btn-step" aria-label="1px chhota">−</button><input type="number" id="npTarget" class="np-num" min="8" max="1200" inputmode="numeric" aria-label="Target A-B px"><button type="button" id="npPlus" class="np-btn np-btn-step" aria-label="1px bada">+</button><span class="np-field-lbl">px</span><button type="button" id="npSetAb" class="np-btn">Set</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" title="A aur B dots wapas set karein">Reset A/B</button></div><div class="np-row"><span class="np-field-lbl">Part W:</span><input type="number" id="npW" class="np-num" min="12" max="1600" inputmode="numeric" aria-label="Part width px"><span class="np-field-lbl">× H:</span><input type="number" id="npH" class="np-num" min="12" max="1600" inputmode="numeric" aria-label="Part height px"><span class="np-field-lbl">px</span><button type="button" id="npSetDim" class="np-btn">Set</button></div><div id="npNote" class="np-note"><span class="dot-a">A</span> aur <span class="dot-b">B</span> dot ko kandhe ke upar-neeche rakho, phir <b>Save Naap</b> dabao.</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp9</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Size panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0 × 0</span><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row"><button type="button" id="npMinus" class="np-step" aria-label="Chhota">−</button><input type="range" id="npSlider" class="np-range" min="16" max="760" step="1" value="100" aria-label="Size slider"><button type="button" id="npPlus" class="np-step" aria-label="Bada">+</button><span id="npVal" class="np-val">100 px</span></div><div id="npTip" class="np-tip"><b>1.</b> Torso pe <b>Copy Naap</b> dabao &nbsp;·&nbsp; <b>2.</b> Seedha Baju pe tap karke <b>Baju Fit</b> dabao.</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp10</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -768,41 +768,39 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 .crop-screen{position:fixed;inset:0;z-index:13000;background:#080808;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}.crop-screen[hidden]{display:none}.crop-top{height:64px;flex:none;background:#111;display:flex;align-items:center;justify-content:space-between;padding:0 9px;gap:4px}.crop-top button{border:0;background:none;color:white;min-width:44px;min-height:44px;font-size:28px}.crop-top .crop-dims{font-size:16px;white-space:nowrap;font-weight:bold}.crop-top .crop-reset{font-size:25px}.crop-stage{display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:hidden;background:#050505}.crop-wrap{width:min(100vw,calc(100dvh - 340px));height:auto;aspect-ratio:1;position:relative;touch-action:none}.crop-wrap canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none}.crop-controls{background:#111;padding:8px 12px calc(10px + env(safe-area-inset-bottom));flex:none}.crop-angle{height:39px;text-align:center;font-weight:bold;font-size:17px}.crop-angle button{border:0;border-radius:50%;margin-left:8px;height:27px;width:27px;background:#eee;color:#111;font-size:18px}.crop-slider{width:100%;height:28px;accent-color:#e845e3}.crop-help{text-align:center;color:#aaa;font-size:12px;margin:5px 0 8px}.angle-ruler{position:relative;height:55px;margin:0 2px 6px}.ruler-labels{display:flex;justify-content:space-between;font-size:10px;color:#ccc}.ruler-ticks{position:absolute;left:0;right:0;top:20px;height:22px;background:repeating-linear-gradient(to right,#aaa 0 1px,transparent 1px 11px);opacity:.75}.angle-ruler input{position:absolute;inset:10px 0 0;width:100%;height:38px;margin:0;background:transparent;appearance:none;touch-action:none}.angle-ruler input::-webkit-slider-runnable-track{height:3px;background:transparent}.angle-ruler input::-webkit-slider-thumb{appearance:none;width:5px;height:38px;margin-top:-18px;border-radius:4px;background:#eb4de9}.angle-ruler input::-moz-range-track{height:3px;background:transparent}.angle-ruler input::-moz-range-thumb{width:5px;height:38px;border:0;border-radius:4px;background:#eb4de9}.crop-ratios{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;margin:2px 0 8px}.crop-ratios::-webkit-scrollbar{display:none}.crop-ratios button{flex:1 0 62px;border:0;background:transparent;color:#fff;border-radius:11px;font-size:12px;min-height:60px;padding:4px 3px}.crop-ratios button.active{background:#29292b}.ratio-icon{display:block;height:22px;margin:0 auto 5px;border:2px solid #fff;border-radius:4px}.ratio-unlock{border:0;font-size:25px;line-height:22px}.crop-tabs{display:flex;border:1px solid #3a3a3c;border-radius:15px;padding:4px}.crop-tabs button{flex:1;border:0;border-radius:12px;background:transparent;color:#fff;font-size:15px;font-weight:bold;min-height:42px}.crop-tabs button.active{background:#29292b}
 
 
-/* OISPSUI-NaapTool: Manual 2-point Kandha/Jod Naap + Live WxH HD Size Match */
+/* OISPSUI-NaapTool: Ultra-simple live HD Size Slider + 1-tap Copy/Fit + optional see-through A-B pin line */
 .editor-screen.naap-open .canvas-frame{flex:1 1 auto;min-height:0;width:auto !important;height:auto;max-width:100%;max-height:min(100%,100vw);aspect-ratio:1}
 .editor-screen.naap-open #selectionBar,.editor-screen.naap-open #toolPanel{display:none !important}
 .sb-btn-naap{background:#facc15 !important;color:#0a0a0c !important}
 .sb-btn-naap:active{background:#eab308 !important}
-.naap-panel{background:#000;color:#fff;border-top:1px solid #35353c;max-height:36dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
+.naap-panel{background:#000;color:#fff;border-top:1px solid #35353c;max-height:34dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
 .naap-panel[hidden]{display:none}
-.np-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;background:#0a0a0d;border-bottom:1px solid #26262e}
-.np-title-wrap{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
-.np-title{font-size:12.5px;font-weight:800;letter-spacing:.4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.np-saved{flex:none;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(74,222,128,.55);white-space:nowrap}
-.np-saved[hidden]{display:none}
-.np-close{flex:none;width:30px;height:30px;border-radius:7px;border:1px solid #383842;background:#1c1c22;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.np-body{padding:8px 11px 10px;display:flex;flex-direction:column;gap:8px}
-.np-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.np-readout{display:flex;align-items:baseline;gap:6px;min-width:0;flex:1 1 110px;background:#141418;border:1px solid #2d2d36;border-radius:9px;padding:6px 10px}
-.np-ab-tag{font-size:10px;font-weight:700;color:#a1a1aa;letter-spacing:.3px;white-space:nowrap}
-.np-ab-val{font-size:17px;font-weight:800;color:#38bdf8;white-space:nowrap}
-.np-ab-val.is-match{color:#4ade80}
-.np-ab-sub{font-size:10.5px;font-weight:700;color:#facc15;white-space:nowrap;margin-left:auto}
-.np-ab-sub.is-match{color:#4ade80}
-.np-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:6px 11px;border-radius:8px;border:0;background:#fff;color:#0a0a0c;font:700 11.5px/1 Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.np-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:7px 10px;background:#0b0b0f;border-bottom:1px solid #24242c}
+.np-title{font-size:12.5px;font-weight:800;letter-spacing:.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.np-dim-chip{flex:none;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:999px;background:#191920;color:#d4d4d8;border:1px solid #32323d;white-space:nowrap}
+.np-line-toggle{flex:none;display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 9px;border-radius:7px;border:1px solid #3a3a46;background:#191920;color:#d4d4d8;font:700 11px/1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.np-line-toggle.is-on{background:rgba(56,189,248,.18);color:#38bdf8;border-color:#38bdf8}
+.np-close{flex:none;width:29px;height:29px;border-radius:7px;border:1px solid #383842;background:#1c1c22;color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.np-body{padding:9px 11px 10px;display:flex;flex-direction:column;gap:9px}
+.np-actions{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
+.np-actions::-webkit-scrollbar{display:none}
+.np-btn{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:7px 12px;border-radius:10px;border:0;background:#fff;color:#0a0a0c;font:700 12px/1.1 Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:transform .08s ease}
 .np-btn:active:not(:disabled){transform:scale(.96)}
+.np-btn[hidden]{display:none !important}
 .np-btn:disabled{opacity:.35;cursor:not-allowed}
-.np-btn-match{background:#22c55e;color:#052e16}
-.np-btn-ghost{background:#1c1c22;color:#e4e4e7;border:1px solid #383842;padding:6px 9px}
-.np-btn-step{width:32px;min-width:32px;padding:0;font-size:16px;background:#24242b;color:#fff;border:1px solid #3c3c46}
-.np-field-lbl{font-size:11px;font-weight:700;color:#a1a1aa;white-space:nowrap}
-.np-num{width:62px;height:34px;border-radius:8px;border:1px solid #3c3c46;background:#141418;color:#fff;font:700 13px Arial,sans-serif;text-align:center;padding:0 4px;-moz-appearance:textfield}
-.np-num::-webkit-outer-spin-button,.np-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.np-num:focus{outline:none;border-color:#facc15}
-.np-note{font-size:10.5px;line-height:1.35;color:#a1a1aa}
-.np-note b{color:#e4e4e7}
-.np-note .dot-a{color:#facc15;font-weight:800}
-.np-note .dot-b{color:#f472b6;font-weight:800}
+.np-btn-fit{background:#22c55e;color:#042411}
+.np-btn-baju{background:#38bdf8;color:#041e2e}
+.np-btn-ghost{flex:0 0 auto;background:#1c1c22;color:#e4e4e7;border:1px solid #383842;padding:7px 10px}
+.np-slider-row{display:flex;align-items:center;gap:7px}
+.np-step{flex:none;width:36px;height:36px;border-radius:9px;border:1px solid #3c3c46;background:#1e1e25;color:#fff;font:700 19px/1 Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.np-step:active:not(:disabled){transform:scale(.93);background:#2e2e38}
+.np-step:disabled{opacity:.32;cursor:not-allowed}
+.np-range{flex:1 1 auto;min-width:0;height:32px;accent-color:#facc15;cursor:pointer;touch-action:pan-x}
+.np-range:disabled{opacity:.35;cursor:not-allowed}
+.np-val{flex:none;min-width:56px;height:36px;padding:0 7px;border-radius:9px;background:#141418;border:1px solid #32323c;color:#facc15;font:800 13px/36px Arial,sans-serif;text-align:center;white-space:nowrap}
+.np-val.is-match{color:#4ade80;border-color:rgba(74,222,128,.6);background:rgba(34,197,94,.12)}
+.np-tip{font-size:11px;line-height:1.3;color:#a1a1aa;text-align:center}
+.np-tip b{color:#f4f4f5}
 
 /* OISPSUI-ArmTest: Bottom black panel below canvas with white icon buttons */
 .editor-screen.arm-test-open .canvas-frame{flex:1 1 auto;min-height:0;width:auto !important;height:auto;max-width:100%;max-height:min(100%,100vw);aspect-ratio:1}
@@ -1525,8 +1523,8 @@ ensurePartsLoaded();
 function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
 function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);if(typeof naap!=='undefined'){naap.baseCache=null;if(naap.open)syncNaapUI();}render();buttons()}
 function state(){enforceBgBottom();history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons()}
-window.__LDEBUG=()=>({pos,bgViewLocked,viewScale,panX,panY,activeFingers:fingers.size,naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,savedPx:naap.savedPx,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
-function init(colorValue){if(typeof closeArmTest==='function')closeArmTest(false);if(typeof closeNaap==='function'){closeNaap(true);naap.byLayer={};naap.savedPx=null;naap.savedFrom='';}stageChoice=colorValue||'';$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');ensurePartsLoaded().then(()=>renderParts());renderParts();setProjectBounds({x:0,y:0,w:800,h:800});bgViewLocked=true;clearCanvasPointers();resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=bgFillStyle(g,colorValue,0,0,800,800);g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
+window.__LDEBUG=()=>({pos,bgViewLocked,viewScale,panX,panY,activeFingers:fingers.size,naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,lineOn:naap.lineOn,savedPx:naap.savedPx,savedMode:naap.savedMode,savedFromId:naap.savedFromId,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
+function init(colorValue){if(typeof closeArmTest==='function')closeArmTest(false);if(typeof closeNaap==='function'){closeNaap(true);naap.byLayer={};naap.savedPx=null;naap.savedMode='h';naap.savedFrom='';naap.savedFromId=null;naap.lineOn=false;}stageChoice=colorValue||'';$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');ensurePartsLoaded().then(()=>renderParts());renderParts();setProjectBounds({x:0,y:0,w:800,h:800});bgViewLocked=true;clearCanvasPointers();resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=bgFillStyle(g,colorValue,0,0,800,800);g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
 document.querySelectorAll('#backgroundScreen .color-choice').forEach(b=>b.addEventListener('click',()=>{editorOrigin='background';init(b.dataset.color)}));
 const recentPhotos=[];
 function drawRecent(){grid.replaceChildren();for(const entry of recentPhotos){const button=document.createElement('button'),img=document.createElement('img');button.type='button';button.setAttribute('aria-label','Photo editor mein kholein: '+entry.file.name);img.src=entry.url;img.alt=entry.file.name;button.appendChild(img);button.onclick=()=>openGalleryPhoto(entry.file,false);grid.appendChild(button)}$('#galleryNote').textContent=recentPhotos.length?'Aapki chuni hui photos · Sirf is session mein. Dobara kholne par original photo khulegi.':'Tracing ke liye character ki photo chunein.'}
@@ -1722,7 +1720,7 @@ let pm=pinchMid();
 if(pm&&pinch.mid){panX=pinch.panX+(pm.x-pinch.mid.x);panY=pinch.panY+(pm.y-pinch.mid.y)}
 clampView();showView();hint.textContent='Zoom: '+Math.round(viewScale*100)+'% · Layers → 🔒 se lock karein';e.preventDefault();return}
 if(gestureBlocked)return;if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerMove(e,point(e));e.preventDefault();return}if(layerDrag&&layerDrag.id===e.pointerId){let pt=point(e);if(layerDrag.kind==='group')alterGroup(pt);else alterLayer(pt)}else if(drawing){let p=point(e);g.lineTo(p.x,p.y);g.stroke();changed=true;render()}else if(pan&&pan.id===e.pointerId&&!bgViewLocked){panX=pan.startX+e.clientX-pan.x;panY=pan.startY+e.clientY-pan.y;clampView();showView()}e.preventDefault()});
-function end(e){if(!fingers.has(e.pointerId))return;let hadPinch=!!pinch;fingers.delete(e.pointerId);if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(hadPinch){pinch=null;pan=null;gestureBlocked=true}else if(drawing&&!gestureBlocked){if(!changed){let p=point(e);g.lineTo(p.x+.01,p.y+.01);g.stroke();changed=true}stopStroke(true)}if(!fingers.size){let bgTap=!!(layerDrag&&layerDrag.kind==='group'&&!layerDrag.changed&&!layerDrag.cancel&&!gestureBlocked);if(layerDrag?.changed){if(bakeGroup())state();}layerDrag=null;pan=null;pinch=null;gestureBlocked=false;if(bgTap){if(frameId){frameId=null;drawFrame();hint.textContent=''}}else{syncToolFrame()}}}
+function end(e){if(!fingers.has(e.pointerId))return;let hadPinch=!!pinch;fingers.delete(e.pointerId);if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(hadPinch){pinch=null;pan=null;gestureBlocked=true}else if(drawing&&!gestureBlocked){if(!changed){let p=point(e);g.lineTo(p.x+.01,p.y+.01);g.stroke();changed=true}stopStroke(true)}if(!fingers.size){let bgTap=!!(layerDrag&&layerDrag.kind==='group'&&!layerDrag.changed&&!layerDrag.cancel&&!gestureBlocked);if(layerDrag?.changed){if(bakeGroup())state();if(typeof naap!=='undefined'&&naap.open){naap.baseCache=null;syncNaapUI();}}layerDrag=null;pan=null;pinch=null;gestureBlocked=false;if(bgTap){if(frameId){frameId=null;drawFrame();hint.textContent=''}}else{syncToolFrame()}}}
 can.addEventListener('pointerup',end);can.addEventListener('pointercancel',e=>{stopStroke(false);if(layerDrag&&layerDrag.kind==='group')layerDrag.cancel=true;end(e)});can.addEventListener('lostpointercapture',end);window.addEventListener('blur',clearCanvasPointers);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearCanvasPointers()});
 $('#addMediaClose').onclick=()=>{$('#addMediaScreen').hidden=true};$('#addChoosePhoto').onclick=()=>$('#overlayFile').click();$('#addFolders').onclick=()=>$('#overlayFile').click();$('#addBackgrounds').onclick=()=>{$('#addBackgroundScreen').hidden=false};$('#addBackgroundBack').onclick=()=>{$('#addBackgroundScreen').hidden=true};document.querySelectorAll('.add-color-choice').forEach(btn=>btn.onclick=()=>{stageChoice=btn.dataset.addColor;newLayer('Background colour');g.save();g.fillStyle=bgFillStyle(g,btn.dataset.addColor,100,100,600,600);g.fillRect(100,100,600,600);g.restore();enforceBgBottom();frameId=current().id;state();$('#addBackgroundScreen').hidden=true;$('#addMediaScreen').hidden=true;hint.textContent='Colour background beech mein add ho gaya.'});
 $('#overlayFile').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return;let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();let scale=Math.min(600/im.naturalWidth,600/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;newLayer('Photo');let _odx=(800-w)/2,_ody=(800-h)/2;g.drawImage(im,_odx,_ody,w,h);{let _ol=current();if(_ol){_ol.src={img:im,naturalW:im.naturalWidth,naturalH:im.naturalHeight,scale,dx:_odx,dy:_ody};_ol.m0=[scale,0,0,scale,_odx,_ody];_ol.matrix=_ol.m0.slice()}}frameId=current().id;state();if(typeof armTest!=='undefined'&&armTest.open)attachArmLayer(current());$('#addMediaScreen').hidden=true;hint.textContent='Photo HD mein beech mein add ho gayi.'}catch(err){hint.textContent='Photo nahi khuli. Dusri file chunein.'}finally{URL.revokeObjectURL(url)}};
@@ -1830,8 +1828,8 @@ async function downloadPartHd(part){
 }
 
 
-/* OISPSUI-NaapTool: Manual 2-point Kandha/Jod measurement & lossless HD size match (zero auto-join) */
-const naap={open:false,targetId:null,savedPx:null,savedFrom:'',byLayer:{},drag:null,lastDim:'h',baseCache:null};
+/* OISPSUI-NaapTool-JS: Ultra-simple live HD Size Slider + 1-tap Copy/Fit + direct tap switch + see-through A-B pins (zero auto-join) */
+const naap={open:false,targetId:null,lineOn:false,savedPx:null,savedMode:'h',savedFrom:'',savedFromId:null,byLayer:{},drag:null,baseCache:null,sliding:false};
 function naapTargetLayer(){
   let l=naap.targetId?layers.find(x=>x.id===naap.targetId):null;
   if(!l||isBaseBg(l)||!l.visible){
@@ -1841,12 +1839,12 @@ function naapTargetLayer(){
   return l;
 }
 function naapDefaultDots(b){
-  let bw=Math.max(20,b.right-b.left),bh=Math.max(20,b.bottom-b.top);
-  let cx=b.left+bw*0.5;
-  let ay=b.top+bh*0.14;
-  let by=b.top+bh*Math.min(0.56,Math.max(0.42,100/Math.max(100,bh)));
-  if(by-ay<24){ay=b.top+bh*0.15;by=b.bottom-bh*0.15}
-  return {a:{x:Math.max(16,Math.min(784,cx)),y:Math.max(16,Math.min(784,ay))},b:{x:Math.max(16,Math.min(784,cx)),y:Math.max(16,Math.min(784,by))}};
+  let bw=Math.max(16,b.right-b.left),bh=Math.max(16,b.bottom-b.top);
+  let x=b.left+bw*0.18;
+  let ay=b.top+bh*0.16;
+  let by=b.top+bh*0.48;
+  if(by-ay<14){ay=b.top+bh*0.12;by=b.bottom-bh*0.12}
+  return {a:{x:Math.max(10,Math.min(790,x)),y:Math.max(10,Math.min(790,ay))},b:{x:Math.max(10,Math.min(790,x)),y:Math.max(10,Math.min(790,by))}};
 }
 function naapGetDots(l,forceReset){
   if(!l)return null;
@@ -1855,8 +1853,7 @@ function naapGetDots(l,forceReset){
   if(forceReset||!cur||!cur.a||!cur.b){
     cur=naapDefaultDots(b);naap.byLayer[l.id]=cur;return cur;
   }
-  // If user moved layer far away outside Naap mode, auto re-center dots onto layer
-  let pad=Math.max(120,(b.right-b.left)*0.6,(b.bottom-b.top)*0.6);
+  let pad=Math.max(100,(b.right-b.left)*0.7,(b.bottom-b.top)*0.7);
   let inside=p=>p.x>=b.left-pad&&p.x<=b.right+pad&&p.y>=b.top-pad&&p.y<=b.bottom+pad;
   if(!inside(cur.a)&&!inside(cur.b)){cur=naapDefaultDots(b);naap.byLayer[l.id]=cur;}
   return cur;
@@ -1865,139 +1862,161 @@ function naapDist(dots){
   if(!dots||!dots.a||!dots.b)return 0;
   return Math.hypot(dots.b.x-dots.a.x,dots.b.y-dots.a.y);
 }
-function syncNaapUI(skipInputs){
+function naapCurMetric(l){
+  if(!l)return 0;
+  if(naap.lineOn){let dt=naapGetDots(l,false);return naapDist(dt);}
+  let lb=layerBounds(l);return lb?Math.max(1,lb.bottom-lb.top):0;
+}
+function syncNaapUI(){
   let p=$('#naapPanel');if(!p||!naap.open)return;
   let l=naapTargetLayer();
-  let tEl=$('#npTitle'),svEl=$('#npSavedBadge'),vEl=$('#npAbVal'),sEl=$('#npAbSub');
-  let bSave=$('#npSave'),bMatch=$('#npMatch'),bMinus=$('#npMinus'),bPlus=$('#npPlus'),bSetAb=$('#npSetAb'),bSetDim=$('#npSetDim'),bReset=$('#npResetDots');
-  let iT=$('#npTarget'),iW=$('#npW'),iH=$('#npH'),note=$('#npNote');
-  if(naap.savedPx&&naap.savedPx>0){
-    svEl.hidden=false;
-    svEl.textContent='Saved: '+Math.round(naap.savedPx)+' px';
-  }else{
-    svEl.hidden=true;
-  }
+  let tEl=$('#npTitle'),chip=$('#npDimChip'),lineBtn=$('#npLineBtn');
+  let bCopy=$('#npCopy'),bBaju=$('#npBajuFit'),bSame=$('#npSameFit'),bReset=$('#npResetDots');
+  let bMin=$('#npMinus'),bPl=$('#npPlus'),sl=$('#npSlider'),vEl=$('#npVal'),tip=$('#npTip');
+  lineBtn.classList.toggle('is-on',!!naap.lineOn);
+  lineBtn.setAttribute('aria-pressed',String(!!naap.lineOn));
+  bReset.hidden=!naap.lineOn;
   if(!l){
-    tEl.textContent='NAAP';
-    vEl.textContent='—';vEl.classList.remove('is-match');
-    sEl.textContent='';sEl.classList.remove('is-match');
-    [bSave,bMatch,bMinus,bPlus,bSetAb,bSetDim,bReset].forEach(x=>{if(x)x.disabled=true});
-    note.textContent='Pehle koi body part (Torso ya Baju) select karein.';
+    tEl.textContent='NAAP';chip.textContent='—';vEl.textContent='—';vEl.classList.remove('is-match');
+    [bCopy,bSame,bMin,bPl,sl,bReset].forEach(x=>{if(x)x.disabled=true});
+    bBaju.hidden=true;
+    tip.textContent='Kisi bhi body part (Torso ya Baju) par tap karein.';
     return;
   }
-  let label=layerDisplayName(l),lb=layerBounds(l),dots=naapGetDots(l,false);
-  let d=naapDist(dots),dr=Math.round(d);
+  let label=layerDisplayName(l),lb=layerBounds(l),locked=!!l.locked;
   let bw=lb?Math.max(1,Math.round(lb.right-lb.left)):0;
   let bh=lb?Math.max(1,Math.round(lb.bottom-lb.top)):0;
-  let locked=!!l.locked;
+  let cur=naapCurMetric(l),cr=Math.round(cur);
   tEl.textContent='NAAP · '+label+(locked?' 🔒':'');
-  vEl.textContent=dr+' px';
-  let matched=!!(naap.savedPx&&Math.abs(d-naap.savedPx)<=1.2);
-  vEl.classList.toggle('is-match',matched);
-  sEl.classList.toggle('is-match',matched);
-  if(matched){
-    sEl.textContent='✓ Match';
-  }else if(naap.savedPx&&d>=4){
-    sEl.textContent='→ '+Math.round((naap.savedPx/d)*100)+'%';
-  }else{
-    sEl.textContent='HD '+Math.round(d*3);
+  chip.textContent=bw+'×'+bh+' px';
+  vEl.textContent=cr+' px';
+
+  let modeMatches=!!(naap.savedPx&&naap.savedMode===(naap.lineOn?'line':'h'));
+  let bajuTarget=(!naap.lineOn&&naap.savedPx&&naap.savedMode==='h')?Math.max(16,Math.round(naap.savedPx*0.67)):0;
+  let isSameMatch=modeMatches&&Math.abs(cur-naap.savedPx)<=1.2;
+  let isBajuMatch=!!(bajuTarget&&l.id!==naap.savedFromId&&Math.abs(cur-bajuTarget)<=1.2);
+  vEl.classList.toggle('is-match',isSameMatch||isBajuMatch);
+
+  bCopy.disabled=cur<4;
+  bCopy.textContent=naap.lineOn?('Copy Line ('+cr+')'):('Copy Naap ('+cr+')');
+
+  let canResize=!locked&&!!lb&&cur>=4;
+  let showBaju=!naap.lineOn&&!!bajuTarget&&l.id!==naap.savedFromId;
+  bBaju.hidden=!showBaju;
+  if(showBaju){
+    bBaju.disabled=!canResize;
+    bBaju.textContent='Baju Fit ('+bajuTarget+')';
   }
-  bSave.disabled=d<4;
+  bSame.disabled=!canResize||!modeMatches;
+  bSame.textContent=modeMatches?('Same ('+Math.round(naap.savedPx)+')'):'Same Fit';
   bReset.disabled=!lb;
-  let canResize=!locked&&!!lb;
-  bMatch.disabled=!canResize||!naap.savedPx||d<4;
-  bMatch.textContent=naap.savedPx?('Match '+Math.round(naap.savedPx)+' px'):'Match';
-  bMinus.disabled=!canResize||d<5;
-  bPlus.disabled=!canResize||d<4;
-  bSetAb.disabled=!canResize||d<4;
-  bSetDim.disabled=!canResize;
-  iT.disabled=!canResize;iW.disabled=!canResize;iH.disabled=!canResize;
-  if(!skipInputs){
-    if(document.activeElement!==iT)iT.value=dr>0?dr:'';
-    if(document.activeElement!==iW)iW.value=bw>0?bw:'';
-    if(document.activeElement!==iH)iH.value=bh>0?bh:'';
-  }
+
+  let maxSl=Math.max(760,cr+120,modeMatches?Math.round(naap.savedPx)+100:0);
+  sl.min=naap.lineOn?'8':'16';
+  sl.max=String(Math.min(1200,maxSl));
+  if(!naap.sliding)sl.value=String(Math.max(parseInt(sl.min,10),Math.min(parseInt(sl.max,10),cr)));
+  sl.disabled=!canResize;
+  bMin.disabled=!canResize||cr<=parseInt(sl.min,10);
+  bPl.disabled=!canResize||cr>=parseInt(sl.max,10);
+
   if(locked){
-    note.innerHTML='<b>🔒 Locked:</b> Naap dekh &amp; <b>Save</b> kar sakte ho. Resize karne ke liye Layers mein 🔒 kholein.';
-  }else if(matched){
-    note.innerHTML='<b style="color:#4ade80">✓ Exact fit match!</b> Ab <b>✕</b> band karke is part ko apne haath se Torso par lagayein.';
-  }else if(naap.savedPx){
-    note.innerHTML='<span class="dot-a">A</span>–<span class="dot-b">B</span> ko Baju ke kandhe par rakho, phir <b>Match '+Math.round(naap.savedPx)+' px</b> dabao (HD bina blur).';
+    tip.innerHTML='<b>🔒 Locked:</b> <b>Copy Naap</b> dabao, phir seedha <b>Baju</b> par tap karo.';
+  }else if(isSameMatch||isBajuMatch){
+    tip.innerHTML='<b style="color:#4ade80">✓ Fit ho gaya!</b> Baju ko ungli se kandhe par rakho (slider se fine-tune karo).';
+  }else if(naap.lineOn){
+    tip.innerHTML=modeMatches
+      ?'<b>+</b> pins ko baju ke kandhe pe rakho → <b>Same ('+Math.round(naap.savedPx)+')</b> dabao.'
+      :'Patle <b>+</b> pins ko kandhe upar-neeche rakho → <b>Copy Line</b> dabao.';
+  }else if(showBaju){
+    tip.innerHTML='<b>Baju Fit</b> (1 tap) ya <b>Same</b> dabao — ya slider se size milao &amp; drag karo!';
   }else{
-    note.innerHTML='<span class="dot-a">A</span> aur <span class="dot-b">B</span> dot ko kandhe ke upar-neeche rakho, phir <b>Save Naap</b> dabao.';
+    tip.innerHTML='<b>Slider</b> khisko, baju ko ungli se hilao, ya doosre part pe tap karo.';
   }
 }
-function scaleLayerHdByFactor(l,factor){
+function scaleLayerHdByFactor(l,factor,commit){
+  if(commit===undefined)commit=true;
   if(!l||isBaseBg(l))return false;
   if(l.locked){hint.textContent=layerDisplayName(l)+' locked hai — Layers mein 🔒 kholein.';return false}
   let lb=layerBounds(l);if(!lb)return false;
   if(!isFinite(factor)||factor<=0)return false;
-  let bw=Math.max(1,lb.right-lb.left),bh=Math.max(1,lb.bottom-lb.top);
-  let minF=12/Math.min(bw,bh),maxF=Math.min(6,1600/Math.max(bw,bh));
-  let f=Math.max(minF,Math.min(maxF,factor));
-  if(Math.abs(f-1)<0.0005)return false;
-  let cx=(lb.left+lb.right)/2,cy=(lb.top+lb.bottom)/2;
-  let op=[f,0,0,f,cx-f*cx,cy-f*cy];
+  let bc=naap.baseCache;
+  let useFresh=!bc||bc.layerId!==l.id||bc.pos!==pos;
+  if(useFresh){
+    bc={
+      layerId:l.id,pos:pos,
+      canvas:(l.src&&l.src.img&&l.matrix&&!l.hdAlphaClip&&!l.hdPixelEdited)?null:cloneCanvas(l.canvas),
+      baseMatrix:l.matrix?l.matrix.slice():null,
+      op:[1,0,0,1,0,0],
+      cx:(lb.left+lb.right)/2,cy:(lb.top+lb.bottom)/2,
+      bw:Math.max(1,lb.right-lb.left),bh:Math.max(1,lb.bottom-lb.top),
+      baseDots:naap.byLayer[l.id]?{a:{...naap.byLayer[l.id].a},b:{...naap.byLayer[l.id].b}}:null
+    };
+  }
+  let curScale=bc.op[0]||1;
+  let targetScale=curScale*factor;
+  let minS=12/Math.min(bc.bw,bc.bh),maxS=Math.min(6,1500/Math.max(bc.bw,bc.bh));
+  targetScale=Math.max(minS,Math.min(maxS,targetScale));
+  let stepF=targetScale/curScale;
+  if(Math.abs(stepF-1)<0.0005)return false;
+  let cx=bc.cx,cy=bc.cy;
+  let cum=[targetScale,0,0,targetScale,cx-targetScale*cx,cy-targetScale*cy];
   let ctx=l.canvas.getContext('2d');
-  if(l.src&&l.src.img&&l.matrix&&!l.hdAlphaClip&&!l.hdPixelEdited){
-    l.matrix=oispsMul(op,l.matrix);
+  if(l.src&&l.src.img&&bc.baseMatrix&&!l.hdAlphaClip&&!l.hdPixelEdited){
+    l.matrix=oispsMul(cum,bc.baseMatrix);
     ctx.clearRect(0,0,800,800);
     ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     let M=l.matrix;ctx.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);
     ctx.drawImage(l.src.img,0,0);ctx.restore();
-    naap.baseCache=null;
-  }else{
-    // Preserve crispness across consecutive +/- tweaks on cutout/filtered layers
-    let bc=naap.baseCache;
-    if(!bc||bc.layerId!==l.id||bc.pos!==pos){
-      bc={layerId:l.id,pos:pos,canvas:cloneCanvas(l.canvas),op:[1,0,0,1,0,0],baseMatrix:l.matrix?l.matrix.slice():null};
-    }
-    let cum=oispsMul(op,bc.op);
+  }else if(bc.canvas){
     if(bc.baseMatrix)l.matrix=oispsMul(cum,bc.baseMatrix);
-    else if(l.matrix)l.matrix=oispsMul(op,l.matrix);
     ctx.clearRect(0,0,800,800);
     ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
     ctx.setTransform(cum[0],cum[1],cum[2],cum[3],cum[4],cum[5]);
     ctx.drawImage(bc.canvas,0,0);ctx.restore();
-    naap.baseCache={layerId:l.id,pos:-1,canvas:bc.canvas,op:cum,baseMatrix:bc.baseMatrix};
   }
-  // Keep active g pointing to l's context if selected
   if(activeId===l.id)g=ctx;
-  // Scale A & B dots identically around (cx,cy) so A<->B readout confirms the new size
-  let dots=naap.byLayer[l.id];
-  if(dots&&dots.a&&dots.b){
-    dots.a.x=cx+(dots.a.x-cx)*f;dots.a.y=cy+(dots.a.y-cy)*f;
-    dots.b.x=cx+(dots.b.x-cx)*f;dots.b.y=cy+(dots.b.y-cy)*f;
+  if(bc.baseDots&&naap.byLayer[l.id]){
+    naap.byLayer[l.id].a.x=cx+(bc.baseDots.a.x-cx)*targetScale;
+    naap.byLayer[l.id].a.y=cy+(bc.baseDots.a.y-cy)*targetScale;
+    naap.byLayer[l.id].b.x=cx+(bc.baseDots.b.x-cx)*targetScale;
+    naap.byLayer[l.id].b.y=cy+(bc.baseDots.b.y-cy)*targetScale;
   }
-  state();
-  if(naap.baseCache&&naap.baseCache.layerId===l.id)naap.baseCache.pos=pos;
+  bc.op=cum;
+  naap.baseCache=bc;
+  if(commit){
+    state();
+    if(naap.baseCache===bc)naap.baseCache.pos=pos;
+  }else{
+    render();
+  }
   syncNaapUI();
   return true;
 }
 function attachNaapLayer(l){
   if(!l||isBaseBg(l)||!l.visible){naap.targetId=null;syncNaapUI();drawFrame();return}
-  naap.targetId=l.id;naap.baseCache=null;
+  naap.targetId=l.id;naap.baseCache=null;naap.sliding=false;
   if(activeId!==l.id){syncingFrame=true;selectLayer(l.id);syncingFrame=false;}
   frameId=l.id;
-  naapGetDots(l,false);
+  if(naap.lineOn)naapGetDots(l,false);
   syncNaapUI();drawFrame();
 }
 function openNaap(l){
   if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);
   let target=l||selectedPart()||current();
   if(!target||isBaseBg(target)||!target.visible){hint.textContent='Pehle koi body part (Torso ya Baju) select karein.';return}
-  naap.open=true;naap.drag=null;
+  naap.open=true;naap.drag=null;naap.sliding=false;
   mode='';toolFrameOn=false;panel.hidden=true;
   nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
   $('#naapPanel').hidden=false;
   screen.classList.add('naap-open');
   attachNaapLayer(target);
   hint.textContent=naap.savedPx
-    ?('Naap: A–B ko Baju ke kandhe par set karke Match '+Math.round(naap.savedPx)+' px dabao.')
-    :'Naap: A (peela) aur B (gulabi) dot ko kandhe par rakho, phir Save Naap dabao.';
+    ?'Baju Fit / Same dabao — ya slider khisko!'
+    :'Copy Naap dabao, phir seedha doosre part par tap karo.';
 }
 function closeNaap(silent){
   if(!naap.open)return;
+  if(naap.sliding){naap.sliding=false;state();}
   naap.open=false;naap.drag=null;naap.baseCache=null;
   $('#naapPanel').hidden=true;
   screen.classList.remove('naap-open');
@@ -2006,77 +2025,109 @@ function closeNaap(silent){
 }
 function drawNaapOverlay(){
   let l=naapTargetLayer();if(!l)return;
-  let lb=layerBounds(l),dots=naapGetDots(l,false);if(!lb||!dots)return;
+  let lb=layerBounds(l);if(!lb)return;
   let k=800/Math.max(1,can.getBoundingClientRect().width);
-  let r=Math.max(15,Math.min(34,14*k));
-  let a=dots.a,b=dots.b,d=naapDist(dots),dr=Math.round(d);
-  let matched=!!(naap.savedPx&&Math.abs(d-naap.savedPx)<=1.2);
-  let lineCol=matched?'#4ade80':'#38bdf8';
   hg.save();
-  // Subtle layer bounding box
-  hg.lineWidth=Math.max(1.5,1.2*k);
-  hg.strokeStyle=l.locked?'rgba(250,204,21,.75)':'rgba(255,255,255,.45)';
-  hg.setLineDash([7,5]);
+  hg.lineWidth=Math.max(1.4,1.2*k);
+  hg.strokeStyle=l.locked?'rgba(250,204,21,.8)':'rgba(56,189,248,.85)';
+  hg.setLineDash([6,4]);
   hg.strokeRect(lb.left,lb.top,lb.right-lb.left,lb.bottom-lb.top);
   hg.setLineDash([]);
-  // Measurement line halo + bright core
-  hg.lineCap='round';
-  hg.strokeStyle='rgba(0,0,0,.78)';hg.lineWidth=Math.max(5,4.2*k);
-  hg.beginPath();hg.moveTo(a.x,a.y);hg.lineTo(b.x,b.y);hg.stroke();
-  hg.strokeStyle=lineCol;hg.lineWidth=Math.max(2.6,2.2*k);
-  hg.beginPath();hg.moveTo(a.x,a.y);hg.lineTo(b.x,b.y);hg.stroke();
-  // End tick cross-bars perpendicular to A-B
-  if(d>2){
-    let ux=-(b.y-a.y)/d,uy=(b.x-a.x)/d,tk=Math.max(10,9*k);
-    hg.strokeStyle='rgba(0,0,0,.75)';hg.lineWidth=Math.max(4,3.4*k);
-    for(let pt of [a,b]){hg.beginPath();hg.moveTo(pt.x-ux*tk,pt.y-uy*tk);hg.lineTo(pt.x+ux*tk,pt.y+uy*tk);hg.stroke();}
-    hg.strokeStyle=lineCol;hg.lineWidth=Math.max(2,1.8*k);
-    for(let pt of [a,b]){hg.beginPath();hg.moveTo(pt.x-ux*tk,pt.y-uy*tk);hg.lineTo(pt.x+ux*tk,pt.y+uy*tk);hg.stroke();}
+  if(!naap.lineOn){
+    let bh=Math.round(lb.bottom-lb.top);
+    let txt='H: '+bh+' px';
+    let fs=Math.max(11,Math.min(20,9.5*k));
+    hg.font='bold '+Math.round(fs)+'px Arial';
+    let tw=hg.measureText(txt).width,pw=tw+fs*0.9,ph=fs*1.5;
+    let bx=Math.max(4,Math.min(796-pw,(lb.left+lb.right-pw)/2));
+    let by=lb.top-ph-6>=4?(lb.top-ph-6):Math.min(796-ph,lb.bottom+6);
+    hg.fillStyle='rgba(10,10,14,.86)';hg.strokeStyle=l.locked?'#facc15':'#38bdf8';hg.lineWidth=Math.max(1.2,k);
+    hg.beginPath();hg.roundRect?hg.roundRect(bx,by,pw,ph,ph/2):hg.rect(bx,by,pw,ph);hg.fill();hg.stroke();
+    hg.fillStyle=l.locked?'#facc15':'#fff';hg.textAlign='center';hg.textBaseline='middle';
+    hg.fillText(txt,bx+pw/2,by+ph/2+0.5);
+    hg.restore();
+    return;
   }
-  // Floating pill badge at midpoint
+  // Line mode ON: ultra-thin see-through crosshair (+) pins — NEVER blocks small parts!
+  let dots=naapGetDots(l,false);if(!dots){hg.restore();return}
+  let a=dots.a,b=dots.b,d=naapDist(dots),dr=Math.round(d);
+  let matched=!!(naap.savedPx&&naap.savedMode==='line'&&Math.abs(d-naap.savedPx)<=1.2);
+  let lineCol=matched?'#4ade80':'#38bdf8';
+  hg.lineCap='round';
+  hg.strokeStyle='rgba(0,0,0,.7)';hg.lineWidth=Math.max(2.6,2.4*k);
+  hg.beginPath();hg.moveTo(a.x,a.y);hg.lineTo(b.x,b.y);hg.stroke();
+  hg.strokeStyle=lineCol;hg.lineWidth=Math.max(1.4,1.3*k);
+  hg.beginPath();hg.moveTo(a.x,a.y);hg.lineTo(b.x,b.y);hg.stroke();
   let mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
   let txt=dr+' px'+(matched?' ✓':'');
-  let fs=Math.max(15,Math.min(28,12*k));
+  let fs=Math.max(11,Math.min(19,9.5*k));
   hg.font='bold '+Math.round(fs)+'px Arial';
-  let tw=hg.measureText(txt).width,pw=tw+fs*1.1,ph=fs*1.65;
-  let ox=mx+r*1.25+pw>796?-(r*1.25+pw):(r*1.25);
-  let bx=Math.max(4,Math.min(796-pw,mx+ox)),by=Math.max(4,Math.min(796-ph,my-ph/2));
-  hg.fillStyle='rgba(10,10,14,.92)';hg.strokeStyle=lineCol;hg.lineWidth=Math.max(1.8,1.5*k);
+  let tw=hg.measureText(txt).width,pw=tw+fs*0.9,ph=fs*1.5;
+  let off=Math.max(12,12*k);
+  let bx=mx+off+pw>796?Math.max(4,mx-off-pw):(mx+off);
+  let by=Math.max(4,Math.min(796-ph,my-ph/2));
+  hg.fillStyle='rgba(10,10,14,.9)';hg.strokeStyle=lineCol;hg.lineWidth=Math.max(1.2,k);
   hg.beginPath();hg.roundRect?hg.roundRect(bx,by,pw,ph,ph/2):hg.rect(bx,by,pw,ph);hg.fill();hg.stroke();
   hg.fillStyle=lineCol;hg.textAlign='center';hg.textBaseline='middle';
   hg.fillText(txt,bx+pw/2,by+ph/2+0.5);
-  // Crisp draggable dots A (yellow) and B (pink)
+  let r=Math.max(6,Math.min(14,6.5*k));
+  let ch=r*1.55;
   for(let [lbl,pt,col] of [['A',a,'#facc15'],['B',b,'#f472b6']]){
-    hg.beginPath();hg.fillStyle=col;hg.strokeStyle='#0a0a0d';hg.lineWidth=Math.max(2.6,2.2*k);
-    hg.arc(pt.x,pt.y,r,0,Math.PI*2);hg.fill();hg.stroke();
-    hg.fillStyle='#0a0a0d';hg.font='bold '+Math.round(r*1.05)+'px Arial';
-    hg.textAlign='center';hg.textBaseline='middle';
-    hg.fillText(lbl,pt.x,pt.y+0.5);
+    hg.strokeStyle='rgba(0,0,0,.75)';hg.lineWidth=Math.max(2.6,2.3*k);
+    hg.beginPath();hg.arc(pt.x,pt.y,r,0,Math.PI*2);hg.stroke();
+    hg.strokeStyle=col;hg.lineWidth=Math.max(1.5,1.4*k);
+    hg.beginPath();hg.arc(pt.x,pt.y,r,0,Math.PI*2);hg.stroke();
+    hg.beginPath();
+    hg.moveTo(pt.x-ch,pt.y);hg.lineTo(pt.x-r*0.55,pt.y);
+    hg.moveTo(pt.x+r*0.55,pt.y);hg.lineTo(pt.x+ch,pt.y);
+    hg.moveTo(pt.x,pt.y-ch);hg.lineTo(pt.x,pt.y-r*0.55);
+    hg.moveTo(pt.x,pt.y+r*0.55);hg.lineTo(pt.x,pt.y+ch);
+    hg.stroke();
+    hg.fillStyle=col;hg.beginPath();hg.arc(pt.x,pt.y,Math.max(1.5,1.2*k),0,Math.PI*2);hg.fill();
+    let lf=Math.max(9.5,Math.min(15,8.5*k));
+    hg.font='bold '+Math.round(lf)+'px Arial';
+    let lx=pt.x-ch-lf*0.65<6?(pt.x+ch+lf*0.65):(pt.x-ch-lf*0.65);
+    hg.fillStyle='#000';hg.fillText(lbl,lx+0.8,pt.y+0.8);
+    hg.fillStyle=col;hg.fillText(lbl,lx,pt.y);
   }
   hg.restore();
 }
 function naapHandlePointerDown(e,pt){
-  let l=naapTargetLayer(),dots=naapGetDots(l,false);
-  if(!l||!dots){hint.textContent='Pehle koi body part select karein.';return true}
+  let l=naapTargetLayer();
   let k=800/Math.max(1,can.getBoundingClientRect().width);
-  let hr=Math.max(30,28*k);
-  let da=Math.hypot(pt.x-dots.a.x,pt.y-dots.a.y),db=Math.hypot(pt.x-dots.b.x,pt.y-dots.b.y);
-  if(da<=hr||db<=hr){
-    let which=da<=db?'a':'b';
-    naap.drag={id:e.pointerId,kind:which,ox:dots[which].x-pt.x,oy:dots[which].y-pt.y};
-    return true;
-  }
-  // Check if finger touched near the A-B line segment (move both together)
-  let vx=dots.b.x-dots.a.x,vy=dots.b.y-dots.a.y,len2=vx*vx+vy*vy;
-  if(len2>16){
-    let t=Math.max(0,Math.min(1,((pt.x-dots.a.x)*vx+(pt.y-dots.a.y)*vy)/len2));
-    let px=dots.a.x+t*vx,py=dots.a.y+t*vy;
-    if(Math.hypot(pt.x-px,pt.y-py)<=hr*0.7){
-      naap.drag={id:e.pointerId,kind:'both',sx:pt.x,sy:pt.y,ax:dots.a.x,ay:dots.a.y,bx:dots.b.x,by:dots.b.y};
-      return true;
+  let hr=Math.max(26,26*k);
+  if(naap.lineOn&&l){
+    let dots=naapGetDots(l,false);
+    if(dots){
+      let da=Math.hypot(pt.x-dots.a.x,pt.y-dots.a.y),db=Math.hypot(pt.x-dots.b.x,pt.y-dots.b.y);
+      if(da<=hr||db<=hr){
+        let which=da<=db?'a':'b';
+        naap.drag={id:e.pointerId,kind:which,ox:dots[which].x-pt.x,oy:dots[which].y-pt.y};
+        return true;
+      }
+      let vx=dots.b.x-dots.a.x,vy=dots.b.y-dots.a.y,len2=vx*vx+vy*vy;
+      if(len2>16){
+        let t=Math.max(0,Math.min(1,((pt.x-dots.a.x)*vx+(pt.y-dots.a.y)*vy)/len2));
+        let px=dots.a.x+t*vx,py=dots.a.y+t*vy;
+        if(Math.hypot(pt.x-px,pt.y-py)<=hr*0.6){
+          naap.drag={id:e.pointerId,kind:'both',sx:pt.x,sy:pt.y,ax:dots.a.x,ay:dots.a.y,bx:dots.b.x,by:dots.b.y};
+          return true;
+        }
+      }
     }
   }
-  // Outside tap: NEVER close Naap panel! Pan only if BG zoom unlocked & zoomed in
+  let hit=photoHit(pt);
+  if(hit){
+    if(!l||hit.id!==l.id){
+      attachNaapLayer(hit);
+      hint.textContent=layerDisplayName(hit)+(hit.locked?' 🔒 select hua (Copy Naap kar sakte ho).':' select hua.');
+    }
+    if(!naap.lineOn&&!hit.locked){
+      box=layerBounds(hit);
+      if(box){naap.baseCache=null;captureLayerDrag(e,pt,'move');}
+    }
+    return true;
+  }
   if(!bgViewLocked&&viewScale>1.02){pan={id:e.pointerId,x:e.clientX,y:e.clientY,startX:panX,startY:panY}}
   return true;
 }
@@ -2099,67 +2150,65 @@ function naapHandlePointerEnd(e){
 }
 $('#layerNaap').onclick=e=>{e.preventDefault();openNaap(selectedPart())};
 $('#npClose').onclick=()=>closeNaap(false);
-$('#npSave').onclick=()=>{
-  let l=naapTargetLayer(),dots=naapGetDots(l,false),d=naapDist(dots);
-  if(!l||d<4)return;
-  naap.savedPx=d;naap.savedFrom=layerDisplayName(l);
+$('#npLineBtn').onclick=()=>{
+  naap.lineOn=!naap.lineOn;
+  let l=naapTargetLayer();
+  if(naap.lineOn&&l)naapGetDots(l,false);
   syncNaapUI();drawFrame();
-  hint.textContent='Naap '+Math.round(d)+' px save ho gaya ('+naap.savedFrom+')! Ab Baju select karke Naap → Match dabao.';
+  hint.textContent=naap.lineOn?'Kandha Line ON — patle + pins ko kandhe par set karein.':'Simple Size mode ON — seedha slider khisko ya Copy/Fit dabao.';
 };
-$('#npMatch').onclick=()=>{
-  let l=naapTargetLayer(),dots=naapGetDots(l,false),d=naapDist(dots);
-  if(!l||!naap.savedPx||d<4)return;
-  if(Math.abs(d-naap.savedPx)<=0.5){hint.textContent='Naap pehle se exact '+Math.round(naap.savedPx)+' px match hai!';return}
-  if(scaleLayerHdByFactor(l,naap.savedPx/d)){
-    hint.textContent=layerDisplayName(l)+' exact '+Math.round(naap.savedPx)+' px par HD fit ho gaya! Ab haath se Torso par lagayein.';
+$('#npCopy').onclick=()=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  if(!l||cur<4)return;
+  naap.savedPx=cur;naap.savedMode=naap.lineOn?'line':'h';naap.savedFrom=layerDisplayName(l);naap.savedFromId=l.id;
+  syncNaapUI();drawFrame();
+  hint.textContent='Copy ho gaya: '+Math.round(cur)+' px! Ab seedha Baju par tap karo (band karne ki zaroorat nahi).';
+};
+$('#npBajuFit').onclick=()=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  if(!l||!naap.savedPx||naap.savedMode!=='h'||naap.lineOn||cur<4)return;
+  let target=Math.max(16,naap.savedPx*0.67);
+  if(scaleLayerHdByFactor(l,target/cur,true)){
+    hint.textContent=layerDisplayName(l)+' Baju Fit ('+Math.round(target)+' px) ho gaya! Ungli se kandhe par bitha do.';
   }
 };
-$('#npSetAb').onclick=()=>{
-  let l=naapTargetLayer(),dots=naapGetDots(l,false),d=naapDist(dots);
-  let target=parseFloat($('#npTarget').value);
-  if(!l||d<4||!isFinite(target)||target<4)return;
-  if(scaleLayerHdByFactor(l,target/d)){
-    hint.textContent=layerDisplayName(l)+' ka jod naap '+Math.round(target)+' px set ho gaya (HD).';
+$('#npSameFit').onclick=()=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  if(!l||!naap.savedPx||naap.savedMode!==(naap.lineOn?'line':'h')||cur<4)return;
+  if(Math.abs(cur-naap.savedPx)<=0.5){hint.textContent='Pehle se exact '+Math.round(naap.savedPx)+' px fit hai!';return}
+  if(scaleLayerHdByFactor(l,naap.savedPx/cur,true)){
+    hint.textContent=layerDisplayName(l)+' exact '+Math.round(naap.savedPx)+' px par HD fit ho gaya!';
   }
-};
-$('#npMinus').onclick=()=>{
-  let l=naapTargetLayer(),dots=naapGetDots(l,false),d=naapDist(dots);
-  if(!l||d<5)return;
-  let target=Math.max(4,Math.round(d)-1);
-  scaleLayerHdByFactor(l,target/d);
-};
-$('#npPlus').onclick=()=>{
-  let l=naapTargetLayer(),dots=naapGetDots(l,false),d=naapDist(dots);
-  if(!l||d<4)return;
-  let target=Math.min(1200,Math.round(d)+1);
-  scaleLayerHdByFactor(l,target/d);
 };
 $('#npResetDots').onclick=()=>{
   let l=naapTargetLayer();if(!l)return;
   naapGetDots(l,true);syncNaapUI();drawFrame();
-  hint.textContent='A aur B dots wapas center ho gaye.';
 };
-$('#npW').oninput=()=>{
-  naap.lastDim='w';
-  let l=naapTargetLayer(),lb=l?layerBounds(l):null;if(!lb)return;
-  let nw=parseFloat($('#npW').value),bw=lb.right-lb.left,bh=lb.bottom-lb.top;
-  if(isFinite(nw)&&nw>0&&bw>0)$('#npH').value=Math.max(1,Math.round(nw*bh/bw));
+$('#npMinus').onclick=()=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  if(!l||cur<=8)return;
+  let t=Math.max(naap.lineOn?8:16,Math.round(cur)-2);
+  scaleLayerHdByFactor(l,t/cur,true);
 };
-$('#npH').oninput=()=>{
-  naap.lastDim='h';
-  let l=naapTargetLayer(),lb=l?layerBounds(l):null;if(!lb)return;
-  let nh=parseFloat($('#npH').value),bw=lb.right-lb.left,bh=lb.bottom-lb.top;
-  if(isFinite(nh)&&nh>0&&bh>0)$('#npW').value=Math.max(1,Math.round(nh*bw/bh));
+$('#npPlus').onclick=()=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  if(!l||cur<4)return;
+  let t=Math.min(1200,Math.round(cur)+2);
+  scaleLayerHdByFactor(l,t/cur,true);
 };
-$('#npSetDim').onclick=()=>{
-  let l=naapTargetLayer(),lb=l?layerBounds(l):null;if(!lb)return;
-  let bw=Math.max(1,lb.right-lb.left),bh=Math.max(1,lb.bottom-lb.top);
-  let f=1;
-  if(naap.lastDim==='w'){let nw=parseFloat($('#npW').value);if(!isFinite(nw)||nw<12)return;f=nw/bw;}
-  else{let nh=parseFloat($('#npH').value);if(!isFinite(nh)||nh<12)return;f=nh/bh;}
-  if(scaleLayerHdByFactor(l,f)){
-    let nb=layerBounds(l);
-    hint.textContent=layerDisplayName(l)+' size '+Math.round(nb.right-nb.left)+'×'+Math.round(nb.bottom-nb.top)+' px set ho gaya (HD).';
+$('#npSlider').oninput=e=>{
+  let l=naapTargetLayer(),cur=naapCurMetric(l);
+  let target=parseFloat(e.target.value);
+  if(!l||l.locked||!isFinite(target)||target<8||cur<4)return;
+  naap.sliding=true;
+  scaleLayerHdByFactor(l,target/cur,false);
+};
+$('#npSlider').onchange=()=>{
+  if(naap.sliding){
+    naap.sliding=false;
+    state();
+    if(naap.baseCache)naap.baseCache.pos=pos;
+    syncNaapUI();
   }
 };
 
