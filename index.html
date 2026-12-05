@@ -676,8 +676,8 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <section id="editorScreen" class="editor-screen" hidden>
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
-<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Size panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0 × 0</span><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row"><button type="button" id="npMinus" class="np-step" aria-label="Chhota">−</button><input type="range" id="npSlider" class="np-range" min="16" max="760" step="1" value="100" aria-label="Size slider"><button type="button" id="npPlus" class="np-step" aria-label="Bada">+</button><span id="npVal" class="np-val">100 px</span></div><div id="npTip" class="np-tip"><b>1.</b> Torso pe <b>Copy Naap</b> dabao &nbsp;·&nbsp; <b>2.</b> Seedha Baju pe tap karke <b>Baju Fit</b> dabao.</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> ya <b>Right Jod</b> dabao — HD size + layer khud fit hoga!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp12</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Size panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0 × 0</span><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row"><button type="button" id="npMinus" class="np-step" aria-label="Chhota">−</button><input type="range" id="npSlider" class="np-range" min="16" max="760" step="1" value="100" aria-label="Size slider"><button type="button" id="npPlus" class="np-step" aria-label="Bada">+</button><span id="npVal" class="np-val">100 px</span></div><div id="npTip" class="np-tip"><b>1.</b> Torso pe <b>Copy Naap</b> dabao &nbsp;·&nbsp; <b>2.</b> Seedha Baju pe tap karke <b>Baju Fit</b> dabao.</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button><button type="button" id="jdPatch" class="jd-mini jd-mini-patch" aria-pressed="false" title="Shoulder ke peeche skin-colour circle patch chhupayein"><span id="jdPatchDot" class="jd-swatch" aria-hidden="true"></span><span>Patch</span></button></div><div class="jd-rot-box" id="jdRotBox"><div class="jd-rot-top"><span class="jd-rot-lbl"><span class="jd-rot-dot" aria-hidden="true"></span>SHOULDER</span><span class="jd-rot-lim">0°</span><input id="jdRot" class="jd-rot-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder angle slider 0 to 180 degrees"><span class="jd-rot-lim">180°</span><span id="jdRotVal" class="jd-rot-val">0°</span></div><div class="jd-rot-btns"><button type="button" id="jdRot0" class="jd-rbtn is-active">0°</button><button type="button" id="jdRot90" class="jd-rbtn">90°</button><button type="button" id="jdRot180" class="jd-rbtn">180°</button><button type="button" id="jdRotReset" class="jd-rbtn jd-rbtn-reset">RESET</button></div></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp13</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -806,7 +806,27 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 .editor-screen.jod-open #selectionBar,.editor-screen.jod-open #toolPanel{display:none !important}
 .sb-btn-jod{background:#22c55e !important;color:#052e16 !important;font-weight:800 !important}
 .sb-btn-jod:active{background:#16a34a !important}
-.jod-panel{background:#000;color:#fff;border-top:1px solid #35353c;max-height:35dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
+.jod-panel{background:#000;color:#fff;border-top:1px solid #35353c;max-height:44dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
+/* OISPSUI-ShoulderRig: Shoulder rotate slider + 0°/90°/180°/RESET + skin circle patch toggle inside JOD panel */
+.jd-ov-badge{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.45);color:#4ade80;font:800 9.5px/1 Arial,sans-serif;margin-left:5px;vertical-align:middle}
+.jd-mini-patch{gap:4px}
+.jd-mini-patch .jd-swatch{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.7);flex:none;background:#f3b68b}
+.jd-rot-box{background:#0d0d12;border:1px solid #2b2b35;border-radius:10px;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px}
+.jd-rot-top{display:flex;align-items:center;gap:6px}
+.jd-rot-lbl{display:inline-flex;align-items:center;gap:4px;font:800 10.5px/1 Arial,sans-serif;letter-spacing:.3px;color:#fff;white-space:nowrap;flex:none}
+.jd-rot-dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;flex:none}
+.jd-rot-lim{font:700 9.5px/1 Arial,sans-serif;color:#a1a1aa;flex:none}
+.jd-rot-slider{flex:1 1 auto;min-width:0;height:22px;margin:0;accent-color:#38bdf8;cursor:pointer}
+.jd-rot-slider:disabled{opacity:.35;cursor:not-allowed}
+.jd-rot-val{min-width:34px;text-align:right;font:800 11.5px/1 Arial,sans-serif;color:#38bdf8;flex:none}
+.jd-rot-btns{display:flex;align-items:center;gap:5px}
+.jd-rbtn{flex:1 1 0;min-width:0;height:30px;padding:0 6px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;color:#0a0a0c;font:800 11.5px/1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.jd-rbtn:active{background:#e4e4e7}
+.jd-rbtn.is-active{background:#38bdf8;border-color:#38bdf8;color:#082f49}
+.jd-rbtn-reset{background:#1c1c24;border-color:#52525b;color:#fff}
+.jd-rbtn-reset:active{background:#2e2e38}
+.jd-rbtn:disabled{opacity:.35;cursor:not-allowed}
+
 .jod-panel[hidden]{display:none}
 .jd-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:5px;padding:7px 10px;background:#0b0b0f;border-bottom:1px solid #24242c}
 .jd-title{font-size:12px;font-weight:800;letter-spacing:.2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
@@ -1769,10 +1789,10 @@ if($('#partsUploadInput')){$('#partsUploadInput').onchange=async e=>{
 }}
 $('#partsOpen').onclick=async()=>{let el=$('#partsPanel');el.hidden=!el.hidden;$('#partsOpen').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden){$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');renderParts();if(!partsLoaded){await ensurePartsLoaded();renderParts()}}};$('#partsClose').onclick=()=>{$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false')};
 ensurePartsLoaded();
-function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
-function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);if(typeof naap!=='undefined'){naap.baseCache=null;if(naap.open)syncNaapUI();}if(typeof jod!=='undefined'){jod.cache={};jod.pins.armId=null;jod.pins.bodyId=null;if(jod.open)syncJodUI();}render();buttons()}
+function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
+function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);if(typeof naap!=='undefined'){naap.baseCache=null;if(naap.open)syncNaapUI();}if(typeof jod!=='undefined'){jod.cache={};jod.pins.armId=null;jod.pins.bodyId=null;if(jod.open)syncJodUI();}render();buttons()}
 function state(){enforceBgBottom();history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons()}
-window.__LDEBUG=()=>({pos,bgViewLocked,viewScale,panX,panY,activeFingers:fingers.size,naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,lineOn:naap.lineOn,savedPx:naap.savedPx,savedMode:naap.savedMode,savedFromId:naap.savedFromId,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),jod:(typeof jod!=='undefined'?{open:jod.open,armId:jod.armId,bodyId:jod.bodyId,pinsOn:jod.pinsOn,side:jod.side,lastIsFull:!!jod.lastIsFull,pins:jod.pins,linked:layers.filter(x=>x.jodParentId).map(x=>({id:x.id,parent:x.jodParentId,side:x.jodSide,pivot:x.jodPivot}))}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
+window.__LDEBUG=()=>({pos,bgViewLocked,viewScale,panX,panY,activeFingers:fingers.size,naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,lineOn:naap.lineOn,savedPx:naap.savedPx,savedMode:naap.savedMode,savedFromId:naap.savedFromId,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),jod:(typeof jod!=='undefined'?{open:jod.open,armId:jod.armId,bodyId:jod.bodyId,pinsOn:jod.pinsOn,side:jod.side,lastIsFull:!!jod.lastIsFull,pins:jod.pins,linked:layers.filter(x=>x.jodParentId).map(x=>({id:x.id,parent:x.jodParentId,side:x.jodSide,pivot:x.jodPivot,overlap:x.jodOverlap||0,angle:x.jodAngle||0,patch:x.jodPatch||null}))}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
 function init(colorValue){if(typeof closeArmTest==='function')closeArmTest(false);if(typeof closeNaap==='function'){closeNaap(true);naap.byLayer={};naap.savedPx=null;naap.savedMode='h';naap.savedFrom='';naap.savedFromId=null;naap.lineOn=false;}if(typeof closeJod==='function'){closeJod(true);jod.armId=null;jod.bodyId=null;jod.pinsOn=false;jod.cache={};jod.pins={b1:null,b2:null,a1:null,a2:null,bodyId:null,armId:null};jod.lastJoined=false;}stageChoice=colorValue||'';$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');ensurePartsLoaded().then(()=>renderParts());renderParts();setProjectBounds({x:0,y:0,w:800,h:800});bgViewLocked=true;clearCanvasPointers();resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=bgFillStyle(g,colorValue,0,0,800,800);g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
 document.querySelectorAll('#backgroundScreen .color-choice').forEach(b=>b.addEventListener('click',()=>{editorOrigin='background';init(b.dataset.color)}));
 const recentPhotos=[];
@@ -1905,6 +1925,7 @@ function pixSmall(src,grid){
   return pixScratch}
 function drawLayer(ctx,l){
   let ox=l.ox||0,oy=l.oy||0;
+  if(typeof drawJodPatch==='function'&&l.jodPatch&&l.jodPatch.on)drawJodPatch(ctx,l,1,0,0);
   if(!l.pixArt){ctx.drawImage(l.canvas,ox,oy);return}
   let grid=l.pixArt,small=pixSmall(l.canvas,grid);
   ctx.imageSmoothingEnabled=false;ctx.imageSmoothingQuality='low';
@@ -2005,6 +2026,7 @@ function buildHdExportCanvas(){
       oc.fillRect(0,0,W,H);
       continue;
     }
+    if(typeof drawJodPatch==='function'&&l.jodPatch&&l.jodPatch.on)drawJodPatch(oc,l,S,b.x,b.y);
     if(l.pixArt){
       let grid=l.pixArt,small=pixSmall(l.canvas,grid);
       oc.save();
@@ -2874,10 +2896,275 @@ function jodPopulateAutoPins(body,arm,side){
   }
 }
 
+
+/* OISPSUI-ShoulderRig: 30px overlap + Back layer + hidden skin-colour circle patch + Shoulder 0-180° slider/presets/RESET */
+const JOD_OVERLAP_PX=30;
+let jodRotRaf=0;
+
+function drawJodPatch(ctx,l,S,bx,by){
+  let p=l&&l.jodPatch;
+  if(!p||!p.on||!(p.r>0))return;
+  let ox=l.ox||0,oy=l.oy||0;
+  let cx=(p.x+ox-bx)*S,cy=(p.y+oy-by)*S,r=p.r*S;
+  if(!isFinite(cx)||!isFinite(cy)||!isFinite(r)||r<=0.5)return;
+  ctx.save();
+  let grad=ctx.createRadialGradient(cx-r*0.12,cy-r*0.12,r*0.1,cx,cy,r);
+  grad.addColorStop(0,p.fill||'#f3b68b');
+  grad.addColorStop(0.76,p.fill||'#f3b68b');
+  grad.addColorStop(1,p.rim||'#d99a6f');
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.fillStyle=grad;ctx.fill();
+  if(p.stroke){
+    ctx.lineWidth=Math.max(1,1.35*S);
+    ctx.strokeStyle=p.stroke;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function jodSampleSkinColor(arm,body,cx,cy,rad){
+  let rs=[],gs=[],bs=[],ar=[],ag=[],ab=[];
+  let sampleFrom=(layer,sx,sy,sr,preferSkin)=>{
+    if(!layer||!layer.canvas)return;
+    let d=layer.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800).data;
+    let x0=Math.max(0,Math.floor(sx-sr)),x1=Math.min(799,Math.ceil(sx+sr));
+    let y0=Math.max(0,Math.floor(sy-sr)),y1=Math.min(799,Math.ceil(sy+sr));
+    let r2=sr*sr,step=Math.max(1,Math.floor(sr/22));
+    for(let y=y0;y<=y1;y+=step){
+      let dy=y-sy,row=y*800;
+      for(let x=x0;x<=x1;x+=step){
+        let dx=x-sx;if(dx*dx+dy*dy>r2)continue;
+        let i=(row+x)*4;
+        if(d[i+3]<200)continue;
+        let r=d[i],gr=d[i+1],b=d[i+2],sm=r+gr+b;
+        if(sm<210||sm>725)continue;
+        ar.push(r);ag.push(gr);ab.push(b);
+        if(preferSkin&&r>=gr&&gr>=b&&(r-b)>=14&&r>=135){rs.push(r);gs.push(gr);bs.push(b);}
+      }
+    }
+  };
+  sampleFrom(arm,cx,cy,Math.max(24,rad),true);
+  if(rs.length<8&&body){
+    let bb=layerBounds(body);
+    if(bb)sampleFrom(body,(bb.left+bb.right)*0.5,bb.top+(bb.bottom-bb.top)*0.16,Math.max(24,(bb.right-bb.left)*0.32),true);
+  }
+  let med=(arr)=>{if(!arr.length)return 0;let s=arr.slice().sort((a,b)=>a-b);return s[s.length>>1];};
+  let rm=243,gm=186,bm=145;
+  if(rs.length>=8){rm=med(rs);gm=med(gs);bm=med(bs);}
+  else if(ar.length>=8){rm=med(ar);gm=med(ag);bm=med(ab);}
+  let rr=Math.max(0,Math.round(rm*0.87)),rg=Math.max(0,Math.round(gm*0.87)),rb=Math.max(0,Math.round(bm*0.87));
+  let sr=Math.max(0,Math.round(rm*0.56)),sg=Math.max(0,Math.round(gm*0.56)),sb=Math.max(0,Math.round(bm*0.56));
+  return{
+    fill:`rgb(${rm},${gm},${bm})`,
+    rim:`rgb(${rr},${rg},${rb})`,
+    stroke:`rgba(${sr},${sg},${sb},0.55)`
+  };
+}
+
+function jodArmOuterEdgeAt(arm,yTarget,side){
+  let d=arm.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800).data;
+  let y0=Math.max(0,Math.round(yTarget-6)),y1=Math.min(799,Math.round(yTarget+6));
+  let vals=[];
+  for(let y=y0;y<=y1;y++){
+    let row=y*800;
+    if(side==='right'){
+      for(let x=799;x>=0;x--){if(d[(row+x)*4+3]>24){vals.push(x);break;}}
+    }else{
+      for(let x=0;x<800;x++){if(d[(row+x)*4+3]>24){vals.push(x);break;}}
+    }
+  }
+  if(!vals.length){let lb=layerBounds(arm);return lb?(side==='right'?lb.right:lb.left):400;}
+  vals.sort((a,b)=>a-b);
+  return vals[vals.length>>1];
+}
+
+function jodComputePivotAndPatch(arm,body,side,td){
+  let dTy=Math.max(12,Math.abs(td.t2.y-td.t1.y));
+  let sign=(side==='left'?1:-1);
+  let yProbe=td.t1.y+dTy*0.36;
+  let armOuter=jodArmOuterEdgeAt(arm,yProbe,side);
+  let deltoidSpan=side==='right'?(armOuter-td.t1.x):(td.t1.x-armOuter);
+  if(deltoidSpan<14){let lb=layerBounds(arm);deltoidSpan=lb?Math.max(18,(lb.right-lb.left)*0.7):36;}
+  // Anatomical ball-joint pivot centered inside deltoid dome so 90° extends straight out & 180° lifts straight UP beside shoulder
+  let pivX=Math.max(12,Math.min(788,td.t1.x-sign*(deltoidSpan*0.46)));
+  let pivY=Math.max(12,Math.min(788,td.t1.y+dTy*0.38));
+
+  // Hidden skin-colour circle patch right inside shoulder socket (clamped so 0° NEVER protrudes!)
+  let outPastPit=Math.max(0,side==='right'?(armOuter-td.t2.x):(td.t2.x-armOuter));
+  let px=(td.t1.x+td.t2.x)*0.5-sign*(outPastPit*0.08);
+  let py=td.t1.y+dTy*0.41;
+  let maxTop=Math.max(8,py-(td.t1.y+4));
+  let maxBot=Math.max(8,(td.t2.y-2)-py);
+  let maxOut=Math.max(8,Math.abs(armOuter-px)-2);
+  let pr=Math.min(dTy*0.32,Math.max(10,deltoidSpan*0.52),maxTop,maxBot,maxOut);
+  pr=Math.max(8,Math.min(72,pr));
+
+  let col=jodSampleSkinColor(arm,body,pivX,pivY,Math.max(24,dTy*0.42));
+  return{
+    pivot:{x:pivX,y:pivY},
+    patch:{x:px,y:py,r:pr,fill:col.fill,rim:col.rim,stroke:col.stroke,on:true}
+  };
+}
+
+function jodEnsureRestPose(arm,body){
+  if(!arm)return false;
+  if(!arm.jodSide&&body){
+    let ab=layerBounds(arm),bb=layerBounds(body);
+    if(ab&&bb)arm.jodSide=((ab.left+ab.right)*0.5>=(bb.left+bb.right)*0.5)?'right':'left';
+  }
+  if(!arm.jodSide)arm.jodSide=jod.side||'right';
+  if(!arm.jodPivot){
+    let ab=layerBounds(arm);if(!ab)return false;
+    let bw=ab.right-ab.left,bh=ab.bottom-ab.top;
+    let isR=arm.jodSide==='right';
+    arm.jodPivot={x:isR?(ab.left+bw*0.32):(ab.right-bw*0.32),y:ab.top+Math.min(bh*0.18,bw*0.52)};
+  }
+  let cleanHd=!!(arm.src&&arm.src.img&&arm.matrix&&!arm.hdAlphaClip&&!arm.hdPixelEdited);
+  if(cleanHd){
+    if(!arm.jodRestMatrix){
+      let curDeg=Number(arm.jodAngle)||0;
+      if(Math.abs(curDeg)>0.01){
+        let sgn=(arm.jodSide==='right'?-1:1);
+        arm.jodRestMatrix=oispsMul(armRotMat(arm.jodPivot.x,arm.jodPivot.y,-sgn*curDeg*Math.PI/180),arm.matrix);
+      }else{
+        arm.jodRestMatrix=arm.matrix.slice();
+      }
+    }
+  }else{
+    if(!arm.jodRestCanvas||arm.jodRestPos!==pos){
+      let curDeg=Number(arm.jodAngle)||0;
+      if(Math.abs(curDeg)<0.01||!arm.jodRestCanvas){
+        arm.jodRestCanvas=cloneCanvas(arm.canvas);
+        arm.jodRestMatrix=arm.matrix?arm.matrix.slice():null;
+      }
+      arm.jodRestPos=pos;
+    }
+  }
+  return true;
+}
+
+function jodResetToZeroBeforeJoin(arm){
+  if(!arm||!arm.jodAngle||Math.abs(arm.jodAngle)<0.01)return;
+  let cleanHd=!!(arm.src&&arm.src.img&&arm.jodRestMatrix&&!arm.hdAlphaClip&&!arm.hdPixelEdited);
+  let ctx=arm.canvas.getContext('2d');
+  if(cleanHd){
+    arm.matrix=arm.jodRestMatrix.slice();
+    ctx.clearRect(0,0,800,800);ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+    let M=arm.matrix;ctx.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);
+    ctx.drawImage(arm.src.img,0,0);ctx.restore();
+  }else if(arm.jodRestCanvas){
+    ctx.clearRect(0,0,800,800);ctx.drawImage(arm.jodRestCanvas,0,0);
+    if(arm.jodRestMatrix)arm.matrix=arm.jodRestMatrix.slice();
+  }
+  arm.jodAngle=0;
+  if(arm._arm)arm._arm=null;
+}
+
+function jodSetAngle(deg,commit){
+  let{arm,body}=jodResolvePair();
+  if(!arm||arm.locked)return false;
+  deg=Math.max(0,Math.min(180,Math.round(deg)));
+  if(!jodEnsureRestPose(arm,body))return false;
+  let piv=arm.jodPivot;
+  let sgn=(arm.jodSide==='right'?-1:1);
+  let rad=sgn*deg*Math.PI/180;
+  let rotM=armRotMat(piv.x,piv.y,rad);
+  let ctx=arm.canvas.getContext('2d');
+  let cleanHd=!!(arm.src&&arm.src.img&&arm.jodRestMatrix&&!arm.hdAlphaClip&&!arm.hdPixelEdited);
+  ctx.clearRect(0,0,800,800);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(cleanHd){
+    arm.matrix=deg===0?arm.jodRestMatrix.slice():oispsMul(rotM,arm.jodRestMatrix);
+    let M=arm.matrix;ctx.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);
+    ctx.drawImage(arm.src.img,0,0);
+  }else if(arm.jodRestCanvas){
+    if(deg!==0){ctx.translate(piv.x,piv.y);ctx.rotate(rad);ctx.translate(-piv.x,-piv.y);}
+    ctx.drawImage(arm.jodRestCanvas,0,0);
+    if(arm.jodRestMatrix)arm.matrix=deg===0?arm.jodRestMatrix.slice():oispsMul(rotM,arm.jodRestMatrix);
+  }
+  ctx.restore();
+  if(activeId===arm.id)g=ctx;
+  arm.jodAngle=deg;
+  if(arm._arm)arm._arm=null;
+  if(jod.cache[arm.id])delete jod.cache[arm.id];
+  if(commit){
+    state();
+    arm.jodRestPos=pos;
+  }else{
+    render();
+  }
+  syncJodUI();
+  return true;
+}
+
+function jodAnimateAngle(targetDeg,isReset){
+  if(jodRotRaf){cancelAnimationFrame(jodRotRaf);jodRotRaf=0;}
+  let{arm}=jodResolvePair();
+  if(!arm||arm.locked)return;
+  targetDeg=Math.max(0,Math.min(180,Math.round(targetDeg)));
+  let startDeg=Number(arm.jodAngle)||0;
+  if(startDeg===targetDeg){
+    jodSetAngle(targetDeg,false);
+    if(isReset)hint.textContent='Shoulder 0° reset ho gaya.';
+    else hint.textContent='Shoulder '+targetDeg+'° test'+(arm.jodPatch&&arm.jodPatch.on?' · Skin patch ON (no gap)':'')+'.';
+    return;
+  }
+  let t0=performance.now(),dur=150;
+  let step=(now)=>{
+    let u=Math.min(1,(now-t0)/dur);
+    let ease=1-Math.pow(1-u,3);
+    let cur=Math.round(startDeg+(targetDeg-startDeg)*ease);
+    if(u<1){
+      jodSetAngle(cur,false);
+      jodRotRaf=requestAnimationFrame(step);
+    }else{
+      jodRotRaf=0;
+      jodSetAngle(targetDeg,true);
+      if(isReset)hint.textContent='Shoulder 0° reset ho gaya.';
+      else hint.textContent='Shoulder '+targetDeg+'° test'+(arm.jodPatch&&arm.jodPatch.on?' · Skin patch ON (no gap)':'')+'.';
+    }
+  };
+  jodRotRaf=requestAnimationFrame(step);
+}
+
+function jodTogglePatch(){
+  let{arm,body}=jodResolvePair();
+  if(!arm||arm.locked)return;
+  if(arm.jodPatch){
+    arm.jodPatch.on=!arm.jodPatch.on;
+  }else{
+    let side=arm.jodSide;
+    if(!side&&body){
+      let ab=layerBounds(arm),bb=layerBounds(body);
+      if(ab&&bb)side=((ab.left+ab.right)*0.5>=(bb.left+bb.right)*0.5)?'right':'left';
+    }
+    side=side||jod.side||'right';
+    arm.jodSide=side;
+    let td=body?jodDetectTorsoArmhole(body,side):null;
+    if(td){
+      let pp=jodComputePivotAndPatch(arm,body,side,td);
+      if(!arm.jodPivot)arm.jodPivot=pp.pivot;
+      arm.jodPatch=pp.patch;
+    }else{
+      jodEnsureRestPose(arm,body);
+      let ab=layerBounds(arm);
+      let r=ab?Math.max(12,Math.min(48,(ab.right-ab.left)*0.32)):24;
+      let col=jodSampleSkinColor(arm,body,arm.jodPivot.x,arm.jodPivot.y,r*1.3);
+      arm.jodPatch={x:arm.jodPivot.x,y:arm.jodPivot.y,r,fill:col.fill,rim:col.rim,stroke:col.stroke,on:true};
+    }
+  }
+  state();syncJodUI();render();
+  hint.textContent=arm.jodPatch.on
+    ?'Skin-colour shoulder patch ON — ghumane par gap nahi dikhega!'
+    :'Shoulder patch OFF.';
+}
+
 function jodAutoJoin(side){
   let{arm,body}=jodResolvePair();
   if(!arm||!body){hint.textContent='Pehle canvas par 2 parts lao (1 Traso + 1 Haath / Baju).';return false}
   if(arm.locked){hint.textContent=layerDisplayName(arm)+' locked hai — Layers mein 🔒 kholein.';return false}
+  if(jodRotRaf){cancelAnimationFrame(jodRotRaf);jodRotRaf=0;}
+  jodResetToZeroBeforeJoin(arm);
   jod.side=side;
   let td=jodDetectTorsoArmhole(body,side);
   let ad=jodDetectArmSeam(arm);
@@ -2895,23 +3182,32 @@ function jodAutoJoin(side){
 
   let a1sx=ad.a1.x*sx,a1sy=ad.a1.y*sy;
   let a2sx=ad.a2.x*sx,a2sy=ad.a2.y*sy;
-  let tuck=Math.max(1.5,Math.min(dTy*0.13,td.strapPx*0.55,td.bodyW*0.065));
+  // 30px inward shoulder overlap (proportionally capped only on ultra-tiny torsos)
+  let tuck=Math.min(JOD_OVERLAP_PX,Math.max(8,td.bodyW*0.24));
   let sign=(side==='left'?1:-1);
   let tx1=td.t1.x+sign*tuck-a1sx;
-  let tx2=td.t2.x+sign*(tuck*0.65)-a2sx;
-  let tx=tx1*0.60+tx2*0.40;
+  let tx2=td.t2.x+sign*(tuck*0.85)-a2sx;
+  let tx=tx1*0.58+tx2*0.42;
   let ty=(td.t1.y+dTy*0.015)-a1sy;
   let op=[sx,0,0,sy,tx,ty];
 
+  // Keep arm layer in Back (behind Traso, above locked Layer 0 Background)
   jodPlaceRelative(arm,body,true);
   arm.jodParentId=body.id;
   arm.jodSide=side;
-  let savedPiv={x:(td.t1.x+td.t2.x)*0.5+sign*(tuck*0.35),y:td.t1.y+dTy*0.32};
+  arm.jodOverlap=Math.round(tuck);
+  arm.jodAngle=0;
   arm.jodPivot=null;
+  arm.jodPatch=null;
   syncingFrame=true;selectLayer(arm.id);syncingFrame=false;
   frameId=arm.id;
   jodApplyHdMatrix(arm,op,false);
-  arm.jodPivot=savedPiv;
+  let pp=jodComputePivotAndPatch(arm,body,side,td);
+  arm.jodPivot=pp.pivot;
+  arm.jodPatch=pp.patch;
+  arm.jodRestMatrix=arm.matrix?arm.matrix.slice():null;
+  arm.jodRestCanvas=null;
+  render();
 
   jod.pins={
     b1:{...td.t1},b2:{...td.t2},bodyId:body.id,
@@ -2961,7 +3257,16 @@ function jodPinJoin(){
   syncingFrame=true;selectLayer(arm.id);syncingFrame=false;
   frameId=arm.id;
   jodApplyHdMatrix(arm,op,false);
-  arm.jodPivot={x:bmx,y:p.b1.y+(p.b2.y-p.b1.y)*0.32};
+  arm.jodAngle=0;
+  arm.jodOverlap=Math.round(Math.min(JOD_OVERLAP_PX,dB*0.25));
+  let pinTd={t1:{...p.b1},t2:{...p.b2}};
+  if(pinTd.t2.y<pinTd.t1.y){let tmp=pinTd.t1;pinTd.t1=pinTd.t2;pinTd.t2=tmp;}
+  let pinPP=jodComputePivotAndPatch(arm,body,side,pinTd);
+  arm.jodPivot=pinPP.pivot;
+  arm.jodPatch=pinPP.patch;
+  arm.jodRestMatrix=arm.matrix?arm.matrix.slice():null;
+  arm.jodRestCanvas=null;
+  render();
   p.a1={x:np1[0],y:np1[1]};p.a2={x:np2[0],y:np2[1]};
   jod.lastJoined=true;
   state();
@@ -2981,6 +3286,9 @@ function jodFlipArm(){
   arm.jodPivot=null;
   jodApplyHdMatrix(arm,op,true);
   if(keepPiv)arm.jodPivot=keepPiv;
+  if(arm.jodRestMatrix)arm.jodRestMatrix=oispsMul(op,arm.jodRestMatrix);
+  arm.jodRestCanvas=null;
+  if(arm.jodPatch){arm.jodPatch.x=2*px-arm.jodPatch.x;}
   if(jod.pins.armId===arm.id&&jod.pins.a1&&jod.pins.a2){
     jod.pins.a1.x=2*px-jod.pins.a1.x;
     jod.pins.a2.x=2*px-jod.pins.a2.x;
@@ -2998,6 +3306,13 @@ function jodScaleArm(factor){
   let px=arm.jodPivot?arm.jodPivot.x:(lb.left+lb.right)*0.5;
   let py=arm.jodPivot?arm.jodPivot.y:(lb.top+lb.bottom)*0.5;
   let op=[factor,0,0,factor,px-factor*px,py-factor*py];
+  if(arm.jodRestMatrix)arm.jodRestMatrix=oispsMul(op,arm.jodRestMatrix);
+  arm.jodRestCanvas=null;
+  if(arm.jodPatch){
+    arm.jodPatch.x=px+factor*(arm.jodPatch.x-px);
+    arm.jodPatch.y=py+factor*(arm.jodPatch.y-py);
+    arm.jodPatch.r=Math.max(6,Math.min(90,arm.jodPatch.r*factor));
+  }
   jodApplyHdMatrix(arm,op,true);
   if(jod.pins.armId===arm.id&&jod.pins.a1&&jod.pins.a2){
     let p1=oispsApply(op,jod.pins.a1.x,jod.pins.a1.y);
@@ -3024,14 +3339,14 @@ function jodBakeLinked(){
       }else{
         let copy=cloneCanvas(ch.canvas);ctx.clearRect(0,0,800,800);ctx.drawImage(copy,ox,oy);
       }
-      if(ch.jodPivot){ch.jodPivot.x+=ox;ch.jodPivot.y+=oy;}if(jod.pins.armId===ch.id&&jod.pins.a1&&jod.pins.a2){jod.pins.a1.x+=ox;jod.pins.a1.y+=oy;jod.pins.a2.x+=ox;jod.pins.a2.y+=oy;}if(jod.pins.bodyId===ch.id&&jod.pins.b1&&jod.pins.b2){jod.pins.b1.x+=ox;jod.pins.b1.y+=oy;jod.pins.b2.x+=ox;jod.pins.b2.y+=oy;}
+      if(ch.jodPivot){ch.jodPivot.x+=ox;ch.jodPivot.y+=oy;}if(ch.jodPatch){ch.jodPatch.x+=ox;ch.jodPatch.y+=oy;}if(ch.jodRestMatrix)ch.jodRestMatrix=oispsMul([1,0,0,1,ox,oy],ch.jodRestMatrix);ch.jodRestCanvas=null;if(jod.pins.armId===ch.id&&jod.pins.a1&&jod.pins.a2){jod.pins.a1.x+=ox;jod.pins.a1.y+=oy;jod.pins.a2.x+=ox;jod.pins.a2.y+=oy;}if(jod.pins.bodyId===ch.id&&jod.pins.b1&&jod.pins.b2){jod.pins.b1.x+=ox;jod.pins.b1.y+=oy;jod.pins.b2.x+=ox;jod.pins.b2.y+=oy;}
       if(jod.cache[ch.id])delete jod.cache[ch.id];
       if(ch._arm)ch._arm=null;
     }
   }
   let cur=current();
   if(cur&&(dx||dy)){
-    if(cur.jodPivot){cur.jodPivot.x+=dx;cur.jodPivot.y+=dy;}
+    if(cur.jodPivot){cur.jodPivot.x+=dx;cur.jodPivot.y+=dy;}if(cur.jodPatch){cur.jodPatch.x+=dx;cur.jodPatch.y+=dy;}if(cur.jodRestMatrix)cur.jodRestMatrix=oispsMul([1,0,0,1,dx,dy],cur.jodRestMatrix);cur.jodRestCanvas=null;
     if(jod.pins.armId===cur.id&&jod.pins.a1&&jod.pins.a2){
       jod.pins.a1.x+=dx;jod.pins.a1.y+=dy;jod.pins.a2.x+=dx;jod.pins.a2.y+=dy;
     }
@@ -3050,7 +3365,8 @@ function syncJodUI(){
   let{arm,body,parts}=jodResolvePair();
   let tEl=$('#jdTitle'),bSwap=$('#jdSwap'),bPins=$('#jdPinsBtn');
   let bL=$('#jdLeft'),bR=$('#jdRight'),bPS=$('#jdPinSnap'),bAL=$('#jdAutoL'),bAR=$('#jdAutoR');
-  let bFlip=$('#jdFlip'),bOrd=$('#jdOrder'),bSm=$('#jdSm'),bLg=$('#jdLg'),bLink=$('#jdLink'),tip=$('#jdTip');
+  let bFlip=$('#jdFlip'),bOrd=$('#jdOrder'),bSm=$('#jdSm'),bLg=$('#jdLg'),bLink=$('#jdLink'),bPatch=$('#jdPatch'),pDot=$('#jdPatchDot'),tip=$('#jdTip');
+  let rSl=$('#jdRot'),rVal=$('#jdRotVal'),r0=$('#jdRot0'),r90=$('#jdRot90'),r180=$('#jdRot180'),rRst=$('#jdRotReset');
 
   bPins.classList.toggle('is-on',!!jod.pinsOn);
   bPins.setAttribute('aria-pressed',String(!!jod.pinsOn));
@@ -3074,35 +3390,52 @@ function syncJodUI(){
   bLg.disabled=!armFree;
   bOrd.disabled=!hasPair;
   bLink.disabled=!hasPair;
+  if(bPatch)bPatch.disabled=!armFree;
+  let curAng=arm?Math.max(0,Math.min(180,Math.round(Number(arm.jodAngle)||0))):0;
+  if(rSl){rSl.disabled=!armFree;rSl.value=String(curAng);}
+  if(rVal)rVal.textContent=curAng+'°';
+  if(r0){r0.disabled=!armFree;r0.classList.toggle('is-active',armFree&&curAng===0);}
+  if(r90){r90.disabled=!armFree;r90.classList.toggle('is-active',armFree&&curAng===90);}
+  if(r180){r180.disabled=!armFree;r180.classList.toggle('is-active',armFree&&curAng===180);}
+  if(rRst)rRst.disabled=!armFree;
+  let patchOn=!!(arm&&arm.jodPatch&&arm.jodPatch.on);
+  if(bPatch){bPatch.classList.toggle('is-on',patchOn);bPatch.setAttribute('aria-pressed',String(patchOn));}
+  if(pDot&&arm&&arm.jodPatch&&arm.jodPatch.fill)pDot.style.background=arm.jodPatch.fill;
 
   if(!hasPair){
     tEl.textContent=arm?('JOD · '+layerDisplayName(arm)):'JOD';
-    bOrd.textContent='Peeche';
+    bOrd.textContent='Back';
     bLink.classList.remove('is-on');bLink.setAttribute('aria-pressed','false');
     tip.innerHTML='Pehle canvas par <b>2 parts</b> lao (1 <b>Traso</b> + 1 <b>Haath / Baju</b>).';
     return;
   }
-  let aNm=layerDisplayName(arm),bNm=layerDisplayName(body)+(body.locked?' 🔒':'');
-  tEl.textContent='JOD · '+aNm+' → '+bNm;
+  let aNm=layerDisplayName(arm);
+  if(arm.jodSide==='right'||arm.jodSide==='left'){
+    let sideLbl=arm.jodSide==='right'?'RIGHT ARM':'LEFT ARM';
+    let ovTxt=arm.jodOverlap?`<span class="jd-ov-badge">${arm.jodOverlap}px</span>`:'';
+    tEl.innerHTML=sideLbl+ovTxt;
+  }else{
+    tEl.textContent='JOD · '+aNm+' → '+layerDisplayName(body)+(body.locked?' 🔒':'');
+  }
 
   let ai=layers.indexOf(arm),bi=layers.indexOf(body);
   let isBehind=ai<bi;
-  bOrd.textContent=isBehind?'✓ Peeche':'Aage';
+  bOrd.textContent=isBehind?'✓ Back':'Front';
   bOrd.classList.toggle('is-on',isBehind);
 
   let isLinked=arm.jodParentId===body.id;
   bLink.classList.toggle('is-on',isLinked);
   bLink.setAttribute('aria-pressed',String(isLinked));
-  bLink.textContent=isLinked?'🔗 Saath ON':'🔗 Saath';
+  bLink.textContent=isLinked?'🔗 Saath':'Saath';
 
   if(!armFree){
     tip.innerHTML='<b>🔒 Dono locked hain:</b> Layers mein <b>'+aNm+'</b> ka lock kholein.';
   }else if(jod.pinsOn){
     tip.innerHTML='<b style="color:#38bdf8">Cyan 1-2</b> '+layerDisplayName(body)+' pe, <b style="color:#f472b6">Pink 1-2</b> '+aNm+' pe rakho → <b>Pin Jod</b> dabao!';
   }else if(jod.lastJoined||isLinked){
-    tip.innerHTML='<b style="color:#4ade80">✓ Jud gaya!</b> Ungli se halka khisko, <b>−/+</b> se size, ya <b>📍 Pins</b> se exact set karo.';
+    tip.innerHTML='<b style="color:#4ade80">✓ '+(arm.jodOverlap||JOD_OVERLAP_PX)+'px Overlap · Back'+(patchOn?' · Patch ON':'')+'</b> · <b>0°/90°/180°</b> test karein';
   }else{
-    tip.innerHTML='<b>1 tap:</b> <b>Left Jod</b> ya <b>Right Jod</b> dabao — HD size + layer khud fit hoga!';
+    tip.innerHTML='<b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!';
   }
 }
 
@@ -3206,7 +3539,7 @@ function openJod(l){
 }
 function closeJod(silent){
   if(!jod.open)return;
-  jod.open=false;jod.drag=null;
+  if(jodRotRaf){cancelAnimationFrame(jodRotRaf);jodRotRaf=0;}jod.open=false;jod.drag=null;
   $('#jodPanel').hidden=true;
   screen.classList.remove('jod-open');
   drawFrame();
@@ -3322,6 +3655,18 @@ $('#jdLink').onclick=()=>{
     ?(layerDisplayName(arm)+' + '+layerDisplayName(body)+' saath jud gaye — '+layerDisplayName(body)+' hilane par dono chalenge!')
     :(layerDisplayName(arm)+' alag move hoga.');
 };
+$('#jdPatch').onclick=()=>jodTogglePatch();
+$('#jdRot').oninput=(e)=>{
+  if(jodRotRaf){cancelAnimationFrame(jodRotRaf);jodRotRaf=0;}
+  jodSetAngle(Number(e.target.value),false);
+};
+$('#jdRot').onchange=(e)=>{
+  jodSetAngle(Number(e.target.value),true);
+};
+$('#jdRot0').onclick=()=>jodAnimateAngle(0,false);
+$('#jdRot90').onclick=()=>jodAnimateAngle(90,false);
+$('#jdRot180').onclick=()=>jodAnimateAngle(180,false);
+$('#jdRotReset').onclick=()=>jodAnimateAngle(0,true);
 
 /* OISPSUI-ArmTest: 3-joint (Shoulder / Elbow / Wrist) articulated arm tester with gap FAIL outline */
 const ARM_MAX={S:180,E:120,W:90};
@@ -3639,6 +3984,9 @@ function evaluateArmGap(l){
   if(!l||!armTest.joints||!inCheck)return;
   let j=armTest.joints;
   let ad=l.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800).data;
+  let jp=(l.jodPatch&&l.jodPatch.on&&l.jodPatch.r>0)?l.jodPatch:null;
+  let jpR2=jp?(jp.r*jp.r):0;
+  let hasArmPx=(x,y)=>{if(ad[(y*800+x)*4+3]>28)return true;if(jp){let dx=x-jp.x,dy=y-jp.y;if(dx*dx+dy*dy<=jpR2)return true;}return false;};
   if(!armTest.hasTorso||!armTest.torsoData){
     // Solo arm check: fail only if Shoulder gola sits on an exposed edge / outside arm pixels
     let cr=18,cr2=cr*cr,tot=0,cov=0;
@@ -3666,7 +4014,7 @@ function evaluateArmGap(l){
     for(let x=x0;x<=x1;x+=2){
       let dx=x-j.S.x;if(dx*dx+dy*dy>R2)continue;
       let p=(row+x)*4+3;
-      if(ad[p]>28&&td[p]>28)ov++;
+      if(hasArmPx(x,y)&&td[p]>28)ov++;
     }
   }
   let cp=armTest.contactPt||j.S;
@@ -3679,7 +4027,7 @@ function evaluateArmGap(l){
       let dx=x-cp.x;if(dx*dx+dy*dy>sr2)continue;
       tot++;
       let p=(row+x)*4+3;
-      if(ad[p]<=28&&td[p]<=28){bg++;bgx+=x;bgy+=y}
+      if(!hasArmPx(x,y)&&td[p]<=28){bg++;bgx+=x;bgy+=y}
     }
   }
   let bgFrac=tot?bg/tot:0;
@@ -3700,7 +4048,7 @@ function evaluateArmGap(l){
       let t=s/steps,rx=Math.round(ntx+(j.S.x-ntx)*t),ry=Math.round(nty+(j.S.y-nty)*t);
       if(rx<0||rx>799||ry<0||ry>799)continue;
       let p=(ry*800+rx)*4+3;
-      if(ad[p]<=28&&td[p]<=28){bgRun++;if(bgRun>=2){bridgeGap=true;brx=rx;bry=ry;break}}
+      if(!hasArmPx(rx,ry)&&td[p]<=28){bgRun++;if(bgRun>=2){bridgeGap=true;brx=rx;bry=ry;break}}
       else{bgRun=0}
     }
   }
@@ -3710,13 +4058,13 @@ function evaluateArmGap(l){
     let dy=y-j.S.y,row=y*800;
     for(let x=Math.max(0,Math.floor(j.S.x-capR));x<=Math.min(799,Math.ceil(j.S.x+capR));x+=2){
       let dx=x-j.S.x;if(dx*dx+dy*dy>capR2)continue;
-      capTot++;if(ad[(row+x)*4+3]>28)capCov++;
+      capTot++;if(hasArmPx(x,y))capCov++;
     }
   }
   let flatCap=capTot>0&&(capCov/capTot)<0.62;
   let detachedRest=armTest.baseOverlap<14;
   let weakOverlap=ov<22;
-  let lostOverlap=(armTest.baseOverlap>=20)&&(ov<armTest.baseOverlap*0.42);
+  let lostOverlap=(armTest.baseOverlap>=20)&&(ov<Math.min(armTest.baseOverlap*0.42,80));
   let openSeam=(bgFrac>0.24)||(bgFrac>armTest.baseBgExposed+0.14&&bgFrac>0.12);
   if(ov===0||detachedRest||flatCap||bridgeGap||weakOverlap||lostOverlap||openSeam){
     armTest.fail=true;
@@ -3772,6 +4120,7 @@ function applyArmDeform(announce=false){
     l.src=null;l.matrix=null;l.m0=null;
   }
   armTest.baseSig=armCanvasSig(l.canvas);
+  if(e===0&&w===0){l.jodAngle=Math.round(s);if(armTest.baseMatrix)l.jodRestMatrix=armTest.baseMatrix.slice();}
   l._arm={shoulder:s,elbow:e,wrist:w,sideSign:armTest.sideSign,joints:JSON.parse(JSON.stringify(armTest.joints)),baseCanvas:armTest.baseCanvas,baseBounds:armTest.baseBounds,baseSrc:armTest.baseSrc,baseMatrix:armTest.baseMatrix,baseM0:armTest.baseM0,sig:armTest.baseSig};
   evaluateArmGap(l);
   syncArmUI();
@@ -3944,6 +4293,8 @@ function attachArmLayer(l){
     armTest.baseM0=l._arm.baseM0;
     armTest.baseSig=curSig;
   }else{
+    let preJodAng=Number(l.jodAngle)||0;
+    if(preJodAng>0&&typeof jodResetToZeroBeforeJoin==='function'){jodResetToZeroBeforeJoin(l);}
     let bb=layerBounds(l);
     if(!bb){armTest.joints=null;armTest.baseCanvas=null;armTest.mesh=null;syncArmUI();drawFrame();return}
     armTest.baseCanvas=cloneCanvas(l.canvas);
@@ -3956,15 +4307,19 @@ function attachArmLayer(l){
     if(l.jodPivot&&l.jodPivot.x>=bb.left-48&&l.jodPivot.x<=bb.right+48&&l.jodPivot.y>=bb.top-48&&l.jodPivot.y<=bb.bottom+48){det.joints.S.x=armClamp(l.jodPivot.x,12,788);det.joints.S.y=armClamp(l.jodPivot.y,12,788);if(l.jodSide)det.sideSign=(l.jodSide==='right'?-1:1);}
     armTest.joints=det.joints;
     armTest.sideSign=det.sideSign;
-    armTest.shoulder=0;armTest.elbow=0;armTest.wrist=0;
+    armTest.shoulder=preJodAng;armTest.elbow=0;armTest.wrist=0;
   }
   armTest.mesh=null;
   armTest.pinJoint=null;
   armTest.dirty=false;
   computeShoulderBaseMetrics();
-  evaluateArmGap(l);
-  syncArmUI();
-  render();
+  if(armTest.shoulder>0&&armTest.elbow===0&&armTest.wrist===0&&!l._arm){
+    applyArmDeform(false);
+  }else{
+    evaluateArmGap(l);
+    syncArmUI();
+    render();
+  }
 }
 function syncArmUI(){
   let pnl=$('#armTestPanel');if(!pnl)return;
@@ -4089,7 +4444,7 @@ function armHandlePointerDown(e,pt){
     let fk=armFKMatrices();
     let invM=pk==='S'?[1,0,0,1,0,0]:(pk==='E'?oispsInv(fk.M0):oispsInv(fk.M1));
     let rp=invM?oispsApply(invM,pt.x,pt.y):[pt.x,pt.y];
-    armTest.joints[pk]={x:armClamp(rp[0],8,792),y:armClamp(rp[1],8,792)};
+    let _op=armTest.joints[pk];let _nx=armClamp(rp[0],8,792),_ny=armClamp(rp[1],8,792);armTest.joints[pk]={x:_nx,y:_ny};if(pk==='S'&&_op){let _tl=armTargetLayer();if(_tl){if(_tl.jodPivot){_tl.jodPivot.x=_nx;_tl.jodPivot.y=_ny;}if(_tl.jodPatch){_tl.jodPatch.x+=_nx-_op.x;_tl.jodPatch.y+=_ny-_op.y;}}}
     armTest.joints.len=Math.max(40,Math.hypot(armTest.joints.F.x-armTest.joints.S.x,armTest.joints.F.y-armTest.joints.S.y));
     armTest.mesh=null;computeShoulderBaseMetrics();applyArmDeform(false);
     return true;
@@ -4117,7 +4472,7 @@ function armHandlePointerMove(e,pt){
     let pk=dg.joint,fk=armFKMatrices();
     let invM=pk==='S'?[1,0,0,1,0,0]:(pk==='E'?oispsInv(fk.M0):oispsInv(fk.M1));
     let rp=invM?oispsApply(invM,pt.x,pt.y):[pt.x,pt.y];
-    armTest.joints[pk]={x:armClamp(rp[0],8,792),y:armClamp(rp[1],8,792)};
+    let _op=armTest.joints[pk];let _nx=armClamp(rp[0],8,792),_ny=armClamp(rp[1],8,792);armTest.joints[pk]={x:_nx,y:_ny};if(pk==='S'&&_op){let _tl=armTargetLayer();if(_tl){if(_tl.jodPivot){_tl.jodPivot.x=_nx;_tl.jodPivot.y=_ny;}if(_tl.jodPatch){_tl.jodPatch.x+=_nx-_op.x;_tl.jodPatch.y+=_ny-_op.y;}}}
     armTest.joints.len=Math.max(40,Math.hypot(armTest.joints.F.x-armTest.joints.S.x,armTest.joints.F.y-armTest.joints.S.y));
     armTest.mesh=null;computeShoulderBaseMetrics();applyArmDeform(false);
     dg.prevPt=pt;
