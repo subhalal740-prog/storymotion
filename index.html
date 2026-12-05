@@ -677,8 +677,8 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <section id="editorScreen" class="editor-screen" hidden>
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><button type="button" id="projPill" class="proj-pill" title="Project save / Auto-Save / My Projects"><span class="proj-pill-dot" aria-hidden="true"></span><span id="projPillTxt" class="proj-pill-txt">💾 Save Project</span><span id="projPillSub" class="proj-pill-sub"></span></button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="projectsOpen" class="proj-open-btn" type="button" aria-label="My Projects">My Projects</button><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
-<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Width, Height and Lock Kandha panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0×0</span><button type="button" id="npKandhaBtn" class="np-pin-toggle" aria-pressed="false" title="Upar ka kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npTopPin" class="np-btn np-btn-pin is-on" aria-pressed="true" title="Upar ka hissa fix rakhein">📌 Top</button><button type="button" id="npLockRatio" class="np-btn np-btn-ratio" aria-pressed="false" title="Width aur Height alag ya saath badlein">🔓 Free</button><button type="button" id="npKReset" class="np-btn np-btn-ghost" hidden title="Kandha warp reset karke original HD haath wapas layein">↺ Reset</button><button type="button" id="npKJodBtn" class="np-btn np-btn-fit" hidden title="Wapas Jod me jakar 0°/90°/180° test karein">🔗 Jod Test</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row" id="npWRow"><span id="npWLbl" class="np-axis np-axis-w">Width</span><button type="button" id="npWMinus" class="np-step" aria-label="Width kam karein">−</button><input type="range" id="npWSlider" class="np-range np-range-w" min="12" max="760" step="1" value="100" aria-label="Width slider"><button type="button" id="npWPlus" class="np-step" aria-label="Width badhayein">+</button><span id="npWVal" class="np-val np-val-w">100 px</span></div><div class="np-slider-row" id="npHRow"><span id="npHLbl" class="np-axis np-axis-h">Height</span><button type="button" id="npMinus" class="np-step" aria-label="Height kam karein">−</button><input type="range" id="npSlider" class="np-range np-range-h" min="12" max="760" step="1" value="100" aria-label="Height slider"><button type="button" id="npPlus" class="np-step" aria-label="Height badhayein">+</button><span id="npVal" class="np-val np-val-h">100 px</span></div><div id="npTip" class="np-tip"><b>🔒 Kandha</b> dabao — upar ka kandha 100% LOCK, sirf neeche ka haath chhota/bada/mota hoga!</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdKandhaBtn" class="jd-chip-btn jd-chip-kandha" title="Kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button><button type="button" id="jdPatch" class="jd-mini jd-mini-patch" aria-pressed="false" title="Shoulder ke peeche skin-colour circle patch chhupayein"><span id="jdPatchDot" class="jd-swatch" aria-hidden="true"></span><span>Patch</span></button></div><div class="jd-rot-box" id="jdRotBox"><div class="jd-rot-top"><span class="jd-rot-lbl"><span class="jd-rot-dot" aria-hidden="true"></span>SHOULDER</span><span class="jd-rot-lim">0°</span><input id="jdRot" class="jd-rot-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder angle slider 0 to 180 degrees"><span class="jd-rot-lim">180°</span><span id="jdRotVal" class="jd-rot-val">0°</span></div><div class="jd-rot-btns"><button type="button" id="jdRot0" class="jd-rbtn is-active">0°</button><button type="button" id="jdRot90" class="jd-rbtn">90°</button><button type="button" id="jdRot180" class="jd-rbtn">180°</button><button type="button" id="jdRotReset" class="jd-rbtn jd-rbtn-reset">RESET</button></div></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp16</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerJoint" class="sb-btn sb-btn-joint" title="Ball Joint / Gol Circle Guide aur Skin Cap lagayein" aria-label="Joint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Joint</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Width, Height and Lock Kandha panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0×0</span><button type="button" id="npKandhaBtn" class="np-pin-toggle" aria-pressed="false" title="Upar ka kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npTopPin" class="np-btn np-btn-pin is-on" aria-pressed="true" title="Upar ka hissa fix rakhein">📌 Top</button><button type="button" id="npLockRatio" class="np-btn np-btn-ratio" aria-pressed="false" title="Width aur Height alag ya saath badlein">🔓 Free</button><button type="button" id="npKReset" class="np-btn np-btn-ghost" hidden title="Kandha warp reset karke original HD haath wapas layein">↺ Reset</button><button type="button" id="npKJodBtn" class="np-btn np-btn-fit" hidden title="Wapas Jod me jakar 0°/90°/180° test karein">🔗 Jod Test</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row" id="npWRow"><span id="npWLbl" class="np-axis np-axis-w">Width</span><button type="button" id="npWMinus" class="np-step" aria-label="Width kam karein">−</button><input type="range" id="npWSlider" class="np-range np-range-w" min="12" max="760" step="1" value="100" aria-label="Width slider"><button type="button" id="npWPlus" class="np-step" aria-label="Width badhayein">+</button><span id="npWVal" class="np-val np-val-w">100 px</span></div><div class="np-slider-row" id="npHRow"><span id="npHLbl" class="np-axis np-axis-h">Height</span><button type="button" id="npMinus" class="np-step" aria-label="Height kam karein">−</button><input type="range" id="npSlider" class="np-range np-range-h" min="12" max="760" step="1" value="100" aria-label="Height slider"><button type="button" id="npPlus" class="np-step" aria-label="Height badhayein">+</button><span id="npVal" class="np-val np-val-h">100 px</span></div><div id="npTip" class="np-tip"><b>🔒 Kandha</b> dabao — upar ka kandha 100% LOCK, sirf neeche ka haath chhota/bada/mota hoga!</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdKandhaBtn" class="jd-chip-btn jd-chip-kandha" title="Kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button><button type="button" id="jdPatch" class="jd-mini jd-mini-patch" aria-pressed="false" title="Shoulder ke peeche skin-colour circle patch chhupayein"><span id="jdPatchDot" class="jd-swatch" aria-hidden="true"></span><span>Patch</span></button></div><div class="jd-rot-box" id="jdRotBox"><div class="jd-rot-top"><span class="jd-rot-lbl"><span class="jd-rot-dot" aria-hidden="true"></span>SHOULDER</span><span class="jd-rot-lim">0°</span><input id="jdRot" class="jd-rot-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder angle slider 0 to 180 degrees"><span class="jd-rot-lim">180°</span><span id="jdRotVal" class="jd-rot-val">0°</span></div><div class="jd-rot-btns"><button type="button" id="jdRot0" class="jd-rbtn is-active">0°</button><button type="button" id="jdRot90" class="jd-rbtn">90°</button><button type="button" id="jdRot180" class="jd-rbtn">180°</button><button type="button" id="jdRotReset" class="jd-rbtn jd-rbtn-reset">RESET</button></div></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!</div></div></section><section id="jointPanel" class="joint-panel" hidden role="region" aria-label="Joint Circle panel"><header class="jc-head"><span id="jcTitle" class="jc-title">◎ JOINT</span><span id="jcDimChip" class="jc-chip">No Circle</span><button type="button" id="jcEyeBtn" class="jd-chip-btn is-on" aria-pressed="true" title="Editor me hamesha guide circles dikhayein ya chhupayein">👁 Guide</button><button type="button" id="jcClose" class="np-close" aria-label="Close Joint">✕</button></header><div class="jc-body"><div class="jc-presets" id="jcPresets" role="group" aria-label="Joint circle presets"><button type="button" class="jc-pre" data-jk="kandhaL">+ Kandha L</button><button type="button" class="jc-pre" data-jk="kandhaR">+ Kandha R</button><button type="button" class="jc-pre" data-jk="kohni">+ Kohni</button><button type="button" class="jc-pre" data-jk="kalai">+ Kalai</button><button type="button" class="jc-pre" data-jk="ghutna">+ Ghutna</button><button type="button" class="jc-pre" data-jk="gardan">+ Gardan</button></div><div class="jc-row"><div class="jc-seg"><button type="button" id="jcModeGuide" class="jc-seg-btn is-on" aria-pressed="true" title="Sirf guide ring + center pin (PNG export me nahi aayega)">◎ Guide</button><button type="button" id="jcModeCap" class="jc-seg-btn" aria-pressed="false" title="Asli skin-color gol cap (HD PNG me export hoga)">● Cap</button></div><button type="button" id="jcPlaceBtn" class="jc-mini" title="Cap ko part ke peeche ya aage rakhein">Peeche</button><button type="button" id="jcOutlineBtn" class="jc-mini" aria-pressed="false" title="Cap ke bahar patli cartoon outline lagayein">Line</button><button type="button" id="jcColorBtn" class="jc-mini jc-col-btn" title="Cap ka skin/cloth rang chunein"><span id="jcColorDot" class="jc-swatch"></span></button><input type="color" id="jcColorInp" value="#f3b68b" hidden><button type="button" id="jcAutoCol" class="jc-mini" title="Circle ke neeche se asli skin rang auto-pick karein">Auto</button><button type="button" id="jcDelBtn" class="jc-mini jc-mini-del" aria-label="Circle delete karein" title="Selected circle hatayein">🗑</button></div><div class="jc-srow"><span class="jc-slbl">Golai</span><button type="button" id="jcSm" class="np-step" aria-label="Chhota circle">−</button><input id="jcSlider" class="jc-slider" type="range" min="8" max="120" step="1" value="28" aria-label="Joint circle radius"><button type="button" id="jcLg" class="np-step" aria-label="Bada circle">+</button><span id="jcVal" class="jc-val">Ø 56</span></div><div class="jc-acts"><button type="button" id="jcMatchBtn" class="jc-act jc-act-match" title="Is part ke circle ko doosri layer ke circle par exact snap karein">🧲 Circle Match</button><button type="button" id="jcSameRBtn" class="jc-act jc-act-ghost" title="Doosri layer ke circle jitni exact golai karein">◎ Same Ø</button><button type="button" id="jcTestBtn" class="jc-act jc-act-test" title="Circle ke center pin par 0° / 90° / 180° ghumakar check karein">↻ Test 90°</button></div><div id="jcTip" class="jc-tip">Upar se <b>+ Kandha L/R</b> dabao → gol circle drag/resize karo. <b>Guide</b> export me nahi aata, <b>● Cap</b> HD me save hota hai!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp17</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -872,6 +872,48 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 .pa-clean-bg{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:5px 10px;border-radius:8px;border:1px solid rgba(56,189,248,.55);background:rgba(56,189,248,.14);color:#7dd3fc;font:700 11.5px/1.1 Arial,sans-serif;cursor:pointer}
 .pa-clean-bg:active{background:rgba(56,189,248,.28)}
 .pa-clean-bg:disabled{opacity:.45;cursor:wait}
+
+/* OISPSUI-JointCircle: 2D Ball Joint Guide + Skin Round Cap + Center Pivot Match */
+.editor-screen.joint-open .canvas-frame{flex:1 1 auto;min-height:0;width:auto !important;height:auto;max-width:100%;max-height:min(100%,100vw);aspect-ratio:1}
+.editor-screen.joint-open #selectionBar,.editor-screen.joint-open #toolPanel{display:none !important}
+.sb-btn-joint{background:#06b6d4 !important;color:#042f2e !important;font-weight:800 !important}
+.sb-btn-joint:active{background:#0891b2 !important}
+.joint-panel{background:#000;color:#fff;border-top:1px solid #2b3a42;max-height:44dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
+.joint-panel[hidden]{display:none !important}
+.jc-head{position:sticky;top:0;z-index:2;background:#07090b;display:flex;align-items:center;gap:6px;padding:6px 9px;border-bottom:1px solid #222a30}
+.jc-title{font:800 12.5px/1 Arial,sans-serif;letter-spacing:.4px;color:#22d3ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.jc-chip{font:700 10.5px/1 Arial,sans-serif;color:#a5f3fc;background:#0b181d;border:1px solid #1e424e;border-radius:999px;padding:4px 8px;white-space:nowrap;flex:0 0 auto}
+#jcEyeBtn.is-on{border-color:#22d3ee;background:rgba(34,211,238,.16);color:#67e8f9}
+.jc-body{padding:6px 9px 7px;display:flex;flex-direction:column;gap:6px}
+.jc-presets{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+.jc-presets::-webkit-scrollbar{display:none}
+.jc-pre{flex:0 0 auto;padding:5px 9px;border-radius:999px;border:1px solid #2b3b44;background:#0e1519;color:#cffafe;font:700 11px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.jc-pre:active{background:#164e63;border-color:#22d3ee}
+.jc-row{display:flex;align-items:center;gap:4px}
+.jc-seg{display:flex;background:#111318;border:1px solid #2e343d;border-radius:8px;padding:2px;gap:2px;flex:1 1 auto;min-width:0}
+.jc-seg-btn{flex:1;padding:5px 4px;border:0;border-radius:6px;background:transparent;color:#9ca3af;font:700 11px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.jc-seg-btn.is-on{background:#06b6d4;color:#042f2e;font-weight:800}
+.jc-seg-btn#jcModeCap.is-on{background:#f59e0b;color:#1c1103}
+.jc-mini{padding:5px 7px;border-radius:7px;border:1px solid #32363f;background:#14161b;color:#e5e7eb;font:700 11px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.jc-mini:active{background:#232730}
+.jc-mini.is-on{border-color:#22c55e;background:rgba(34,197,94,.18);color:#86efac}
+.jc-mini:disabled,.jc-seg-btn:disabled,.jc-act:disabled{opacity:.38;cursor:not-allowed}
+.jc-col-btn{padding:4px 5px;display:inline-flex;align-items:center;justify-content:center}
+.jc-swatch{width:15px;height:15px;border-radius:50%;border:1.5px solid #fff;background:#f3b68b;display:block}
+.jc-mini-del{color:#fca5a5;border-color:#4c2628;background:#1c1011;padding:5px 6px}
+.jc-srow{display:flex;align-items:center;gap:6px}
+.jc-slbl{font:700 11px/1 Arial,sans-serif;color:#67e8f9;min-width:32px}
+.jc-slider{flex:1;min-width:0;accent-color:#22d3ee;height:22px;cursor:pointer}
+.jc-val{font:800 11px/1 Arial,sans-serif;color:#a5f3fc;background:#0b181d;border:1px solid #1e424e;border-radius:7px;padding:5px 6px;min-width:48px;text-align:center;white-space:nowrap}
+.jc-acts{display:flex;gap:5px}
+.jc-act{flex:1;padding:7px 6px;border-radius:8px;border:1px solid #2e343d;font:800 11.5px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap;text-align:center}
+.jc-act-match{background:#22c55e;border-color:#16a34a;color:#052e16;flex:1.25}
+.jc-act-match:active{background:#16a34a}
+.jc-act-ghost{background:#14181e;color:#e2e8f0;border-color:#353d47;flex:.85}
+.jc-act-test{background:#0ea5e9;border-color:#0284c7;color:#041e2e;flex:1}
+.jc-act-test.is-testing{background:#facc15;border-color:#eab308;color:#1a1500}
+.jc-tip{font:10.5px/1.25 Arial,sans-serif;color:#94a3b8;text-align:center}
+.jc-tip b{color:#67e8f9}
 /* OISPSUI-SavedProjects: Top-bar Auto-Save pill + Gallery quick-resume strip + Dedicated My Projects page */
 .editor-header{gap:6px;padding:0 10px}
 .editor-header button{padding:6px 9px;min-width:38px}
@@ -1022,7 +1064,7 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 (()=>{
 const $=x=>document.querySelector(x), screen=$('#editorScreen'),can=$('#photoCanvas'),display=can.getContext('2d',{willReadFrequently:true}), panel=$('#toolPanel'),hint=$('#editorHint'),nav=$('#toolsNav');
 let parts=[],nextPartId=0;let projectBounds={x:0,y:0,w:800,h:800};let editorOrigin='background';let g=null,layers=[],activeId=null,frameId=null,toolFrameOn=false,syncingFrame=false,nextId=0,drawPrior=null,history=[],pos=-1,mode='',drawing=false,changed=false,color='#111111',brushSize=12;let viewScale=1,panX=0,panY=0,bgViewLocked=true,pinch=null,pan=null,layerDrag=null,gestureBlocked=false;const fingers=new Map();function clampView(){viewScale=Math.max(1,Math.min(5,isFinite(viewScale)?viewScale:1));if(viewScale<=1.01){viewScale=1;panX=0;panY=0;return}let f=$('#canvasFrame');let bw=f?f.offsetWidth:360,bh=f?f.offsetHeight:360;let mx=Math.max(0,(bw*(viewScale-1))/2+24),my=Math.max(0,(bh*(viewScale-1))/2+24);panX=Math.max(-mx,Math.min(mx,isFinite(panX)?panX:0));panY=Math.max(-my,Math.min(my,isFinite(panY)?panY:0));}function showView(){$('#canvasFrame').style.transform=`translate(${panX}px, ${panY}px) scale(${viewScale})`}function resetView(){viewScale=1;panX=panY=0;showView()}function clearCanvasPointers(){if(typeof stopStroke==='function'&&drawing)stopStroke(false);if(layerDrag&&layerDrag.kind==='group'){layerDrag.cancel=true;if(typeof groupLive!=='undefined')groupLive=false;}fingers.clear();pinch=null;pan=null;layerDrag=null;gestureBlocked=false;if(typeof armTest!=='undefined'&&armTest.drag)armTest.drag=null;if(typeof naap!=='undefined'&&naap.drag)naap.drag=null;if(typeof jod!=='undefined'){jod.drag=null;jodClearLinkedOffsets();}}
-const icons={'Remove BG':'<path d=\"M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4 17l5-5 4 4 3-3 4 4M7 7h.1\"/>',Move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>','Arm Test':'<circle cx="5.5" cy="7.5" r="2.3"/><circle cx="12" cy="13.5" r="2.1"/><circle cx="18.5" cy="10" r="1.9"/><path d="M7.3 9.1l3.1 2.9M13.9 12.5l2.9-1.6M19.8 8.4l1.6-1.4"/>',Tools:'<path d="M4 4v12a4 4 0 0 0 4 4h12M2 8h12a4 4 0 0 1 4 4v10"/>',Effects:'<path d="M5 20L10 5c.6-2 3-2 4-1M5 11h9M15 11l5 9M20 11l-5 9"/>',Cutout:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 3M16 16L5 3"/>',Text:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M12 8v9"/>','Add Photo':'<rect x="4" y="3" width="17" height="17" rx="3"/><path d="M6 16l4-4 5 5 2-2 4 3M4 18v5M1 21h6"/>',Draw:'<path d="M4 20c4 1 5-2 5-4L19 5l-2-2L6 14c-3 1-3 4-2 6z"/>',Brushes:'<path d="M5 19c3 1 4-1 4-3L20 4l-2-2L6 13c-3 1-3 4-1 6z"/>',Border:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="12" height="12" rx="1"/>',Shape:'<circle cx="9" cy="9" r="6"/><rect x="11" y="11" width="10" height="10" rx="2"/>','Shape Mask':'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="6"/><path d="M8 15l7-7"/>',Fit:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M5 16l4-4 3 3 3-3 4 4"/>','My folders':'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'};
+const icons={'Remove BG':'<path d=\"M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM4 17l5-5 4 4 3-3 4 4M7 7h.1\"/>',Move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>','Arm Test':'<circle cx="5.5" cy="7.5" r="2.3"/><circle cx="12" cy="13.5" r="2.1"/><circle cx="18.5" cy="10" r="1.9"/><path d="M7.3 9.1l3.1 2.9M13.9 12.5l2.9-1.6M19.8 8.4l1.6-1.4"/>',Joint:'<circle cx="12" cy="12" r="7.2" stroke-dasharray="3 2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6"/>',Tools:'<path d="M4 4v12a4 4 0 0 0 4 4h12M2 8h12a4 4 0 0 1 4 4v10"/>',Effects:'<path d="M5 20L10 5c.6-2 3-2 4-1M5 11h9M15 11l5 9M20 11l-5 9"/>',Cutout:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 3M16 16L5 3"/>',Text:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M12 8v9"/>','Add Photo':'<rect x="4" y="3" width="17" height="17" rx="3"/><path d="M6 16l4-4 5 5 2-2 4 3M4 18v5M1 21h6"/>',Draw:'<path d="M4 20c4 1 5-2 5-4L19 5l-2-2L6 14c-3 1-3 4-2 6z"/>',Brushes:'<path d="M5 19c3 1 4-1 4-3L20 4l-2-2L6 13c-3 1-3 4-1 6z"/>',Border:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="12" height="12" rx="1"/>',Shape:'<circle cx="9" cy="9" r="6"/><rect x="11" y="11" width="10" height="10" rx="2"/>','Shape Mask':'<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="6"/><path d="M8 15l7-7"/>',Fit:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M5 16l4-4 3 3 3-3 4 4"/>','My folders':'<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'};
 function setProjectBounds(b){projectBounds={...b};let f=$('#canvasFrame');f.style.aspectRatio=b.w+' / '+b.h;f.style.width='min(100vw, calc((100dvh - 240px) * '+(b.w/b.h)+'))';for(let c of [can,$('#handlesCanvas')]){c.style.maxWidth='none';c.style.maxHeight='none';c.style.width=(800/b.w*100)+'%';c.style.height=(800/b.h*100)+'%';c.style.left=(-b.x/b.w*100)+'%';c.style.top=(-b.y/b.h*100)+'%'}}
 function newLayer(name){let c=document.createElement('canvas');c.width=c.height=800;let l={id:++nextId,name,visible:true,locked:false,canvas:c,pixArt:null};layers.push(l);selectLayer(l.id);return l}
 function selectLayer(id){activeId=id;let l=layers.find(l=>l.id===id);g=l?l.canvas.getContext('2d',{willReadFrequently:true}):null;if(frameId!==id)frameId=null;renderList();drawFrame();if(toolFrameOn&&!syncingFrame)syncToolFrame()}
@@ -1122,7 +1164,7 @@ if(activeId!==t.id){syncingFrame=true;selectLayer(t.id);syncingFrame=false}
 frameId=t.id;
 drawFrame();
 return true}
-function drawFrame(){hg.clearRect(0,0,800,800);if(typeof armTest!=='undefined'&&armTest.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawArmOverlay();return}if(typeof naap!=='undefined'&&naap.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawNaapOverlay();return}if(typeof jod!=='undefined'&&jod.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawJodOverlay();return}let layer=current();box=frameId&&layer?.id===frameId?layerBounds(layer):null;if(typeof syncSelectionBar==='function')syncSelectionBar();if(!box)return;let _cw=can.getBoundingClientRect().width;if(_cw<20)return;let b=box,k=800/_cw,radius=Math.max(12,Math.min(35,9*k));hg.save();hg.lineWidth=Math.max(2,1.5*k);if(layer.locked){hg.strokeStyle='#facc15';hg.setLineDash([8,5]);hg.strokeRect(b.left,b.top,b.right-b.left,b.bottom-b.top);hg.setLineDash([]);let pw=Math.max(26,radius*1.85),ph=Math.max(22,radius*1.45),px=b.left,py=Math.max(2,b.top-ph-4);hg.fillStyle='rgba(10,10,12,.88)';hg.strokeStyle='#facc15';hg.lineWidth=Math.max(1.5,1.1*k);hg.beginPath();hg.roundRect?hg.roundRect(px,py,pw,ph,6):hg.rect(px,py,pw,ph);hg.fill();hg.stroke();hg.strokeStyle='#facc15';hg.lineWidth=Math.max(1.8,1.1*k);let cx=px+pw/2,cy=py+ph/2,s=Math.min(pw,ph)*0.24;hg.strokeRect(cx-s,cy-s*0.15,s*2,s*1.45);hg.beginPath();hg.arc(cx,cy-s*0.15,s*0.65,Math.PI,0);hg.stroke();hg.restore();return}hg.strokeStyle='#34404c';hg.setLineDash([6,4]);hg.strokeRect(b.left,b.top,b.right-b.left,b.bottom-b.top);hg.setLineDash([]);let ds=dots(b);for(let [name,p] of Object.entries(ds)){hg.beginPath();hg.fillStyle='#fff';hg.strokeStyle='#66717b';hg.arc(p.x,p.y,radius,0,Math.PI*2);hg.fill();hg.stroke();if(name==='del'||name==='rotate'||name==='size'){hg.fillStyle='#222';hg.textAlign='center';hg.textBaseline='middle';hg.font='bold '+Math.round(radius*1.35)+'px Arial';hg.fillText(name==='del'?'×':name==='rotate'?'↻':'↘',p.x,p.y)}}hg.restore()}
+function drawFrame(){hg.clearRect(0,0,800,800);if(typeof joint!=='undefined'&&joint.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawJointOverlay();return}if(typeof drawPassiveJointGuides==='function')drawPassiveJointGuides();if(typeof armTest!=='undefined'&&armTest.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawArmOverlay();return}if(typeof naap!=='undefined'&&naap.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawNaapOverlay();return}if(typeof jod!=='undefined'&&jod.open){box=null;if(typeof syncSelectionBar==='function')syncSelectionBar();drawJodOverlay();return}let layer=current();box=frameId&&layer?.id===frameId?layerBounds(layer):null;if(typeof syncSelectionBar==='function')syncSelectionBar();if(!box)return;let _cw=can.getBoundingClientRect().width;if(_cw<20)return;let b=box,k=800/_cw,radius=Math.max(12,Math.min(35,9*k));hg.save();hg.lineWidth=Math.max(2,1.5*k);if(layer.locked){hg.strokeStyle='#facc15';hg.setLineDash([8,5]);hg.strokeRect(b.left,b.top,b.right-b.left,b.bottom-b.top);hg.setLineDash([]);let pw=Math.max(26,radius*1.85),ph=Math.max(22,radius*1.45),px=b.left,py=Math.max(2,b.top-ph-4);hg.fillStyle='rgba(10,10,12,.88)';hg.strokeStyle='#facc15';hg.lineWidth=Math.max(1.5,1.1*k);hg.beginPath();hg.roundRect?hg.roundRect(px,py,pw,ph,6):hg.rect(px,py,pw,ph);hg.fill();hg.stroke();hg.strokeStyle='#facc15';hg.lineWidth=Math.max(1.8,1.1*k);let cx=px+pw/2,cy=py+ph/2,s=Math.min(pw,ph)*0.24;hg.strokeRect(cx-s,cy-s*0.15,s*2,s*1.45);hg.beginPath();hg.arc(cx,cy-s*0.15,s*0.65,Math.PI,0);hg.stroke();hg.restore();return}hg.strokeStyle='#34404c';hg.setLineDash([6,4]);hg.strokeRect(b.left,b.top,b.right-b.left,b.bottom-b.top);hg.setLineDash([]);let ds=dots(b);for(let [name,p] of Object.entries(ds)){hg.beginPath();hg.fillStyle='#fff';hg.strokeStyle='#66717b';hg.arc(p.x,p.y,radius,0,Math.PI*2);hg.fill();hg.stroke();if(name==='del'||name==='rotate'||name==='size'){hg.fillStyle='#222';hg.textAlign='center';hg.textBaseline='middle';hg.font='bold '+Math.round(radius*1.35)+'px Arial';hg.fillText(name==='del'?'×':name==='rotate'?'↻':'↘',p.x,p.y)}}hg.restore()}
 /* OISPSUI-BgDrag: a touch must land on an ACTUAL opaque pixel of the layer.
    The bounding box alone is not enough - a cut-out's box covers big empty
    transparent areas, and that empty area belongs to the BACKGROUND, not to
@@ -1145,7 +1187,7 @@ if(!b){if(l.fullBleed&&p.x>=0&&p.x<=800&&p.y>=0&&p.y<=800)return l;continue}
 if(p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom&&layerPixelHit(l,p))return l}return null}
 
 function hitHandle(p){let _cl=current();if(!box||!_cl||_cl.locked||isBaseBg(_cl))return null;let pts=dots(box),threshold=24*800/Math.max(can.getBoundingClientRect().width,1);for(let [name,v] of Object.entries(pts))if(Math.hypot(p.x-v.x,p.y-v.y)<threshold)return name;return null}
-function captureLayerDrag(e,p,kind){let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(g.canvas,0,0);let _cur=current(),_lnk=(kind==='move'&&_cur&&!isBaseBg(_cur))?layers.filter(x=>x.id!==_cur.id&&!isBaseBg(x)&&x.visible&&!x.locked&&x.jodParentId===_cur.id).map(x=>x.id):[];layerDrag={id:e.pointerId,x:p.x,y:p.y,lastDx:0,lastDy:0,linked:_lnk,copy:c,changed:false,kind,box:{...box},baseMatrix:(_cur&&_cur.matrix)?_cur.matrix.slice():null,baseRestMatrix:(_cur&&_cur.jodRestMatrix)?_cur.jodRestMatrix.slice():null,basePivot:(_cur&&_cur.jodPivot)?{x:_cur.jodPivot.x,y:_cur.jodPivot.y}:null,basePatch:(_cur&&_cur.jodPatch)?{..._cur.jodPatch}:null}}
+function captureLayerDrag(e,p,kind){let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(g.canvas,0,0);let _cur=current(),_lnk=(kind==='move'&&_cur&&!isBaseBg(_cur))?layers.filter(x=>x.id!==_cur.id&&!isBaseBg(x)&&x.visible&&!x.locked&&x.jodParentId===_cur.id).map(x=>x.id):[];layerDrag={id:e.pointerId,x:p.x,y:p.y,lastDx:0,lastDy:0,linked:_lnk,copy:c,changed:false,kind,box:{...box},baseMatrix:(_cur&&_cur.matrix)?_cur.matrix.slice():null,baseRestMatrix:(_cur&&_cur.jodRestMatrix)?_cur.jodRestMatrix.slice():null,basePivot:(_cur&&_cur.jodPivot)?{x:_cur.jodPivot.x,y:_cur.jodPivot.y}:null,basePatch:(_cur&&_cur.jodPatch)?{..._cur.jodPatch}:null,baseJoints:(_cur&&_cur.jointCircles&&_cur.jointCircles.length)?_cur.jointCircles.map(jc=>({...jc})):null}}
 /* OISPSUI-BgDrag: rigid group move - background + every layer above it.
    During the drag the translation is only a render offset (fast, lossless);
    bakeGroup() bakes it into the pixels and the OISPS matrix on release. */
@@ -1167,11 +1209,12 @@ if(dy>0)ctx.fillRect(0,0,800,dy);else if(dy<0)ctx.fillRect(0,800+dy,800,-dy)}
 ctx.drawImage(copy,dx,dy);
 l.ox=0;l.oy=0;
 if(l.matrix)l.matrix=oispsMul([1,0,0,1,dx,dy],l.matrix)
+if(l.jointCircles&&l.jointCircles.length)for(let jc of l.jointCircles){jc.x+=dx;jc.y+=dy;}
 }
 groupLive=false;
 return true}
 
-function alterLayer(pt){let a=layerDrag,b=a.box;g.clearRect(0,0,800,800);g.save();let op=null;if(a.kind==='move'){let _dx=pt.x-a.x,_dy=pt.y-a.y;a.lastDx=_dx;a.lastDy=_dy;g.drawImage(a.copy,_dx,_dy);op=[1,0,0,1,_dx,_dy];if(a.linked&&a.linked.length){for(let _cid of a.linked){let _ch=layers.find(x=>x.id===_cid);if(_ch){_ch.ox=_dx;_ch.oy=_dy;}}}}else if(a.kind==='rotate'){let cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2,angle=Math.atan2(pt.y-cy,pt.x-cx)-Math.atan2(a.y-cy,a.x-cx);g.translate(cx,cy);g.rotate(angle);g.translate(-cx,-cy);g.drawImage(a.copy,0,0);let co=Math.cos(angle),si=Math.sin(angle);op=[co,si,-si,co,cx-co*cx+si*cy,cy-si*cx-co*cy]}else if(a.kind==='top'||a.kind==='bottom'){let height=Math.max(1,b.bottom-b.top),ay=a.kind==='top'?b.bottom:b.top,sy=a.kind==='top'?(b.bottom-pt.y)/height:(pt.y-b.top)/height;sy=Math.max(.1,Math.min(5,sy));g.translate(0,ay);g.scale(1,sy);g.translate(0,-ay);g.drawImage(a.copy,0,0);op=[1,0,0,sy,0,ay-sy*ay]}else{let width=Math.max(1,b.right-b.left),anchor=a.kind==='left'?b.right:b.left,scale=a.kind==='left'?(b.right-pt.x)/width:(pt.x-b.left)/width;scale=Math.max(.1,Math.min(5,scale));let sy=a.kind==='size'?scale:1;g.translate(anchor,a.kind==='size'?b.top:0);g.scale(scale,sy);g.translate(-anchor,a.kind==='size'?-b.top:0);g.drawImage(a.copy,0,0);let ay=a.kind==='size'?b.top:0;op=[scale,0,0,sy,anchor-scale*anchor,ay-sy*ay]}g.restore();let lay=current();if(lay&&op&&a.baseMatrix){lay.matrix=oispsMul(op,a.baseMatrix);if(a.kind!=='move'&&typeof syncLayerJodMeta==='function')syncLayerJodMeta(lay,op,a.basePivot,a.basePatch);if(a.baseRestMatrix&&a.kind!=='move'&&a.kind!=='rotate'&&typeof syncLayerJodRest==='function')syncLayerJodRest(lay,op,a.baseRestMatrix);if(lay.src&&lay.src.img&&!lay.hdAlphaClip&&!lay.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(lay))){g.clearRect(0,0,800,800);g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let M=lay.matrix;g.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);g.drawImage(lay.src.img,0,0);g.restore()}}a.changed=true;render()}
+function alterLayer(pt){let a=layerDrag,b=a.box;g.clearRect(0,0,800,800);g.save();let op=null;if(a.kind==='move'){let _dx=pt.x-a.x,_dy=pt.y-a.y;a.lastDx=_dx;a.lastDy=_dy;g.drawImage(a.copy,_dx,_dy);op=[1,0,0,1,_dx,_dy];if(a.linked&&a.linked.length){for(let _cid of a.linked){let _ch=layers.find(x=>x.id===_cid);if(_ch){_ch.ox=_dx;_ch.oy=_dy;}}}}else if(a.kind==='rotate'){let cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2,angle=Math.atan2(pt.y-cy,pt.x-cx)-Math.atan2(a.y-cy,a.x-cx);g.translate(cx,cy);g.rotate(angle);g.translate(-cx,-cy);g.drawImage(a.copy,0,0);let co=Math.cos(angle),si=Math.sin(angle);op=[co,si,-si,co,cx-co*cx+si*cy,cy-si*cx-co*cy]}else if(a.kind==='top'||a.kind==='bottom'){let height=Math.max(1,b.bottom-b.top),ay=a.kind==='top'?b.bottom:b.top,sy=a.kind==='top'?(b.bottom-pt.y)/height:(pt.y-b.top)/height;sy=Math.max(.1,Math.min(5,sy));g.translate(0,ay);g.scale(1,sy);g.translate(0,-ay);g.drawImage(a.copy,0,0);op=[1,0,0,sy,0,ay-sy*ay]}else{let width=Math.max(1,b.right-b.left),anchor=a.kind==='left'?b.right:b.left,scale=a.kind==='left'?(b.right-pt.x)/width:(pt.x-b.left)/width;scale=Math.max(.1,Math.min(5,scale));let sy=a.kind==='size'?scale:1;g.translate(anchor,a.kind==='size'?b.top:0);g.scale(scale,sy);g.translate(-anchor,a.kind==='size'?-b.top:0);g.drawImage(a.copy,0,0);let ay=a.kind==='size'?b.top:0;op=[scale,0,0,sy,anchor-scale*anchor,ay-sy*ay]}g.restore();let lay=current();if(lay&&op&&a.baseMatrix){lay.matrix=oispsMul(op,a.baseMatrix);if(typeof syncLayerJodMeta==='function'){if(a.kind!=='move')syncLayerJodMeta(lay,op,a.basePivot,a.basePatch,a.baseJoints);else if(a.baseJoints)syncLayerJodMeta(lay,op,null,null,a.baseJoints);}if(a.baseRestMatrix&&a.kind!=='move'&&a.kind!=='rotate'&&typeof syncLayerJodRest==='function')syncLayerJodRest(lay,op,a.baseRestMatrix);if(lay.src&&lay.src.img&&!lay.hdAlphaClip&&!lay.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(lay))){g.clearRect(0,0,800,800);g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let M=lay.matrix;g.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);g.drawImage(lay.src.img,0,0);g.restore()}}else if(lay&&op&&a.baseJoints&&typeof syncLayerJodMeta==='function'){syncLayerJodMeta(lay,op,null,null,a.baseJoints);}a.changed=true;render()}
 const eyeIcon='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>',closedIcon='<svg viewBox="0 0 24 24"><path d="M3 3l18 18M2 12s3.5-6 10-6c4.5 0 7.5 3 9.2 5.2M19 16.5c-2 1-4.3 1.5-7 1.5-6.5 0-10-6-10-6"/></svg>',lockIcon='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>',unlockIcon='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 6.8-2.8M12 14v3"/></svg>';
 function isBaseBg(l){return !!l&&(l.name==='Background'||!!l.fullBleed)}
 function enforceBgBottom(){
@@ -1215,7 +1258,7 @@ function layerPosHint(l){
 function selectedPart(){if(!frameId)return null;let l=current();if(!l||l.id!==frameId||isBaseBg(l)||!l.visible)return null;return l}
 function syncSelectionBar(){
   let bar=$('#selectionBar');if(!bar)return;
-  if((typeof armTest!=='undefined'&&armTest.open)||(typeof naap!=='undefined'&&naap.open)||(typeof jod!=='undefined'&&jod.open)){bar.hidden=true;return}
+  if((typeof armTest!=='undefined'&&armTest.open)||(typeof naap!=='undefined'&&naap.open)||(typeof jod!=='undefined'&&jod.open)||(typeof joint!=='undefined'&&joint.open)){bar.hidden=true;return}
   let l=selectedPart();
   if(!l){bar.hidden=true;return}
   bar.hidden=false;
@@ -1254,7 +1297,7 @@ function renderList(){
     title.textContent=label;
     select.append(thumb,title);
     if(baseBg){let tag=document.createElement('small');tag.className='layer-bg-badge';tag.textContent='BG';select.append(tag)}else if(l.jodParentId&&layers.some(x=>x.id===l.jodParentId)){let jt=document.createElement('small');jt.className='layer-jod-badge';jt.textContent='🔗';jt.title='Traso se juda hua (Saath move)';select.append(jt)}
-    select.onclick=()=>{syncingFrame=true;selectLayer(l.id);syncingFrame=false;frameId=baseBg?null:(l.visible?l.id:null);if(typeof armTest!=='undefined'&&armTest.open&&!baseBg&&!isBgLayer(l)&&l.visible){attachArmLayer(l)}else if(typeof naap!=='undefined'&&naap.open&&!baseBg&&l.visible){attachNaapLayer(l)}else if(typeof jod!=='undefined'&&jod.open&&!baseBg&&!isBgLayer(l)&&l.visible){jodResolvePair(l.id);syncJodUI();drawFrame();}else{drawFrame()}hint.textContent=layerPosHint(l)};
+    select.onclick=()=>{syncingFrame=true;selectLayer(l.id);syncingFrame=false;frameId=baseBg?null:(l.visible?l.id:null);if(typeof armTest!=='undefined'&&armTest.open&&!baseBg&&!isBgLayer(l)&&l.visible){attachArmLayer(l)}else if(typeof naap!=='undefined'&&naap.open&&!baseBg&&l.visible){attachNaapLayer(l)}else if(typeof jod!=='undefined'&&jod.open&&!baseBg&&!isBgLayer(l)&&l.visible){jodResolvePair(l.id);syncJodUI();drawFrame();}else if(typeof joint!=='undefined'&&joint.open&&!baseBg&&l.visible){attachJointLayer(l);}else{drawFrame()}hint.textContent=layerPosHint(l)};
     let isLk=baseBg?bgViewLocked:!!l.locked;
     let lkBtn=document.createElement('button');
     lkBtn.type='button';
@@ -1279,7 +1322,7 @@ function renderList(){
       syncingFrame=true;selectLayer(l.id);syncingFrame=false;
       frameId=l.visible?l.id:null;
       state();
-      if(typeof syncArmUI==='function'&&typeof armTest!=='undefined'&&armTest.open)syncArmUI();if(typeof syncNaapUI==='function'&&typeof naap!=='undefined'&&naap.open){syncNaapUI();drawFrame();}if(typeof syncJodUI==='function'&&typeof jod!=='undefined'&&jod.open){syncJodUI();drawFrame();}
+      if(typeof syncArmUI==='function'&&typeof armTest!=='undefined'&&armTest.open)syncArmUI();if(typeof syncNaapUI==='function'&&typeof naap!=='undefined'&&naap.open){syncNaapUI();drawFrame();}if(typeof syncJodUI==='function'&&typeof jod!=='undefined'&&jod.open){syncJodUI();drawFrame();}if(typeof syncJointUI==='function'&&typeof joint!=='undefined'&&joint.open){syncJointUI();drawFrame();}
       hint.textContent=label+(l.locked?' LOCK ho gaya — ab move/resize/delete nahi hoga.':' UNLOCK ho gaya.');
     };
     let vis=document.createElement('button');
@@ -1298,7 +1341,7 @@ $('#layerFront').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)retur
 $('#layerUp').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0||i>=layers.length-1)return;[layers[i],layers[i+1]]=[layers[i+1],layers[i]];enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
 $('#layerDown').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l),minIdx=partMinIndex(l);if(i<=minIdx){hint.textContent=layerPosHint(l);return}[layers[i],layers[i-1]]=[layers[i-1],layers[i]];enforceBgBottom();frameId=l.id;state();hint.textContent=layerPosHint(l)};
 $('#layerLock').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l||isBaseBg(l))return;l.locked=!l.locked;frameId=l.id;state();hint.textContent=layerDisplayName(l)+(l.locked?' lock ho gaya.':' unlock ho gaya.')};
-$('#layerDuplicate').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0)return;let copy={id:++nextId,name:l.name,visible:true,locked:false,canvas:cloneCanvas(l.canvas),bgFill:l.bgFill||null,fullBleed:false,pixArt:l.pixArt||null,partLabel:l.partLabel?(l.partLabel+' 2'):null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null};layers.splice(i+1,0,copy);selectLayer(copy.id);frameId=copy.id;state();hint.textContent=layerDisplayName(copy)+' duplicate ho gayi.'};
+$('#layerDuplicate').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l)return;let i=layers.indexOf(l);if(i<0)return;let copy={id:++nextId,name:l.name,visible:true,locked:false,canvas:cloneCanvas(l.canvas),bgFill:l.bgFill||null,fullBleed:false,pixArt:l.pixArt||null,partLabel:l.partLabel?(l.partLabel+' 2'):null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,jointCircles:l.jointCircles&&l.jointCircles.length?l.jointCircles.map(c=>({...c})):[],hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null};layers.splice(i+1,0,copy);selectLayer(copy.id);frameId=copy.id;state();hint.textContent=layerDisplayName(copy)+' duplicate ho gayi.'};
 $('#layerDelete').onclick=e=>{e.preventDefault();let l=selectedPart();if(!l||l.locked||layers.length<2)return;let nm=layerDisplayName(l);layers=layers.filter(x=>x.id!==l.id);frameId=null;syncingFrame=true;selectLayer(layers[layers.length-1].id);syncingFrame=false;state();hint.textContent=nm+' delete ho gayi.'};
 function cloneCanvas(source){let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').drawImage(source,0,0);return c}
 // Added inside the photo editor closure; open a separate tab so the photo editor session stays intact.
@@ -1889,10 +1932,10 @@ if($('#partsUploadInput')){$('#partsUploadInput').onchange=async e=>{
 }}
 $('#partsOpen').onclick=async()=>{let el=$('#partsPanel');el.hidden=!el.hidden;$('#partsOpen').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden){$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');renderParts();if(!partsLoaded){await ensurePartsLoaded();renderParts()}}};$('#partsClose').onclick=()=>{$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false')};
 ensurePartsLoaded();
-function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
-function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);if(typeof naap!=='undefined'){naap.baseCache=null;if(naap.open)syncNaapUI();}if(typeof jod!=='undefined'){jod.cache={};jod.pins.armId=null;jod.pins.bodyId=null;if(jod.open)syncJodUI();}render();buttons()}
+function snapshot(){return {activeId,bounds:{...projectBounds},layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,jointCircles:l.jointCircles&&l.jointCircles.length?l.jointCircles.map(c=>({...c})):[],hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src?{img:l.src.img,naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,data:l.canvas.getContext('2d').getImageData(0,0,800,800)}))}}
+function restore(v){setProjectBounds(v.bounds||{x:0,y:0,w:800,h:800});layers=v.layers.map(l=>{let c=document.createElement('canvas');c.width=c.height=800;c.getContext('2d').putImageData(l.data,0,0);return{id:l.id,name:l.name,visible:l.visible,locked:l.locked,canvas:c,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,pixArt:l.pixArt||null,partLabel:l.partLabel||null,jodParentId:l.jodParentId||null,jodSide:l.jodSide||null,jodPivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,jodPatch:l.jodPatch?{...l.jodPatch}:null,jodAngle:Number(l.jodAngle)||0,jodOverlap:Number(l.jodOverlap)||0,jodRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,jointCircles:l.jointCircles&&l.jointCircles.length?l.jointCircles.map(c=>({...c})):[],hdAlphaClip:!!l.hdAlphaClip,hdPixelEdited:!!l.hdPixelEdited,src:l.src||null,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null}});enforceBgBottom();selectLayer(v.activeId);if(typeof naap!=='undefined'){naap.baseCache=null;if(naap.open)syncNaapUI();}if(typeof jod!=='undefined'){jod.cache={};jod.pins.armId=null;jod.pins.bodyId=null;if(jod.open)syncJodUI();}if(typeof joint!=='undefined'){joint.testBase=null;joint.testDeg=0;if(joint.open)syncJointUI();}render();buttons()}
 function state(){enforceBgBottom();history=history.slice(0,pos+1);history.push(snapshot());if(history.length>5)history.shift();pos=history.length-1;render();renderList();buttons();if(typeof scheduleProjectAutoSave==='function')scheduleProjectAutoSave();}
-window.__LDEBUG=()=>({pos,bgViewLocked,proj:(typeof curProjId!=='undefined'?{id:curProjId,name:curProjName,auto:curProjAuto,state:curProjState,count:projListCache.length}:null),viewScale,panX,panY,activeFingers:fingers.size,naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,lineOn:naap.lineOn,kandhaOn:naap.kandhaOn,topFix:naap.topFix,lockRatio:naap.lockRatio,kandhaWarp:(naapTargetLayer()&&naapTargetLayer().kandhaWarp)||null,savedPx:naap.savedPx,savedMode:naap.savedMode,savedFromId:naap.savedFromId,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),jod:(typeof jod!=='undefined'?{open:jod.open,armId:jod.armId,bodyId:jod.bodyId,pinsOn:jod.pinsOn,side:jod.side,lastIsFull:!!jod.lastIsFull,pins:jod.pins,linked:layers.filter(x=>x.jodParentId).map(x=>({id:x.id,parent:x.jodParentId,side:x.jodSide,pivot:x.jodPivot,overlap:x.jodOverlap||0,angle:x.jodAngle||0,patch:x.jodPatch||null}))}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
+window.__LDEBUG=()=>({pos,bgViewLocked,proj:(typeof curProjId!=='undefined'?{id:curProjId,name:curProjName,auto:curProjAuto,state:curProjState,count:projListCache.length}:null),viewScale,panX,panY,activeFingers:fingers.size,joint:(typeof joint!=='undefined'?{open:joint.open,targetId:joint.targetId,selId:joint.selId,showGuides:joint.showGuides,testDeg:joint.testDeg,totalCount:layers.reduce((a,x)=>a+((x.jointCircles&&x.jointCircles.length)||0),0),circles:layers.filter(x=>x.jointCircles&&x.jointCircles.length).map(x=>({layerId:x.id,items:x.jointCircles.map(c=>({...c}))}))}:null),naap:(typeof naap!=='undefined'?{open:naap.open,targetId:naap.targetId,lineOn:naap.lineOn,kandhaOn:naap.kandhaOn,topFix:naap.topFix,lockRatio:naap.lockRatio,kandhaWarp:(naapTargetLayer()&&naapTargetLayer().kandhaWarp)||null,savedPx:naap.savedPx,savedMode:naap.savedMode,savedFromId:naap.savedFromId,dots:naap.targetId&&naap.byLayer[naap.targetId]?naap.byLayer[naap.targetId]:null,dist:naap.targetId&&naap.byLayer[naap.targetId]?naapDist(naap.byLayer[naap.targetId]):0}:null),jod:(typeof jod!=='undefined'?{open:jod.open,armId:jod.armId,bodyId:jod.bodyId,pinsOn:jod.pinsOn,side:jod.side,lastIsFull:!!jod.lastIsFull,pins:jod.pins,linked:layers.filter(x=>x.jodParentId).map(x=>({id:x.id,parent:x.jodParentId,side:x.jodSide,pivot:x.jodPivot,overlap:x.jodOverlap||0,angle:x.jodAngle||0,patch:x.jodPatch||null}))}:null),partsLoaded,partsDbOk,armTest:(typeof armTest!=='undefined'?{open:armTest.open,targetId:armTest.targetId,shoulder:armTest.shoulder,elbow:armTest.elbow,wrist:armTest.wrist,sideSign:armTest.sideSign,fail:armTest.fail,status:armTest.status,hasTorso:armTest.hasTorso,pinJoint:armTest.pinJoint,locked:!!(armTargetLayer()&&armTargetLayer().locked),joints:armTest.joints?armFKMatrices():null}:null),parts:parts.map(p=>({id:p.id,name:p.name,order:p.order??p.id,maskEdited:!!p.maskEdited})),history:history.map(h=>h.layers.map(l=>({name:l.name, p:l.data.data[(300*800+300)*4+3]}))),layers:layers.map(l=>({id:l.id,name:l.name,visible:l.visible,locked:l.locked,bgFill:l.bgFill||null,fullBleed:!!l.fullBleed,partLabel:l.partLabel||null,ox:l.ox||0,oy:l.oy||0,matrix:l.matrix?l.matrix.slice():null,m0:l.m0?l.m0.slice():null,src:l.src?{naturalW:l.src.naturalW,naturalH:l.src.naturalH,scale:l.src.scale,dx:l.src.dx,dy:l.src.dy}:null}))});function buttons(){$('#undo').disabled=pos<=0;$('#redo').disabled=pos>=history.length-1}
 function init(colorValue){if(typeof resetCurrentProjectState==='function')resetCurrentProjectState();if(typeof closeArmTest==='function')closeArmTest(false);if(typeof closeNaap==='function'){closeNaap(true);naap.byLayer={};naap.savedPx=null;naap.savedMode='h';naap.savedFrom='';naap.savedFromId=null;naap.lineOn=false;}if(typeof closeJod==='function'){closeJod(true);jod.armId=null;jod.bodyId=null;jod.pinsOn=false;jod.cache={};jod.pins={b1:null,b2:null,a1:null,a2:null,bodyId:null,armId:null};jod.lastJoined=false;}stageChoice=colorValue||'';$('#partsPanel').hidden=true;$('#partsOpen').setAttribute('aria-expanded','false');ensurePartsLoaded().then(()=>renderParts());renderParts();setProjectBounds({x:0,y:0,w:800,h:800});bgViewLocked=true;clearCanvasPointers();resetView();layers=[];activeId=null;frameId=null;toolFrameOn=false;nextId=0;let bgL=newLayer('Background');bgL.fullBleed=true;bgL.locked=true;if(colorValue){bgL.bgFill=colorValue;g.fillStyle=bgFillStyle(g,colorValue,0,0,800,800);g.fillRect(0,0,800,800)}history=[];pos=-1;state();mode='';panel.hidden=true;$('#layersPanel').hidden=true;$('#layersOpen').setAttribute('aria-expanded','false');nav.querySelectorAll('button').forEach(b=>b.classList.remove('active'));hint.textContent='Neeche tools ko side mein scroll karein.';screen.hidden=false}
 document.querySelectorAll('#backgroundScreen .color-choice').forEach(b=>b.addEventListener('click',()=>{editorOrigin='background';init(b.dataset.color)}));
 const recentPhotos=[];
@@ -2026,16 +2069,19 @@ function pixSmall(src,grid){
 function drawLayer(ctx,l){
   let ox=l.ox||0,oy=l.oy||0;
   if(typeof drawJodPatch==='function'&&l.jodPatch&&l.jodPatch.on)drawJodPatch(ctx,l,1,0,0);
-  if(!l.pixArt){ctx.drawImage(l.canvas,ox,oy);return}
-  let grid=l.pixArt,small=pixSmall(l.canvas,grid);
+  if(typeof drawJointCaps==='function'&&l.jointCircles&&l.jointCircles.length)drawJointCaps(ctx,l,'back',1,0,0);
+  if(!l.pixArt){ctx.drawImage(l.canvas,ox,oy);}
+  else{let grid=l.pixArt,small=pixSmall(l.canvas,grid);
   ctx.imageSmoothingEnabled=false;ctx.imageSmoothingQuality='low';
   ctx.drawImage(small,0,0,grid,grid,ox,oy,l.canvas.width,l.canvas.height);
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';}
+  if(typeof drawJointCaps==='function'&&l.jointCircles&&l.jointCircles.length)drawJointCaps(ctx,l,'front',1,0,0);}
 const options=(html)=>{panel.innerHTML=html;panel.hidden=false};const pbtn=(name)=>`<button data-op="${name}">${name}</button>`;
 function tool(name){mode='';nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tool===name));hint.textContent='';
 toolFrameOn=(name==='Tools');
 if(name==='Arm Test'){if(armTest.open){syncArmUI()}else{openArmTest()}return}
-if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);if(typeof naap!=='undefined'&&naap.open)closeNaap(true);if(typeof jod!=='undefined'&&jod.open)closeJod(true);
+if(name==='Joint'){if(typeof joint!=='undefined'&&joint.open){syncJointUI()}else if(typeof openJoint==='function'){openJoint(selectedPart()||current())}return}
+if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);if(typeof naap!=='undefined'&&naap.open)closeNaap(true);if(typeof jod!=='undefined'&&jod.open)closeJod(true);if(typeof joint!=='undefined'&&joint.open)closeJoint(true);
 if(name==='Remove BG'){mode='';panel.hidden=true;removeBackground();return}
 if(name==='Move'){mode='move';panel.hidden=true;hint.textContent='Selected layer ko ungli se kheench kar move karein.'}
 if(name==='Tools'){options(['Crop','Free Crop','Rotate 90°','Flip horizontal','Flip vertical'].map(pbtn).join(''));syncToolFrame()}
@@ -2052,7 +2098,7 @@ let range=$('#widthRange');if(range)range.oninput=()=>brushSize=+range.value;let
 }
 Object.entries(icons).forEach(([name,svg])=>{let button=document.createElement('button');button.dataset.tool=name;button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+svg+'</svg><span>'+name+'</span>';button.onclick=()=>tool(name);nav.appendChild(button)});
 panel.onclick=e=>{let op=e.target.dataset.op;if(!op)return;if(op==='Crop'){openCrop();return}if(op==='Free Crop'){openFreeCrop();return}const tmp=document.createElement('canvas');tmp.width=tmp.height=800;const t=tmp.getContext('2d');
-if(op==='Rotate 90°'||op==='Flip horizontal'||op==='Flip vertical'){if(!writable())return;let _fl=current();let _om=op==='Rotate 90°'?[0,1,-1,0,800,0]:(op==='Flip horizontal'?[-1,0,0,1,800,0]:[1,0,0,-1,0,800]);if(_fl&&_fl.matrix)_fl.matrix=oispsMul(_om,_fl.matrix);if(_fl&&typeof syncLayerJodMeta==='function')syncLayerJodMeta(_fl,_om,_fl.jodPivot?{..._fl.jodPivot}:null,_fl.jodPatch?{..._fl.jodPatch}:null);t.drawImage(g.canvas,0,0);g.clearRect(0,0,800,800);if(_fl&&_fl.src&&_fl.src.img&&_fl.matrix&&!_fl.hdAlphaClip&&!_fl.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(_fl))){g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let _M=_fl.matrix;g.setTransform(_M[0],_M[1],_M[2],_M[3],_M[4],_M[5]);g.drawImage(_fl.src.img,0,0);g.restore()}else{g.save();g.translate(400,400);if(op==='Rotate 90°')g.rotate(Math.PI/2);if(op==='Flip horizontal')g.scale(-1,1);if(op==='Flip vertical')g.scale(1,-1);g.drawImage(tmp,-400,-400);g.restore()}state()}
+if(op==='Rotate 90°'||op==='Flip horizontal'||op==='Flip vertical'){if(!writable())return;let _fl=current();let _om=op==='Rotate 90°'?[0,1,-1,0,800,0]:(op==='Flip horizontal'?[-1,0,0,1,800,0]:[1,0,0,-1,0,800]);if(_fl&&_fl.matrix)_fl.matrix=oispsMul(_om,_fl.matrix);if(_fl&&typeof syncLayerJodMeta==='function')syncLayerJodMeta(_fl,_om,_fl.jodPivot?{..._fl.jodPivot}:null,_fl.jodPatch?{..._fl.jodPatch}:null,(_fl.jointCircles&&_fl.jointCircles.length)?_fl.jointCircles.map(jc=>({...jc})):null);t.drawImage(g.canvas,0,0);g.clearRect(0,0,800,800);if(_fl&&_fl.src&&_fl.src.img&&_fl.matrix&&!_fl.hdAlphaClip&&!_fl.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(_fl))){g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';let _M=_fl.matrix;g.setTransform(_M[0],_M[1],_M[2],_M[3],_M[4],_M[5]);g.drawImage(_fl.src.img,0,0);g.restore()}else{g.save();g.translate(400,400);if(op==='Rotate 90°')g.rotate(Math.PI/2);if(op==='Flip horizontal')g.scale(-1,1);if(op==='Flip vertical')g.scale(1,-1);g.drawImage(tmp,-400,-400);g.restore()}state()}
 if(op==='Pixel art'||op==='Pixel art fine'){if(!writable())return;let grid=op==='Pixel art'?100:200,lay=current();lay.pixArt=(lay.pixArt===grid?null:grid);hint.textContent=lay.pixArt?(op+' apply ho gaya ('+(800/grid)+'x blocks). Undo se wapas laayen.'):(op+' hata diya gaya. Undo se wapas laayen.');state()}if(['Black & white','Sepia','Invert'].includes(op)){if(!writable())return;let d=g.getImageData(0,0,800,800);for(let i=0;i<d.data.length;i+=4){let r=d.data[i],v=d.data[i+1],b=d.data[i+2];if(op==='Black & white'){let y=.299*r+.587*v+.114*b;d.data[i]=d.data[i+1]=d.data[i+2]=y}else if(op==='Sepia'){d.data[i]=.393*r+.769*v+.189*b;d.data[i+1]=.349*r+.686*v+.168*b;d.data[i+2]=.272*r+.534*v+.131*b}else{d.data[i]=255-r;d.data[i+1]=255-v;d.data[i+2]=255-b}}g.putImageData(d,0,0);let _fxl=current();if(_fxl)_fxl.hdPixelEdited=true;state()}
 if(op==='Add text'){let val=$('#textInput').value.trim();if(!val){hint.textContent='Pehle text likhein.';return}newLayer('Text');g.save();g.fillStyle=$('#textColor').value;g.font='bold 52px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(val,400,400,720);g.restore();frameId=current().id;state()}
 if(op.endsWith('border')){newLayer('Border');g.save();g.strokeStyle=$('#borderColor').value;g.lineWidth=op==='Thin border'?16:48;g.strokeRect(g.lineWidth/2,g.lineWidth/2,800-g.lineWidth,800-g.lineWidth);g.restore();frameId=current().id;state()}
@@ -2066,13 +2112,14 @@ function distance(){let [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.
 /* OISPSUI-BgDrag: two-finger midpoint, so pinch can pan the view as well */
 function pinchMid(){let v=[...fingers.values()];if(v.length<2)return null;let a=v[0],b=v[1];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
 function stopStroke(commit){if(drawing){drawing=false;g.restore();if(commit&&changed)state();else if(!changed&&current()?.name==='Drawing'){layers=layers.filter(l=>l.id!==activeId);selectLayer(layers.some(l=>l.id===drawPrior)?drawPrior:layers[layers.length-1].id);render()}changed=false}}
-$('.editor-stage').addEventListener('pointerdown',e=>{if((typeof armTest!=='undefined'&&armTest.open)||(typeof naap!=='undefined'&&naap.open)||(typeof jod!=='undefined'&&jod.open))return;if(e.target===e.currentTarget&&frameId){frameId=null;drawFrame()}});
+$('.editor-stage').addEventListener('pointerdown',e=>{if((typeof armTest!=='undefined'&&armTest.open)||(typeof naap!=='undefined'&&naap.open)||(typeof jod!=='undefined'&&jod.open)||(typeof joint!=='undefined'&&joint.open))return;if(e.target===e.currentTarget&&frameId){frameId=null;drawFrame()}});
 can.addEventListener('pointerdown',e=>{if(e.isPrimary&&fingers.size>0&&!fingers.has(e.pointerId)){fingers.clear();pinch=null;pan=null;gestureBlocked=false;}if(fingers.size>=2)return;fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});try{can.setPointerCapture(e.pointerId)}catch(_){}
 if(fingers.size===2){if(typeof armTest!=='undefined'&&armTest.drag){armTest.drag=null}if(typeof naap!=='undefined'&&naap.drag){naap.drag=null}if(typeof jod!=='undefined'&&jod.drag){jod.drag=null}stopStroke(true);if(layerDrag?.changed){if(typeof jodBakeLinked==='function')jodBakeLinked();if(bakeGroup())state();syncToolFrame();}else if(typeof jodClearLinkedOffsets==='function'){jodClearLinkedOffsets();}layerDrag=null;pan=null;if(bgViewLocked){pinch=null;gestureBlocked=true;hint.textContent='Background LOCKED hai — zoom ke liye Layers mein 🔒 kholein.';e.preventDefault();return}let d=distance();if(d>=8){let pm=pinchMid();pinch={distance:d,scale:viewScale,mid:pm,panX,panY};}gestureBlocked=false;e.preventDefault();return}
 let pt=point(e);
 if(typeof armTest!=='undefined'&&armTest.open){armHandlePointerDown(e,pt);e.preventDefault();return}
 if(typeof naap!=='undefined'&&naap.open){naapHandlePointerDown(e,pt);e.preventDefault();return}
 if(typeof jod!=='undefined'&&jod.open){jodHandlePointerDown(e,pt);e.preventDefault();return}
+if(typeof joint!=='undefined'&&joint.open){jointHandlePointerDown(e,pt);e.preventDefault();return}
 let selectedHandle=mode!=='draw'&&mode!=='erase'?hitHandle(pt):null;
 if(selectedHandle){if(!writable()){e.preventDefault();return}if(selectedHandle==='del'){let l=current();if(layers.length>1){layers=layers.filter(x=>x.id!==l.id);frameId=null;syncingFrame=true;selectLayer(layers[layers.length-1].id);syncingFrame=false;state();hint.textContent='Photo delete ho gayi.'}e.preventDefault();return}captureLayerDrag(e,pt,selectedHandle);e.preventDefault();return}
 let hit=mode!=='draw'&&mode!=='erase'?photoHit(pt):null;if(hit){selectLayer(hit.id);frameId=hit.id;drawFrame();if(hit.locked){hint.textContent=layerDisplayName(hit)+' locked hai — Layers mein 🔒 kholein.';e.preventDefault();return}hint.textContent=layerPosHint(hit);pt=point(e);if(writable())captureLayerDrag(e,pt,'move');e.preventDefault();return}
@@ -2090,8 +2137,8 @@ if(pinch&&fingers.size===2){if(bgViewLocked){pinch=null;e.preventDefault();retur
 let pm=pinchMid();
 if(pm&&pinch.mid){panX=pinch.panX+(pm.x-pinch.mid.x);panY=pinch.panY+(pm.y-pinch.mid.y)}
 clampView();showView();hint.textContent='Zoom: '+Math.round(viewScale*100)+'% · Layers → 🔒 se lock karein';e.preventDefault();return}
-if(gestureBlocked)return;if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof jod!=='undefined'&&jod.open&&jod.drag&&jod.drag.id===e.pointerId){jodHandlePointerMove(e,point(e));e.preventDefault();return}if(layerDrag&&layerDrag.id===e.pointerId){let pt=point(e);if(layerDrag.kind==='group')alterGroup(pt);else alterLayer(pt)}else if(drawing){let p=point(e);g.lineTo(p.x,p.y);g.stroke();changed=true;render()}else if(pan&&pan.id===e.pointerId&&!bgViewLocked){panX=pan.startX+e.clientX-pan.x;panY=pan.startY+e.clientY-pan.y;clampView();showView()}e.preventDefault()});
-function end(e){if(!fingers.has(e.pointerId))return;let hadPinch=!!pinch;fingers.delete(e.pointerId);if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof jod!=='undefined'&&jod.open&&jod.drag&&jod.drag.id===e.pointerId){jodHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(hadPinch){pinch=null;pan=null;gestureBlocked=true}else if(drawing&&!gestureBlocked){if(!changed){let p=point(e);g.lineTo(p.x+.01,p.y+.01);g.stroke();changed=true}stopStroke(true)}if(!fingers.size){let bgTap=!!(layerDrag&&layerDrag.kind==='group'&&!layerDrag.changed&&!layerDrag.cancel&&!gestureBlocked);if(layerDrag?.changed){if(typeof jodBakeLinked==='function')jodBakeLinked();if(bakeGroup())state();if(typeof naap!=='undefined'&&naap.open){naap.baseCache=null;syncNaapUI();}if(typeof jod!=='undefined'&&jod.open){syncJodUI();}}else if(typeof jodClearLinkedOffsets==='function'){jodClearLinkedOffsets();}layerDrag=null;pan=null;pinch=null;gestureBlocked=false;if(bgTap){if(frameId){frameId=null;drawFrame();hint.textContent=''}}else{syncToolFrame()}}}
+if(gestureBlocked)return;if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof jod!=='undefined'&&jod.open&&jod.drag&&jod.drag.id===e.pointerId){jodHandlePointerMove(e,point(e));e.preventDefault();return}if(typeof joint!=='undefined'&&joint.open&&joint.drag&&joint.drag.id===e.pointerId){jointHandlePointerMove(e,point(e));e.preventDefault();return}if(layerDrag&&layerDrag.id===e.pointerId){let pt=point(e);if(layerDrag.kind==='group')alterGroup(pt);else alterLayer(pt)}else if(drawing){let p=point(e);g.lineTo(p.x,p.y);g.stroke();changed=true;render()}else if(pan&&pan.id===e.pointerId&&!bgViewLocked){panX=pan.startX+e.clientX-pan.x;panY=pan.startY+e.clientY-pan.y;clampView();showView()}e.preventDefault()});
+function end(e){if(!fingers.has(e.pointerId))return;let hadPinch=!!pinch;fingers.delete(e.pointerId);if(typeof armTest!=='undefined'&&armTest.open&&armTest.drag&&armTest.drag.id===e.pointerId){armHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof naap!=='undefined'&&naap.open&&naap.drag&&naap.drag.id===e.pointerId){naapHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof jod!=='undefined'&&jod.open&&jod.drag&&jod.drag.id===e.pointerId){jodHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(typeof joint!=='undefined'&&joint.open&&joint.drag&&joint.drag.id===e.pointerId){jointHandlePointerEnd(e);if(!fingers.size){pan=null;pinch=null;gestureBlocked=false}return}if(hadPinch){pinch=null;pan=null;gestureBlocked=true}else if(drawing&&!gestureBlocked){if(!changed){let p=point(e);g.lineTo(p.x+.01,p.y+.01);g.stroke();changed=true}stopStroke(true)}if(!fingers.size){let bgTap=!!(layerDrag&&layerDrag.kind==='group'&&!layerDrag.changed&&!layerDrag.cancel&&!gestureBlocked);if(layerDrag?.changed){if(typeof jodBakeLinked==='function')jodBakeLinked();if(bakeGroup())state();if(typeof naap!=='undefined'&&naap.open){naap.baseCache=null;syncNaapUI();}if(typeof jod!=='undefined'&&jod.open){syncJodUI();}}else if(typeof jodClearLinkedOffsets==='function'){jodClearLinkedOffsets();}layerDrag=null;pan=null;pinch=null;gestureBlocked=false;if(bgTap){if(frameId){frameId=null;drawFrame();hint.textContent=''}}else{syncToolFrame()}}}
 can.addEventListener('pointerup',end);can.addEventListener('pointercancel',e=>{stopStroke(false);if(layerDrag&&layerDrag.kind==='group')layerDrag.cancel=true;end(e)});can.addEventListener('lostpointercapture',end);window.addEventListener('blur',clearCanvasPointers);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearCanvasPointers()});
 $('#addMediaClose').onclick=()=>{$('#addMediaScreen').hidden=true};$('#addChoosePhoto').onclick=()=>$('#overlayFile').click();$('#addFolders').onclick=()=>$('#overlayFile').click();$('#addBackgrounds').onclick=()=>{$('#addBackgroundScreen').hidden=false};$('#addBackgroundBack').onclick=()=>{$('#addBackgroundScreen').hidden=true};document.querySelectorAll('.add-color-choice').forEach(btn=>btn.onclick=()=>{stageChoice=btn.dataset.addColor;newLayer('Background colour');g.save();g.fillStyle=bgFillStyle(g,btn.dataset.addColor,100,100,600,600);g.fillRect(100,100,600,600);g.restore();enforceBgBottom();frameId=current().id;state();$('#addBackgroundScreen').hidden=true;$('#addMediaScreen').hidden=true;hint.textContent='Colour background beech mein add ho gaya.'});
 $('#overlayFile').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return;let url=URL.createObjectURL(file);try{let im=new Image();im.src=url;await im.decode();let scale=Math.min(600/im.naturalWidth,600/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;newLayer('Photo');let _odx=(800-w)/2,_ody=(800-h)/2;g.drawImage(im,_odx,_ody,w,h);{let _ol=current();if(_ol){_ol.src={img:im,naturalW:im.naturalWidth,naturalH:im.naturalHeight,scale,dx:_odx,dy:_ody};_ol.m0=[scale,0,0,scale,_odx,_ody];_ol.matrix=_ol.m0.slice()}}frameId=current().id;state();if(typeof armTest!=='undefined'&&armTest.open)attachArmLayer(current());$('#addMediaScreen').hidden=true;hint.textContent='Photo HD mein beech mein add ho gayi.'}catch(err){hint.textContent='Photo nahi khuli. Dusri file chunein.'}finally{URL.revokeObjectURL(url)}};
@@ -2127,23 +2174,21 @@ function buildHdExportCanvas(){
       continue;
     }
     if(typeof drawJodPatch==='function'&&l.jodPatch&&l.jodPatch.on)drawJodPatch(oc,l,S,b.x,b.y);
+    if(typeof drawJointCaps==='function'&&l.jointCircles&&l.jointCircles.length)drawJointCaps(oc,l,'back',S,b.x,b.y);
     if(l.pixArt){
       let grid=l.pixArt,small=pixSmall(l.canvas,grid);
       oc.save();
       oc.imageSmoothingEnabled=false;oc.imageSmoothingQuality='low';
       oc.drawImage(small,0,0,grid,grid,(ox-b.x)*S,(oy-b.y)*S,800*S,800*S);
       oc.restore();
-      continue;
-    }
-    if(typeof hasKandhaWarp==='function'&&hasKandhaWarp(l)){
-      if(typeof renderKandhaWarpHdExport==='function'&&renderKandhaWarpHdExport(oc,l,S,b.x-ox,b.y-oy))continue;
-      oc.save();
-      oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';
-      oc.drawImage(l.canvas,b.x-ox,b.y-oy,b.w,b.h,0,0,W,H);
-      oc.restore();
-      continue;
-    }
-    if(l.src&&l.src.img&&l.matrix&&!l.hdPixelEdited){
+    }else if(typeof hasKandhaWarp==='function'&&hasKandhaWarp(l)){
+      if(!(typeof renderKandhaWarpHdExport==='function'&&renderKandhaWarpHdExport(oc,l,S,b.x-ox,b.y-oy))){
+        oc.save();
+        oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';
+        oc.drawImage(l.canvas,b.x-ox,b.y-oy,b.w,b.h,0,0,W,H);
+        oc.restore();
+      }
+    }else if(l.src&&l.src.img&&l.matrix&&!l.hdPixelEdited){
       let M=oispsMul(viewM,ox||oy?oispsMul([1,0,0,1,ox,oy],l.matrix):l.matrix);
       if(l.hdAlphaClip){
         if(!scratch){scratch=document.createElement('canvas');scratch.width=W;scratch.height=H;sc=scratch.getContext('2d')}
@@ -2164,12 +2209,13 @@ function buildHdExportCanvas(){
         oc.drawImage(l.src.img,0,0);
         oc.restore();
       }
-      continue;
+    }else{
+      oc.save();
+      oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';
+      oc.drawImage(l.canvas,b.x-ox,b.y-oy,b.w,b.h,0,0,W,H);
+      oc.restore();
     }
-    oc.save();
-    oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality='high';
-    oc.drawImage(l.canvas,b.x-ox,b.y-oy,b.w,b.h,0,0,W,H);
-    oc.restore();
+    if(typeof drawJointCaps==='function'&&l.jointCircles&&l.jointCircles.length)drawJointCaps(oc,l,'front',S,b.x,b.y);
   }
   return o;
 }
@@ -2214,19 +2260,27 @@ function hasKandhaWarp(l){
   let kw=l&&l.kandhaWarp;
   return !!(kw&&(Math.abs((Number(kw.sx)||1)-1)>0.002||Math.abs((Number(kw.sy)||1)-1)>0.002));
 }
-function syncLayerJodMeta(l,op,basePivot,basePatch){
+function syncLayerJodMeta(l,op,basePivot,basePatch,baseJoints){
   if(!l||!op)return;
+  let sx=Math.hypot(op[0],op[1]),sy=Math.hypot(op[2],op[3]);
+  let sr=Math.sqrt(Math.max(0.0025,sx*sy));
   if(basePivot){
     let np=oispsApply(op,basePivot.x,basePivot.y);
     if(isFinite(np[0])&&isFinite(np[1]))l.jodPivot={x:np[0],y:np[1]};
   }
   if(basePatch){
     let nc=oispsApply(op,basePatch.x,basePatch.y);
-    let sx=Math.hypot(op[0],op[1]),sy=Math.hypot(op[2],op[3]);
-    let sr=Math.min(sx,sy);
-    if(isFinite(nc[0])&&isFinite(nc[1])&&isFinite(sr)&&sr>0.05){
-      l.jodPatch={...basePatch,x:nc[0],y:nc[1],r:Math.max(6,Math.min(90,basePatch.r*sr))};
+    let pr=Math.min(sx,sy);
+    if(isFinite(nc[0])&&isFinite(nc[1])&&isFinite(pr)&&pr>0.05){
+      l.jodPatch={...basePatch,x:nc[0],y:nc[1],r:Math.max(6,Math.min(90,basePatch.r*pr))};
     }
+  }
+  if(Array.isArray(baseJoints)&&baseJoints.length){
+    l.jointCircles=baseJoints.map(c=>{
+      let nc=oispsApply(op,c.x,c.y);
+      let nr=Math.max(8,Math.min(120,c.r*sr));
+      return (isFinite(nc[0])&&isFinite(nc[1])&&isFinite(nr))?{...c,x:nc[0],y:nc[1],r:nr}:{...c};
+    });
   }
 }
 function jodPatchNearArm(l,p){
@@ -2684,6 +2738,7 @@ function ensureNaapBaseCache(l,lb){
       baseRestMatrix:l.jodRestMatrix?l.jodRestMatrix.slice():null,
       basePivot:l.jodPivot?{x:l.jodPivot.x,y:l.jodPivot.y}:null,
       basePatch:l.jodPatch?{...l.jodPatch}:null,
+      baseJoints:(l.jointCircles&&l.jointCircles.length)?l.jointCircles.map(jc=>({...jc})):null,
       op:[1,0,0,1,0,0],
       sx:1,sy:1,
       ax:ax,ay:ay,
@@ -2721,7 +2776,7 @@ function applyNaapScaleXY(l,targetSx,targetSy,commit){
     ctx.setTransform(cum[0],cum[1],cum[2],cum[3],cum[4],cum[5]);
     ctx.drawImage(bc.canvas,0,0);ctx.restore();
   }
-  syncLayerJodMeta(l,cum,bc.basePivot,bc.basePatch);
+  syncLayerJodMeta(l,cum,bc.basePivot,bc.basePatch,bc.baseJoints);
   if(bc.baseRestMatrix)syncLayerJodRest(l,cum,bc.baseRestMatrix);
   if(activeId===l.id)g=ctx;
   if(bc.baseDots&&naap.byLayer[l.id]){
@@ -2775,6 +2830,7 @@ function attachNaapLayer(l){
 function openNaap(l,startKandha){
   if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);
   if(typeof jod!=='undefined'&&jod.open)closeJod(true);
+  if(typeof joint!=='undefined'&&joint.open)closeJoint(true);
   let target=l||selectedPart()||current();
   if(!target||isBaseBg(target)||!target.visible){hint.textContent='Pehle koi body part (Torso ya Baju) select karein.';return}
   naap.open=true;naap.drag=null;naap.sliding=false;naap.kCache=null;if(startKandha!==undefined){naap.kandhaOn=!!startKandha;if(startKandha)naap.lineOn=false;}else{naap.kandhaOn=hasKandhaWarp(target);}
@@ -3517,6 +3573,7 @@ function jodApplyHdMatrix(l,stepOp,commit){
     let np=oispsApply(stepOp,l.jodPivot.x,l.jodPivot.y);
     l.jodPivot={x:np[0],y:np[1]};
   }
+  if(l.jointCircles&&l.jointCircles.length&&typeof syncLayerJodMeta==='function'){syncLayerJodMeta(l,stepOp,null,null,l.jointCircles.map(jc=>({...jc})));}
   if(commit){
     state();
     if(jod.cache[l.id])jod.cache[l.id].pos=pos;
@@ -4002,7 +4059,7 @@ function jodBakeLinked(){
       }else{
         let copy=cloneCanvas(ch.canvas);ctx.clearRect(0,0,800,800);ctx.drawImage(copy,ox,oy);
       }
-      if(ch.jodPivot){ch.jodPivot.x+=ox;ch.jodPivot.y+=oy;}if(ch.jodPatch){ch.jodPatch.x+=ox;ch.jodPatch.y+=oy;}if(ch.jodRestMatrix)ch.jodRestMatrix=oispsMul([1,0,0,1,ox,oy],ch.jodRestMatrix);ch.jodRestCanvas=null;if(jod.pins.armId===ch.id&&jod.pins.a1&&jod.pins.a2){jod.pins.a1.x+=ox;jod.pins.a1.y+=oy;jod.pins.a2.x+=ox;jod.pins.a2.y+=oy;}if(jod.pins.bodyId===ch.id&&jod.pins.b1&&jod.pins.b2){jod.pins.b1.x+=ox;jod.pins.b1.y+=oy;jod.pins.b2.x+=ox;jod.pins.b2.y+=oy;}
+      if(ch.jodPivot){ch.jodPivot.x+=ox;ch.jodPivot.y+=oy;}if(ch.jodPatch){ch.jodPatch.x+=ox;ch.jodPatch.y+=oy;}if(ch.jointCircles&&ch.jointCircles.length)for(let jc of ch.jointCircles){jc.x+=ox;jc.y+=oy;}if(ch.jodRestMatrix)ch.jodRestMatrix=oispsMul([1,0,0,1,ox,oy],ch.jodRestMatrix);ch.jodRestCanvas=null;if(jod.pins.armId===ch.id&&jod.pins.a1&&jod.pins.a2){jod.pins.a1.x+=ox;jod.pins.a1.y+=oy;jod.pins.a2.x+=ox;jod.pins.a2.y+=oy;}if(jod.pins.bodyId===ch.id&&jod.pins.b1&&jod.pins.b2){jod.pins.b1.x+=ox;jod.pins.b1.y+=oy;jod.pins.b2.x+=ox;jod.pins.b2.y+=oy;}
       if(jod.cache[ch.id])delete jod.cache[ch.id];
       if(ch._arm)ch._arm=null;
     }
@@ -4185,6 +4242,7 @@ function drawJodOverlay(){
 function openJod(l){
   if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);
   if(typeof naap!=='undefined'&&naap.open)closeNaap(true);
+  if(typeof joint!=='undefined'&&joint.open)closeJoint(true);
   let target=l||selectedPart()||current();
   jod.open=true;jod.drag=null;jod.lastJoined=false;
   mode='';toolFrameOn=false;panel.hidden=true;
@@ -4338,6 +4396,747 @@ $('#jdRot90').onclick=()=>jodAnimateAngle(90,false);
 $('#jdRot180').onclick=()=>jodAnimateAngle(180,false);
 $('#jdRotReset').onclick=()=>jodAnimateAngle(0,true);
 
+
+
+/* OISPSUI-JointCircle: Pro 2D Ball Joint Guide + Skin Round Cap + Magnetic Center Match + Live Rotate Test */
+const JOINT_PRESETS={
+  kandhaL:{label:'Kandha L',col:'#00e5ff'},
+  kandhaR:{label:'Kandha R',col:'#38bdf8'},
+  kohni:{label:'Kohni',col:'#facc15'},
+  kalai:{label:'Kalai',col:'#f472b6'},
+  ghutna:{label:'Ghutna',col:'#4ade80'},
+  gardan:{label:'Gardan',col:'#c084fc'},
+  custom:{label:'Joint',col:'#22d3ee'}
+};
+const joint={
+  open:false,
+  targetId:null,
+  selId:null,
+  showGuides:true,
+  drag:null,
+  snapHit:null,
+  sliding:false,
+  testDeg:0,
+  testBase:null,
+  testRaf:0,
+  seq:0
+};
+
+function jcRgbToHex(str){
+  if(!str)return '#f3b68b';
+  if(str[0]==='#'&&(str.length===7||str.length===4))return str;
+  let m=String(str).match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if(!m)return '#f3b68b';
+  let h=v=>Math.max(0,Math.min(255,parseInt(v,10)||0)).toString(16).padStart(2,'0');
+  return '#'+h(m[1])+h(m[2])+h(m[3]);
+}
+function jcShadeHex(hex,factor){
+  let h=jcRgbToHex(hex).slice(1);
+  if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  let r=Math.max(0,Math.min(255,Math.round(parseInt(h.slice(0,2),16)*factor)));
+  let g2=Math.max(0,Math.min(255,Math.round(parseInt(h.slice(2,4),16)*factor)));
+  let b=Math.max(0,Math.min(255,Math.round(parseInt(h.slice(4,6),16)*factor)));
+  return `rgb(${r},${g2},${b})`;
+}
+function jcSampleSkinAt(l,x,y,r){
+  let other=layers.find(o=>o.id!==l.id&&o.visible&&!isBaseBg(o)&&!isBgLayer(o));
+  if(typeof jodSampleSkinColor==='function'){
+    let s=jodSampleSkinColor(l,other,x,y,Math.max(20,r*1.1));
+    if(s&&s.fill){
+      let hex=jcRgbToHex(s.fill);
+      return {fill:hex,rim:s.rim||jcShadeHex(hex,0.87),outCol:jcShadeHex(hex,0.32)};
+    }
+  }
+  return {fill:'#f3b68b',rim:'#d99a6f',outCol:'#3b2618'};
+}
+function jcMeasureRowSpan(l,yCenter){
+  try{
+    let d=l.canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,800,800).data;
+    let y0=Math.max(0,Math.round(yCenter-3)),y1=Math.min(799,Math.round(yCenter+3));
+    let mn=800,mx=-1;
+    for(let y=y0;y<=y1;y++){
+      let row=y*800;
+      for(let x=0;x<800;x++){
+        if(d[(row+x)*4+3]>28){if(x<mn)mn=x;if(x>mx)mx=x;}
+      }
+    }
+    if(mx>mn)return{left:mn,right:mx,cx:(mn+mx)*0.5,w:mx-mn};
+  }catch(e){}
+  return null;
+}
+function jointTargetLayer(){
+  let l=layers.find(x=>x.id===joint.targetId&&x.visible&&!isBaseBg(x));
+  if(!l){
+    l=selectedPart()||current();
+    if(l&&isBaseBg(l))l=layers.slice().reverse().find(x=>x.visible&&!isBaseBg(x)&&!isBgLayer(x))||null;
+    if(l)joint.targetId=l.id;
+  }
+  return l||null;
+}
+function jointSelectedCircle(){
+  let l=jointTargetLayer();
+  if(!l||!Array.isArray(l.jointCircles)||!l.jointCircles.length)return null;
+  let c=l.jointCircles.find(x=>x.id===joint.selId);
+  if(!c){c=l.jointCircles[l.jointCircles.length-1];joint.selId=c.id;}
+  return c;
+}
+function jointFindNearestOther(srcLayer,srcCircle){
+  if(!srcLayer||!srcCircle)return null;
+  let best=null,bestScore=1e12;
+  for(let o of layers){
+    if(!o.visible||o.id===srcLayer.id||!Array.isArray(o.jointCircles))continue;
+    let ox=o.ox||0,oy=o.oy||0;
+    for(let oc of o.jointCircles){
+      let d=Math.hypot((oc.x+ox)-srcCircle.x,(oc.y+oy)-srcCircle.y);
+      let sameKind=(oc.kind&&oc.kind===srcCircle.kind&&oc.kind!=='custom');
+      let score=sameKind?(d*0.25):d+180;
+      if(score<bestScore){bestScore=score;best={layer:o,circle:oc,tx:oc.x+ox,ty:oc.y+oy,dist:d,sameKind};}
+    }
+  }
+  return best;
+}
+function drawJointCaps(ctx,l,place,S,bx,by){
+  let arr=l&&l.jointCircles;
+  if(!Array.isArray(arr)||!arr.length)return;
+  let ox=l.ox||0,oy=l.oy||0;
+  for(let c of arr){
+    if(!c||c.mode!=='cap'||!(c.r>0))continue;
+    let cp=c.place||'back';
+    if(cp!==place)continue;
+    let cx=(c.x+ox-bx)*S,cy=(c.y+oy-by)*S,r=c.r*S;
+    if(!isFinite(cx)||!isFinite(cy)||!isFinite(r)||r<=0.5)continue;
+    ctx.save();
+    let op=c.opacity==null?1:Math.max(0.15,Math.min(1,Number(c.opacity)||1));
+    ctx.globalAlpha=op;
+    let fill=c.fill||'#f3b68b';
+    let rim=c.rim||jcShadeHex(fill,0.87);
+    let grad=ctx.createRadialGradient(cx-r*0.16,cy-r*0.16,r*0.08,cx,cy,r);
+    grad.addColorStop(0,fill);
+    grad.addColorStop(0.76,fill);
+    grad.addColorStop(1,rim);
+    ctx.beginPath();
+    ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle=grad;
+    ctx.fill();
+    if(c.outline){
+      ctx.lineWidth=Math.max(1,1.65*S);
+      ctx.strokeStyle=c.outCol||jcShadeHex(fill,0.32);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+function _jcDrawRing(cx,cy,r,col,k,opts){
+  opts=opts||{};
+  let lw=Math.max(1.5,(opts.active?2.4:1.45)*k);
+  hg.save();
+  hg.globalAlpha=opts.alpha==null?1:opts.alpha;
+  // Soft fill for guide visibility
+  if(opts.tint){
+    hg.beginPath();hg.arc(cx,cy,r,0,Math.PI*2);
+    hg.fillStyle=col;hg.globalAlpha=(opts.alpha==null?1:opts.alpha)*0.12;
+    hg.fill();
+    hg.globalAlpha=opts.alpha==null?1:opts.alpha;
+  }
+  // Outer dark halo so ring pops on both white vest & pink BG
+  hg.beginPath();hg.arc(cx,cy,r,0,Math.PI*2);
+  hg.strokeStyle='rgba(0,0,0,0.62)';hg.lineWidth=lw+Math.max(1.2,1.1*k);
+  if(opts.dashed)hg.setLineDash([7*k*0.65,4.5*k*0.65]);
+  hg.stroke();
+  hg.beginPath();hg.arc(cx,cy,r,0,Math.PI*2);
+  hg.strokeStyle=col;hg.lineWidth=lw;
+  hg.stroke();
+  hg.setLineDash([]);
+  // Exact + crosshair
+  let cr=Math.min(r*0.72,Math.max(7*k*0.55,r*0.42));
+  hg.beginPath();
+  hg.moveTo(cx-cr,cy);hg.lineTo(cx+cr,cy);
+  hg.moveTo(cx,cy-cr);hg.lineTo(cx,cy+cr);
+  hg.strokeStyle='rgba(0,0,0,0.55)';hg.lineWidth=Math.max(1.8,1.5*k);hg.stroke();
+  hg.strokeStyle=col;hg.lineWidth=Math.max(1,0.9*k);hg.stroke();
+  // Center pivot pin dot
+  let pr=Math.max(2.6,Math.min(7.5,(opts.active?3.8:2.8)*k));
+  hg.beginPath();hg.arc(cx,cy,pr,0,Math.PI*2);
+  hg.fillStyle=opts.matched?'#22c55e':col;
+  hg.strokeStyle='#050507';hg.lineWidth=Math.max(1.2,1.0*k);
+  hg.fill();hg.stroke();
+  // Resize edge handle dot on right rim of active circle
+  if(opts.active){
+    let hx=cx+r,hy=cy,hr=Math.max(6.5,Math.min(18,6.2*k));
+    hg.beginPath();hg.arc(hx,hy,hr,0,Math.PI*2);
+    hg.fillStyle='#ffffff';hg.strokeStyle=opts.matched?'#22c55e':col;
+    hg.lineWidth=Math.max(2,1.6*k);
+    hg.fill();hg.stroke();
+    hg.fillStyle='#0a0a0c';hg.font='bold '+Math.round(hr*1.25)+'px Arial';
+    hg.textAlign='center';hg.textBaseline='middle';hg.fillText('↔',hx,hy+0.5);
+  }
+  // Tiny label badge above circle
+  if(opts.badge){
+    let fs=Math.max(10,Math.round(9.8*k));
+    hg.font='bold '+fs+'px Arial';
+    let tw=hg.measureText(opts.badge).width;
+    let pw=tw+fs*0.95,ph=fs*1.55;
+    let bx=Math.max(4,Math.min(796-pw,cx-pw/2));
+    let by=cy-r-ph-Math.max(5,4*k);
+    if(by<4)by=cy+r+Math.max(5,4*k);
+    hg.fillStyle=opts.matched?'rgba(5,46,22,0.92)':'rgba(6,10,14,0.88)';
+    hg.strokeStyle=opts.matched?'#22c55e':col;
+    hg.lineWidth=Math.max(1.2,0.9*k);
+    hg.beginPath();hg.roundRect?hg.roundRect(bx,by,pw,ph,ph*0.45):hg.rect(bx,by,pw,ph);
+    hg.fill();hg.stroke();
+    hg.fillStyle=opts.matched?'#86efac':'#f8fafc';
+    hg.textAlign='center';hg.textBaseline='middle';
+    hg.fillText(opts.badge,bx+pw/2,by+ph/2+0.5);
+  }
+  hg.restore();
+}
+function drawPassiveJointGuides(){
+  if(!joint.showGuides)return;
+  let _cw=can.getBoundingClientRect().width;
+  if(_cw<20)return;
+  let k=800/_cw;
+  for(let l of layers){
+    if(!l.visible||!Array.isArray(l.jointCircles)||!l.jointCircles.length)continue;
+    let ox=l.ox||0,oy=l.oy||0;
+    for(let c of l.jointCircles){
+      if(!c||c.mode!=='guide'||!(c.r>0))continue;
+      let col=c.strokeCol||'#00e5ff';
+      _jcDrawRing(c.x+ox,c.y+oy,c.r,col,k,{dashed:true,tint:true,alpha:0.78});
+    }
+  }
+}
+function drawJointOverlay(){
+  let _cw=can.getBoundingClientRect().width;
+  if(_cw<20)return;
+  let k=800/_cw;
+  let tgt=jointTargetLayer();
+  let sel=jointSelectedCircle();
+  // Subtle box around active layer
+  if(tgt){
+    let lb=layerBounds(tgt);
+    if(lb){
+      hg.save();
+      hg.strokeStyle=tgt.locked?'rgba(250,204,21,0.55)':'rgba(34,211,238,0.45)';
+      hg.lineWidth=Math.max(1.2,1.0*k);
+      hg.setLineDash([6,4]);
+      hg.strokeRect(lb.left,lb.top,lb.right-lb.left,lb.bottom-lb.top);
+      hg.restore();
+    }
+  }
+  // Draw other layers' circles first (reference targets)
+  for(let l of layers){
+    if(!l.visible||!Array.isArray(l.jointCircles)||!l.jointCircles.length)continue;
+    if(tgt&&l.id===tgt.id)continue;
+    let ox=l.ox||0,oy=l.oy||0;
+    for(let c of l.jointCircles){
+      if(!c||!(c.r>0))continue;
+      let isSnap=joint.snapHit&&joint.snapHit.circleId===c.id&&joint.snapHit.layerId===l.id;
+      let col=isSnap?'#22c55e':(c.strokeCol||'#00e5ff');
+      _jcDrawRing(c.x+ox,c.y+oy,c.r,col,k,{
+        dashed:true,
+        tint:c.mode==='guide',
+        alpha:isSnap?1:0.74,
+        matched:isSnap,
+        badge:isSnap?null:(c.kind==='kandhaL'?'L':c.kind==='kandhaR'?'R':c.label)
+      });
+    }
+  }
+  // Draw active layer's circles (selected on top)
+  if(tgt&&Array.isArray(tgt.jointCircles)){
+    let ox=tgt.ox||0,oy=tgt.oy||0;
+    for(let c of tgt.jointCircles){
+      if(!c||!(c.r>0)||(sel&&c.id===sel.id))continue;
+      _jcDrawRing(c.x+ox,c.y+oy,c.r,c.strokeCol||'#00e5ff',k,{
+        dashed:c.mode==='guide',
+        tint:c.mode==='guide',
+        alpha:0.82,
+        badge:(c.kind==='kandhaL'?'L':c.kind==='kandhaR'?'R':c.label)
+      });
+    }
+    if(sel&&sel.r>0){
+      let matched=!!joint.snapHit;
+      let col=matched?'#22c55e':(sel.mode==='cap'?'#f59e0b':(sel.strokeCol||'#00e5ff'));
+      let dia=Math.round(sel.r*2);
+      let badge=matched?('✓ MATCH! · Ø '+dia+'px'):(sel.label+(joint.testDeg?(' · '+joint.testDeg+'°'):(' · Ø '+dia+'px')));
+      _jcDrawRing(sel.x+ox,sel.y+oy,sel.r,col,k,{
+        active:true,
+        dashed:sel.mode==='guide',
+        tint:sel.mode==='guide',
+        alpha:1,
+        matched:matched,
+        badge:badge
+      });
+    }
+  }
+}
+
+function jcResetTestPose(silent){
+  if(joint.testRaf){cancelAnimationFrame(joint.testRaf);joint.testRaf=0;}
+  let tb=joint.testBase;
+  if(!tb){joint.testDeg=0;return;}
+  let l=layers.find(x=>x.id===tb.layerId);
+  if(l&&joint.testDeg!==0){
+    let ctx=l.canvas.getContext('2d');
+    ctx.clearRect(0,0,800,800);
+    ctx.drawImage(tb.baseCanvas,0,0);
+    if(tb.baseMatrix)l.matrix=tb.baseMatrix.slice();
+    if(tb.baseJoints)l.jointCircles=tb.baseJoints.map(c=>({...c}));
+    if(tb.basePivot)l.jodPivot={...tb.basePivot};
+    if(tb.basePatch)l.jodPatch={...tb.basePatch};
+    if(activeId===l.id)g=ctx;
+    if(l._arm)l._arm=null;
+  }
+  joint.testBase=null;
+  joint.testDeg=0;
+  if(!silent){render();syncJointUI();}
+}
+function jcApplyTestAngle(deg){
+  let l=jointTargetLayer();
+  let c=jointSelectedCircle();
+  if(!l||!c||l.locked)return;
+  if(!joint.testBase||joint.testBase.layerId!==l.id||joint.testBase.circleId!==c.id){
+    if(joint.testBase)jcResetTestPose(true);
+    joint.testBase={
+      layerId:l.id,circleId:c.id,px:c.x,py:c.y,
+      baseCanvas:cloneCanvas(l.canvas),
+      baseMatrix:l.matrix?l.matrix.slice():null,
+      baseJoints:l.jointCircles?l.jointCircles.map(x=>({...x})):[],
+      basePivot:l.jodPivot?{...l.jodPivot}:null,
+      basePatch:l.jodPatch?{...l.jodPatch}:null
+    };
+  }
+  let tb=joint.testBase;
+  let isRight=(c.kind==='kandhaR')||(c.kind!=='kandhaL'&&tb.px>420);
+  let sgn=isRight?-1:1;
+  let rad=sgn*deg*Math.PI/180;
+  let co=Math.cos(rad),si=Math.sin(rad);
+  let rotM=[co,si,-si,co,tb.px-co*tb.px+si*tb.py,tb.py-si*tb.px-co*tb.py];
+  let ctx=l.canvas.getContext('2d');
+  let cleanHd=!!(l.src&&l.src.img&&tb.baseMatrix&&!l.hdAlphaClip&&!l.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(l)));
+  ctx.clearRect(0,0,800,800);
+  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  if(cleanHd){
+    l.matrix=deg===0?tb.baseMatrix.slice():oispsMul(rotM,tb.baseMatrix);
+    let M=l.matrix;ctx.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);
+    ctx.drawImage(l.src.img,0,0);
+  }else{
+    if(deg!==0){ctx.translate(tb.px,tb.py);ctx.rotate(rad);ctx.translate(-tb.px,-tb.py);}
+    ctx.drawImage(tb.baseCanvas,0,0);
+    if(tb.baseMatrix)l.matrix=deg===0?tb.baseMatrix.slice():oispsMul(rotM,tb.baseMatrix);
+  }
+  ctx.restore();
+  l.jointCircles=tb.baseJoints.map(x=>{
+    if(x.id===tb.circleId)return{...x,x:tb.px,y:tb.py};
+    let np=oispsApply(rotM,x.x,x.y);
+    return{...x,x:np[0],y:np[1]};
+  });
+  if(activeId===l.id)g=ctx;
+  joint.testDeg=Math.round(deg);
+  render();
+}
+function jcAnimateTestAngle(targetDeg){
+  if(joint.testRaf){cancelAnimationFrame(joint.testRaf);joint.testRaf=0;}
+  let start=joint.testDeg,t0=performance.now(),dur=200;
+  let step=now=>{
+    let u=Math.min(1,(now-t0)/dur);
+    let e=1-Math.pow(1-u,3);
+    jcApplyTestAngle(start+(targetDeg-start)*e);
+    if(u<1){joint.testRaf=requestAnimationFrame(step);}
+    else{
+      joint.testRaf=0;
+      if(targetDeg===0)jcResetTestPose(false);
+      else syncJointUI();
+    }
+  };
+  joint.testRaf=requestAnimationFrame(step);
+}
+
+function jcAddPreset(kind){
+  jcResetTestPose(true);
+  let l=jointTargetLayer();
+  if(!l){hint.textContent='Pehle koi body part (Torso ya Haath) select karein.';return;}
+  if(!Array.isArray(l.jointCircles))l.jointCircles=[];
+  let meta=JOINT_PRESETS[kind]||JOINT_PRESETS.custom;
+  let lb=layerBounds(l)||{left:280,right:520,top:200,bottom:600};
+  let bw=Math.max(20,lb.right-lb.left),bh=Math.max(20,lb.bottom-lb.top);
+  let isWide=(bw/bh)>=0.46;
+  let x=(lb.left+lb.right)*0.5,y=lb.top+bh*0.2,r=28;
+  if(kind==='kandhaL'||kind==='kandhaR'){
+    let isL=(kind==='kandhaL');
+    if(isWide){
+      y=lb.top+bh*0.21;
+      let sp=jcMeasureRowSpan(l,y);
+      x=sp?(isL?(sp.left+sp.w*0.04):(sp.right-sp.w*0.04)):(isL?(lb.left+bw*0.12):(lb.right-bw*0.12));
+      r=Math.max(14,Math.min(54,Math.round(bh*0.09)));
+    }else{
+      // Limb Golden Rule: diameter = upper arm width at shoulder ball!
+      y=lb.top+Math.min(bh*0.16,bw*0.58);
+      let sp=jcMeasureRowSpan(l,y);
+      if(sp){x=sp.cx;r=Math.max(12,Math.min(56,Math.round(sp.w*0.48)));}
+      else{x=(lb.left+lb.right)*0.5;r=Math.max(12,Math.min(52,Math.round(bw*0.42)));}
+    }
+  }else if(kind==='kohni'||kind==='ghutna'){
+    y=lb.top+bh*0.48;
+    let sp=jcMeasureRowSpan(l,y);
+    x=sp?sp.cx:(lb.left+lb.right)*0.5;
+    r=sp?Math.max(10,Math.min(52,Math.round(sp.w*0.46))):24;
+  }else if(kind==='kalai'){
+    y=lb.top+bh*0.80;
+    let sp=jcMeasureRowSpan(l,y);
+    x=sp?sp.cx:(lb.left+lb.right)*0.5;
+    r=sp?Math.max(9,Math.min(40,Math.round(sp.w*0.46))):16;
+  }else if(kind==='gardan'){
+    y=lb.top+bh*0.06;
+    let sp=jcMeasureRowSpan(l,y+bh*0.03);
+    x=sp?sp.cx:(lb.left+lb.right)*0.5;
+    r=sp?Math.max(14,Math.min(56,Math.round(sp.w*0.36))):26;
+  }
+  // If user adds on a Torso (locked or wide) -> start as Guide ring; if on a free limb -> user can flip to Cap in 1 tap (or default Guide so ring is crystal clear!)
+  let skin=jcSampleSkinAt(l,x,y,r);
+  let id='jc_'+(++joint.seq)+'_'+Date.now().toString(36).slice(-3);
+  let obj={
+    id,kind,label:meta.label,
+    x:Number(x.toFixed(1)),y:Number(y.toFixed(1)),r:Math.round(r),
+    mode:'guide',place:'back',
+    fill:skin.fill,rim:skin.rim,outCol:skin.outCol,
+    outline:false,strokeCol:meta.col,opacity:1
+  };
+  l.jointCircles.push(obj);
+  joint.selId=id;
+  joint.snapHit=null;
+  state();
+  syncJointUI();
+  render();
+  hint.textContent='⭕ '+meta.label+' circle lag gaya (Ø '+Math.round(r*2)+'px)! Drag karke set karo, ya ● Cap dabao.';
+}
+
+function jcMatchToOther(){
+  jcResetTestPose(true);
+  let l=jointTargetLayer();
+  let c=jointSelectedCircle();
+  if(!l||!c){hint.textContent='Pehle is layer par ek circle (+ Kandha L/R) lagayein.';return;}
+  if(l.locked){hint.textContent='Ye layer LOCK hai — pehle haath/part (unlocked layer) select karke Match dabao!';return;}
+  let near=jointFindNearestOther(l,c);
+  if(!near){hint.textContent='Doosri layer (jaise Torso) par bhi ek Joint Circle lagao, fir 1-tap Match hoga!';return;}
+  let dx=near.tx-c.x,dy=near.ty-c.y;
+  let op=[1,0,0,1,dx,dy];
+  if(Math.abs(dx)>0.05||Math.abs(dy)>0.05){
+    let ctx=l.canvas.getContext('2d');
+    let cleanHd=!!(l.src&&l.src.img&&l.matrix&&!l.hdAlphaClip&&!l.hdPixelEdited&&!(typeof hasKandhaWarp==='function'&&hasKandhaWarp(l)));
+    if(cleanHd){
+      l.matrix=oispsMul(op,l.matrix);
+      ctx.clearRect(0,0,800,800);
+      ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      let M=l.matrix;ctx.setTransform(M[0],M[1],M[2],M[3],M[4],M[5]);
+      ctx.drawImage(l.src.img,0,0);ctx.restore();
+    }else{
+      let copy=cloneCanvas(l.canvas);
+      ctx.clearRect(0,0,800,800);
+      ctx.drawImage(copy,dx,dy);
+      if(l.matrix)l.matrix=oispsMul(op,l.matrix);
+    }
+    if(l.jodRestMatrix)l.jodRestMatrix=oispsMul(op,l.jodRestMatrix);
+    l.jodRestCanvas=null;
+    if(l.jodPatch){l.jodPatch.x+=dx;l.jodPatch.y+=dy;}
+    for(let jc of l.jointCircles){jc.x+=dx;jc.y+=dy;}
+    if(activeId===l.id)g=ctx;
+    if(l._arm)l._arm=null;
+  }
+  // Exact center pivot pin!
+  l.jodPivot={x:near.tx,y:near.ty};
+  l.jodParentId=near.layer.id;
+  if(c.kind==='kandhaL')l.jodSide='left';
+  else if(c.kind==='kandhaR')l.jodSide='right';
+  l.jodAngle=0;
+  state();
+  syncJointUI();
+  render();
+  hint.textContent='✓ Exact Center Match! Pivot pin set ho gaya — ab ↻ Test 90° dabakar check karo!';
+}
+
+function jcMatchRadius(){
+  jcResetTestPose(true);
+  let l=jointTargetLayer();
+  let c=jointSelectedCircle();
+  if(!l||!c)return;
+  let near=jointFindNearestOther(l,c);
+  if(!near){hint.textContent='Doosri layer par koi circle nahi mila.';return;}
+  c.r=Math.round(Math.max(8,Math.min(120,near.circle.r)));
+  state();
+  syncJointUI();
+  render();
+  hint.textContent='◎ Golai match ho gayi: Ø '+Math.round(c.r*2)+'px!';
+}
+
+function syncJointUI(){
+  let p=$('#jointPanel');if(!p||!joint.open)return;
+  let l=jointTargetLayer();
+  let c=jointSelectedCircle();
+  let tEl=$('#jcTitle'),chip=$('#jcDimChip'),eye=$('#jcEyeBtn');
+  if(tEl)tEl.textContent='◎ '+(l?(l.partLabel||l.name||'Part')+(l.locked?' 🔒':''):'JOINT');
+  if(eye){eye.classList.toggle('is-on',!!joint.showGuides);eye.setAttribute('aria-pressed',joint.showGuides?'true':'false');eye.textContent=joint.showGuides?'👁 Guide':'👁 Off';}
+  let has=!!c;
+  let isCap=has&&c.mode==='cap';
+  if(chip)chip.textContent=has?(c.label+' · Ø '+Math.round(c.r*2)):(l&&l.jointCircles&&l.jointCircles.length?l.jointCircles.length+' circle':'No Circle');
+  let mg=$('#jcModeGuide'),mc=$('#jcModeCap'),pl=$('#jcPlaceBtn'),ol=$('#jcOutlineBtn'),cb=$('#jcColorBtn'),cd=$('#jcColorDot'),ci=$('#jcColorInp'),ac=$('#jcAutoCol'),dl=$('#jcDelBtn');
+  let sl=$('#jcSlider'),sm=$('#jcSm'),lg=$('#jcLg'),vl=$('#jcVal');
+  let mb=$('#jcMatchBtn'),sr=$('#jcSameRBtn'),tb=$('#jcTestBtn'),tip=$('#jcTip');
+  if(mg){mg.disabled=!has;mg.classList.toggle('is-on',has&&!isCap);mg.setAttribute('aria-pressed',has&&!isCap?'true':'false');}
+  if(mc){mc.disabled=!has;mc.classList.toggle('is-on',isCap);mc.setAttribute('aria-pressed',isCap?'true':'false');}
+  if(pl){pl.disabled=!isCap;pl.textContent=(c&&c.place==='front')?'Aage':'Peeche';pl.classList.toggle('is-on',isCap&&(c.place!=='front'));}
+  if(ol){ol.disabled=!isCap;ol.classList.toggle('is-on',isCap&&!!c.outline);ol.setAttribute('aria-pressed',isCap&&c.outline?'true':'false');}
+  let hex=has?jcRgbToHex(c.fill):'#f3b68b';
+  if(cb)cb.disabled=!isCap;
+  if(cd)cd.style.background=hex;
+  if(ci)ci.value=hex;
+  if(ac)ac.disabled=!isCap;
+  if(dl)dl.disabled=!has;
+  let rad=has?Math.round(c.r):28;
+  if(sl){sl.disabled=!has;sl.value=String(rad);}
+  if(sm)sm.disabled=!has;
+  if(lg)lg.disabled=!has;
+  if(vl)vl.textContent=has?('Ø '+(rad*2)):'—';
+  let near=has?jointFindNearestOther(l,c):null;
+  if(mb)mb.disabled=!(has&&near&&l&&!l.locked);
+  if(sr)sr.disabled=!(has&&near);
+  if(tb){
+    tb.disabled=!(has&&l&&!l.locked);
+    tb.classList.toggle('is-testing',joint.testDeg>0);
+    if(joint.testDeg===0)tb.textContent='↻ Test 90°';
+    else if(joint.testDeg<140)tb.textContent='↻ Test 180°';
+    else tb.textContent='↺ Reset 0°';
+  }
+  if(tip){
+    if(!has)tip.innerHTML='Upar se <b>+ Kandha L/R</b> dabao → gol circle drag/resize karo. <b>Guide</b> export me nahi aata, <b>● Cap</b> HD me save hota hai!';
+    else if(l&&l.locked)tip.innerHTML='<b>Torso LOCK</b> par guide circle ready! Ab <b>Layers</b> se Haath select karke circle lagao → <b>🧲 Circle Match</b> dabao.';
+    else if(isCap)tip.innerHTML='<b>● Skin Cap ON</b> ('+(c.place==='front'?'Aage':'Peeche')+') · HD PNG me smooth gol joint export hoga. Center <b>●</b> par <b>↻ Test</b> karo!';
+    else if(near)tip.innerHTML='<b>🧲 Circle Match</b> dabao → is part ka center seedha doosri layer ke circle par baith jayega!';
+    else tip.innerHTML='Circle ko ungli se drag karo, right <b>↔</b> dot se golai badlo, ya <b>● Cap</b> se skin ball banao!';
+  }
+}
+
+function attachJointLayer(l){
+  if(!l||isBaseBg(l))return;
+  if(joint.testBase&&joint.testBase.layerId!==l.id)jcResetTestPose(true);
+  joint.targetId=l.id;
+  if(Array.isArray(l.jointCircles)&&l.jointCircles.length){
+    if(!l.jointCircles.some(x=>x.id===joint.selId))joint.selId=l.jointCircles[l.jointCircles.length-1].id;
+  }else{
+    joint.selId=null;
+  }
+  joint.snapHit=null;
+  syncingFrame=true;selectLayer(l.id);syncingFrame=false;
+  syncJointUI();
+  drawFrame();
+}
+
+function openJoint(l){
+  if(typeof armTest!=='undefined'&&armTest.open)closeArmTest(true);
+  if(typeof naap!=='undefined'&&naap.open)closeNaap(true);
+  if(typeof jod!=='undefined'&&jod.open)closeJod(true);
+  let target=l||selectedPart()||current();
+  if(!target||isBaseBg(target)){
+    target=layers.slice().reverse().find(x=>x.visible&&!isBaseBg(x)&&!isBgLayer(x))||null;
+  }
+  if(!target||!target.visible){hint.textContent='Pehle koi body part (Torso ya Haath) add/select karein.';return;}
+  joint.open=true;joint.drag=null;joint.snapHit=null;joint.sliding=false;
+  mode='';toolFrameOn=false;panel.hidden=true;
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tool==='Joint'));
+  $('#jointPanel').hidden=false;
+  screen.classList.add('joint-open');
+  attachJointLayer(target);
+  hint.textContent='⭕ Joint Circle tool ready — + Kandha L/R / Kohni / Ghutna se gol circle lagao!';
+}
+
+function closeJoint(silent){
+  if(!joint.open)return;
+  if(joint.testBase&&joint.testDeg!==0)jcResetTestPose(true);
+  if(joint.sliding){joint.sliding=false;state();}
+  joint.open=false;joint.drag=null;joint.snapHit=null;
+  $('#jointPanel').hidden=true;
+  screen.classList.remove('joint-open');
+  nav.querySelectorAll('button').forEach(b=>{if(b.dataset.tool==='Joint')b.classList.remove('active');});
+  render();
+  if(!silent){let l=current();hint.textContent=(l&&!isBaseBg(l))?layerPosHint(l):'';}
+}
+
+function jointHandlePointerDown(e,pt){
+  let _cw=Math.max(1,can.getBoundingClientRect().width);
+  let k=800/_cw;
+  let tgt=jointTargetLayer();
+  let sel=jointSelectedCircle();
+  // 1. Check active circle's right-rim resize dot ↔
+  if(tgt&&sel){
+    let hx=sel.x+(tgt.ox||0)+sel.r,hy=sel.y+(tgt.oy||0);
+    if(Math.hypot(pt.x-hx,pt.y-hy)<=Math.max(18,16*k)){
+      jcResetTestPose(true);
+      joint.drag={id:e.pointerId,kind:'resize',layerId:tgt.id,circleId:sel.id,changed:false};
+      return;
+    }
+  }
+  // 2. Hit active layer's circles
+  if(tgt&&Array.isArray(tgt.jointCircles)){
+    for(let i=tgt.jointCircles.length-1;i>=0;i--){
+      let c=tgt.jointCircles[i];
+      let d=Math.hypot(pt.x-(c.x+(tgt.ox||0)),pt.y-(c.y+(tgt.oy||0)));
+      if(d<=Math.max(c.r+10*k,20)){
+        jcResetTestPose(true);
+        joint.selId=c.id;
+        joint.drag={id:e.pointerId,kind:'move',layerId:tgt.id,circleId:c.id,ox:pt.x-c.x,oy:pt.y-c.y,changed:false};
+        syncJointUI();drawFrame();
+        return;
+      }
+    }
+  }
+  // 3. Tap any circle on ANOTHER visible layer to switch straight to it!
+  for(let i=layers.length-1;i>=0;i--){
+    let o=layers[i];
+    if(!o.visible||(tgt&&o.id===tgt.id)||!Array.isArray(o.jointCircles))continue;
+    for(let j=o.jointCircles.length-1;j>=0;j--){
+      let c=o.jointCircles[j];
+      let d=Math.hypot(pt.x-(c.x+(o.ox||0)),pt.y-(c.y+(o.oy||0)));
+      if(d<=Math.max(c.r+8*k,18)){
+        joint.selId=c.id;
+        attachJointLayer(o);
+        joint.drag={id:e.pointerId,kind:'move',layerId:o.id,circleId:c.id,ox:pt.x-c.x,oy:pt.y-c.y,changed:false};
+        return;
+      }
+    }
+  }
+  // 4. Tap empty spot while a circle is selected -> gently drag selected circle right there? No, only drag inside or let user click presets safely.
+}
+
+function jointHandlePointerMove(e,pt){
+  let dg=joint.drag;if(!dg)return;
+  let l=layers.find(x=>x.id===dg.layerId);
+  let c=l&&l.jointCircles&&l.jointCircles.find(x=>x.id===dg.circleId);
+  if(!l||!c)return;
+  if(dg.kind==='resize'){
+    let nr=Math.max(8,Math.min(120,Math.round(Math.hypot(pt.x-c.x,pt.y-c.y))));
+    if(nr!==c.r){c.r=nr;dg.changed=true;}
+    joint.snapHit=null;
+    syncJointUI();
+    if(c.mode==='cap')render();else drawFrame();
+  }else if(dg.kind==='move'){
+    let nx=Math.max(8,Math.min(792,pt.x-dg.ox));
+    let ny=Math.max(8,Math.min(792,pt.y-dg.oy));
+    // Magnetic snap to any other visible layer's joint circle center within 14px!
+    let hit=null,bestD=14;
+    for(let o of layers){
+      if(!o.visible||o.id===l.id||!Array.isArray(o.jointCircles))continue;
+      let ox=o.ox||0,oy=o.oy||0;
+      for(let oc of o.jointCircles){
+        let d=Math.hypot((oc.x+ox)-nx,(oc.y+oy)-ny);
+        if(d<bestD){bestD=d;nx=oc.x+ox;ny=oc.y+oy;hit={layerId:o.id,circleId:oc.id};}
+      }
+    }
+    joint.snapHit=hit;
+    c.x=Number(nx.toFixed(1));c.y=Number(ny.toFixed(1));
+    dg.changed=true;
+    if(c.mode==='cap')render();else drawFrame();
+  }
+}
+
+function jointHandlePointerEnd(e){
+  let dg=joint.drag;
+  if(!dg||dg.id!==e.pointerId)return;
+  let ch=dg.changed;
+  joint.drag=null;
+  joint.snapHit=null;
+  if(ch){state();syncJointUI();}
+  drawFrame();
+}
+
+$('#layerJoint').onclick=e=>{e.preventDefault();openJoint(selectedPart());};
+$('#jcClose').onclick=()=>closeJoint(false);
+$('#jcEyeBtn').onclick=()=>{
+  joint.showGuides=!joint.showGuides;
+  syncJointUI();drawFrame();
+  hint.textContent=joint.showGuides?'👁 Guide circles Move/Jod me bhi dikhenge (PNG export me nahi aate).':'👁 Guide circles bahar hide rahenge.';
+};
+$('#jcPresets').onclick=e=>{
+  let btn=e.target.closest('.jc-pre');
+  if(!btn)return;
+  jcAddPreset(btn.dataset.jk||'custom');
+};
+$('#jcModeGuide').onclick=()=>{
+  let c=jointSelectedCircle();if(!c)return;
+  jcResetTestPose(true);c.mode='guide';state();syncJointUI();render();
+  hint.textContent='⭕ Guide Mode ON — sirf alignment ring + center pin (PNG export me nahi aayega).';
+};
+$('#jcModeCap').onclick=()=>{
+  let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
+  jcResetTestPose(true);
+  let sk=jcSampleSkinAt(l,c.x,c.y,c.r);
+  if(!c._colManual){c.fill=sk.fill;c.rim=sk.rim;c.outCol=sk.outCol;}
+  c.mode='cap';
+  state();syncJointUI();render();
+  hint.textContent='● Skin Cap ON! Asli skin rang auto-match ho gaya — ab HD PNG me gol joint save hoga!';
+};
+$('#jcPlaceBtn').onclick=()=>{
+  let c=jointSelectedCircle();if(!c||c.mode!=='cap')return;
+  c.place=(c.place==='front'?'back':'front');
+  state();syncJointUI();render();
+};
+$('#jcOutlineBtn').onclick=()=>{
+  let c=jointSelectedCircle();if(!c||c.mode!=='cap')return;
+  c.outline=!c.outline;
+  state();syncJointUI();render();
+};
+$('#jcColorBtn').onclick=()=>{
+  let c=jointSelectedCircle();if(!c||c.mode!=='cap')return;
+  let inp=$('#jcColorInp');if(inp){inp.value=jcRgbToHex(c.fill);inp.click();}
+};
+$('#jcColorInp').oninput=e=>{
+  let c=jointSelectedCircle();if(!c)return;
+  let hex=e.target.value;
+  c.fill=hex;c.rim=jcShadeHex(hex,0.87);c.outCol=jcShadeHex(hex,0.32);c._colManual=true;
+  syncJointUI();render();
+};
+$('#jcColorInp').onchange=()=>{state();};
+$('#jcAutoCol').onclick=()=>{
+  let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
+  let sk=jcSampleSkinAt(l,c.x,c.y,c.r);
+  c.fill=sk.fill;c.rim=sk.rim;c.outCol=sk.outCol;c._colManual=false;
+  state();syncJointUI();render();
+  hint.textContent='🎨 Circle ke neeche se asli skin rang match ho gaya!';
+};
+$('#jcDelBtn').onclick=()=>{
+  let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
+  jcResetTestPose(true);
+  l.jointCircles=l.jointCircles.filter(x=>x.id!==c.id);
+  joint.selId=l.jointCircles.length?l.jointCircles[l.jointCircles.length-1].id:null;
+  state();syncJointUI();render();
+  hint.textContent='🗑 Circle hata diya (Undo se wapas aa sakta hai).';
+};
+$('#jcSlider').oninput=e=>{
+  let c=jointSelectedCircle();if(!c)return;
+  jcResetTestPose(true);
+  c.r=Math.max(8,Math.min(120,parseInt(e.target.value,10)||28));
+  joint.sliding=true;
+  syncJointUI();
+  if(c.mode==='cap')render();else drawFrame();
+};
+$('#jcSlider').onchange=()=>{
+  if(joint.sliding){joint.sliding=false;state();}
+};
+$('#jcSm').onclick=()=>{
+  let c=jointSelectedCircle();if(!c)return;
+  jcResetTestPose(true);c.r=Math.max(8,Math.round(c.r-2));state();syncJointUI();render();
+};
+$('#jcLg').onclick=()=>{
+  let c=jointSelectedCircle();if(!c)return;
+  jcResetTestPose(true);c.r=Math.min(120,Math.round(c.r+2));state();syncJointUI();render();
+};
+$('#jcMatchBtn').onclick=()=>jcMatchToOther();
+$('#jcSameRBtn').onclick=()=>jcMatchRadius();
+$('#jcTestBtn').onclick=()=>{
+  let l=jointTargetLayer(),c=jointSelectedCircle();
+  if(!l||!c||l.locked)return;
+  let next=joint.testDeg===0?90:(joint.testDeg<140?180:0);
+  jcAnimateTestAngle(next);
+  hint.textContent=next===0?'↺ Wapas 0° rest pose!':'↻ '+next+'° Joint Test — center pin par smooth ghoom raha hai!';
+};
 
 /* OISPSUI-SavedProjects: Permanent multi-layer named Projects + Auto-Save + Auto-Draft + .smproj Backup (IndexedDB ArrayBuffer v1) */
 const PROJ_DB_NAME='StoryMotionProjectsDB',PROJ_DB_VER=1,PROJ_STORE='projects',PROJ_DRAFT_ID='__autodraft__',PROJ_MAX_SRC=10000000;
@@ -4513,6 +5312,7 @@ async function serializeCurrentProject(id,name,isDraft){
       jodOverlap:Number(l.jodOverlap)||0,
       jodRestMatrix:_scaleM(l.jodRestMatrix),
       kandhaWarp:l.kandhaWarp?{...l.kandhaWarp}:null,
+      jointCircles:l.jointCircles&&l.jointCircles.length?l.jointCircles.map(c=>({...c})):[],
       hdAlphaClip:!!l.hdAlphaClip,
       hdPixelEdited:!!l.hdPixelEdited,
       matrix:_scaleM(l.matrix),
@@ -4721,6 +5521,7 @@ async function openSavedProject(id){
         jodOverlap:Number(sl.jodOverlap)||0,
         jodRestMatrix:sl.jodRestMatrix?sl.jodRestMatrix.slice():null,
         kandhaWarp:sl.kandhaWarp?{...sl.kandhaWarp}:null,
+        jointCircles:Array.isArray(sl.jointCircles)?sl.jointCircles.map(c=>({...c})):[],
         hdAlphaClip:!!sl.hdAlphaClip,
         hdPixelEdited:!!sl.hdPixelEdited,
         src:srcObj,
@@ -5721,6 +6522,7 @@ function syncArmUI(){
 function openArmTest(){
   if(typeof closeNaap==='function'&&naap.open)closeNaap(true);
   if(typeof closeJod==='function'&&jod.open)closeJod(true);
+  if(typeof closeJoint==='function'&&joint.open)closeJoint(true);
   armTest.open=true;
   panel.hidden=true;
   $('#armTestPanel').hidden=false;
