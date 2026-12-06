@@ -31,7 +31,17 @@ html,body{margin:0;padding:0;height:100%;height:100dvh;overflow:hidden;backgroun
 .pill-btn:active{transform:scale(.96)}
 
 .slots{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:5px;padding:6px 8px;background:#050507;border-bottom:1px solid var(--line)}
-.slot{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:#fff;cursor:pointer;min-width:0;text-align:left}
+.slot{position:relative;display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:#fff;cursor:pointer;min-width:0;text-align:left}
+.slot-x{position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;background:#dc2626;color:#fff;border:1.5px solid #09090d;font-size:11px;font-weight:900;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.slot.loaded .slot-x{display:flex}
+.slot-x:active{transform:scale(.88)}
+.empty-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;z-index:2}
+.empty-stage[hidden]{display:none}
+.empty-card{background:rgba(12,12,17,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;text-align:center;max-width:270px;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.32)}
+.empty-card b{display:block;font-size:13.5px;margin-bottom:5px;letter-spacing:.2px}
+.empty-card p{margin:0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.78)}
+.empty-card .ec-steps{margin-top:9px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.empty-card .ec-tag{font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff}
 .slot.loaded{border-color:rgba(34,197,94,.6)}
 .slot:active{transform:scale(.97)}
 .slot-thumb{width:28px;height:28px;border-radius:6px;background:repeating-conic-gradient(#26262e 0% 25%,#18181f 0% 50%) 50%/10px 10px;border:1px solid #30303a;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:13px}
@@ -118,27 +128,31 @@ input[type=range].sm-range::-moz-range-thumb{
       <div class="dot-badge"></div>
       <div>
         <h1>2-Part Arm Auto-Jod</h1>
-        <small>Traso + Bhuja + Kohni · Test Tool</small>
+        <small style="white-space:nowrap">Traso + Bhuja + Kohni</small>
       </div>
     </div>
     <div class="hdr-acts">
       <button type="button" class="pill-btn" id="autoBgBtn">BG: Auto</button>
+      <button type="button" class="pill-btn" id="clearAllBtn" title="Saare parts hatayein">Clear</button>
       <button type="button" class="pill-btn" id="resetDemoBtn">Demo</button>
     </div>
   </header>
 
   <section class="slots" aria-label="Upload body parts">
-    <button type="button" class="slot loaded" id="slotTorso">
-      <div class="slot-thumb" id="thTorso"></div>
-      <div class="slot-txt"><b>1. Traso</b><span id="stTorso">Demo HD</span></div>
+    <button type="button" class="slot" id="slotTorso">
+      <span class="slot-x" data-rm="torso" title="Traso hatayein">&times;</span>
+      <div class="slot-thumb" id="thTorso">+</div>
+      <div class="slot-txt"><b>1. Traso</b><span id="stTorso">Add photo</span></div>
     </button>
-    <button type="button" class="slot loaded" id="slotUpper">
-      <div class="slot-thumb" id="thUpper"></div>
-      <div class="slot-txt"><b>2. Bhuja</b><span id="stUpper">Pehla hissa</span></div>
+    <button type="button" class="slot" id="slotUpper">
+      <span class="slot-x" data-rm="upper" title="Bhuja hatayein">&times;</span>
+      <div class="slot-thumb" id="thUpper">+</div>
+      <div class="slot-txt"><b>2. Bhuja</b><span id="stUpper">Add photo</span></div>
     </button>
-    <button type="button" class="slot loaded" id="slotLower">
-      <div class="slot-thumb" id="thLower"></div>
-      <div class="slot-txt"><b>3. Kohni</b><span id="stLower">+ Haath</span></div>
+    <button type="button" class="slot" id="slotLower">
+      <span class="slot-x" data-rm="lower" title="Kohni hatayein">&times;</span>
+      <div class="slot-thumb" id="thLower">+</div>
+      <div class="slot-txt"><b>3. Kohni</b><span id="stLower">Add photo</span></div>
     </button>
     <button type="button" class="slot-full" id="slotFull" title="1 poora haath dalo — apne aap Bhuja + Kohni me cut hoga">
       <span>&#9986;</span>Full<br>Arm
@@ -164,7 +178,8 @@ input[type=range].sm-range::-moz-range-thumb{
         <button type="button" class="chip" id="chipBg">Pink</button>
       </div>
     </div>
-    <div class="stage-toast" id="toast">Ready! Traso + Bhuja + Kohni auto-joined</div>
+    <div class="empty-stage" id="emptyHint"><div class="empty-card"><b>Canvas Khaali Hai ✨</b><p>Test karne ke liye upar se apni body parts upload karein (Auto BG on hai).</p><div class="ec-steps"><span class="ec-tag">1. Traso</span><span class="ec-tag">2. Bhuja</span><span class="ec-tag">3. Kohni</span><span class="ec-tag">&#9986; Full Arm</span></div></div></div>
+    <div class="stage-toast" id="toast">Upar se apna Traso, Bhuja, Kohni upload karein</div>
     <div class="stage-zoom">
       <button type="button" class="zbtn" id="zoomOut">&minus;</button>
       <button type="button" class="zbtn" id="zoomFit" style="font-size:10px;width:34px">Fit</button>
@@ -788,8 +803,72 @@ function splitFullArm(srcCanvas, cutPct){
 }
 
 /* Instant 2-Part Auto-Attach Engine */
+function syncEmptyHint(){
+  const eh = $('#emptyHint');
+  if(eh) eh.hidden = !!(state.torso || state.upper || state.lower);
+}
+
 function autoAttach(resetTune=true){
-  if(!state.torso || !state.upper || !state.lower) return;
+  syncEmptyHint();
+  // Partial preview support so user sees every part immediately when uploading 1-by-1!
+  if(!state.torso && !state.upper && !state.lower){ render(); return; }
+  if(state.torso && (!state.upper || !state.lower)){
+    const tm = state.torso.meta;
+    const fT = Math.min(242 / tm.h, 210 / tm.w);
+    const fTx = STAGE * 0.5 - tm.symCx * fT;
+    const fTy = 278;
+    const flTopX = fTx + tm.shXL * fT, flTopY = fTy + tm.shY * fT, flPitY = fTy + tm.pitY * fT;
+    const flAh = Math.max(30, flPitY - flTopY);
+    state.rig.tScale = fT; state.rig.tx = fTx; state.rig.ty = fTy;
+    state.rig.shX = flTopX - 0.5; state.rig.shY = flTopY + flAh * 0.68;
+    if(state.upper){
+      const um = state.upper.meta;
+      const uFlipAuto = !um.innerIsRight;
+      const uInnerX = uFlipAuto ? (um.w - um.innerEdgeX) : um.innerEdgeX;
+      const uElX = uFlipAuto ? (um.w - um.elX) : um.elX;
+      let fU = (flAh * 1.08) / Math.max(20, um.shCapH);
+      const chestW = tm.maxW * fT;
+      if(um.shW*fU < chestW*0.34) fU = (chestW*0.34)/Math.max(10, um.shW);
+      if(um.shW*fU > chestW*0.62) fU = (chestW*0.62)/Math.max(10, um.shW);
+      const tuckX = clamp(um.shW * fU * 0.28, 10, 26);
+      const armOx = flTopX + tuckX - uInnerX * fU;
+      const armOy = flTopY - um.shTopY * fU - 2.0;
+      state.rig.uScaleBase = fU;
+      state.rig.uPivotX = (state.rig.shX - armOx) / fU;
+      state.rig.uPivotY = (state.rig.shY - armOy) / fU;
+      state.rig.uElbowX = uElX; state.rig.uElbowY = um.elY;
+      state.rig.shSkin = um.shSkin.fill; state.rig.shRim = um.shSkin.rim;
+      state.rig.shPatchR = clamp(flAh*0.28, 12, 28);
+      state.rig.uFlipAuto = uFlipAuto;
+    }
+    render(); return;
+  }
+  if(!state.torso && state.upper && state.lower){
+    // Full Arm / Bhuja+Kohni uploaded BEFORE Traso -> show centered interactive 2-part arm!
+    const um = state.upper.meta, lm = state.lower.meta;
+    const uFlipAuto = !um.innerIsRight;
+    const uElX = uFlipAuto ? (um.w - um.elX) : um.elX;
+    const lElX = uFlipAuto ? (lm.w - lm.elX) : lm.elX;
+    const lRatio = um.elW / Math.max(10, lm.elW);
+    const totalH = um.elY + (lm.h - lm.elY) * lRatio;
+    const fU = 265 / Math.max(40, totalH);
+    const fL = fU * lRatio;
+    state.rig = {
+      ...state.rig,
+      uScaleBase:fU, lScaleBase:fL,
+      shX: 335, shY: 318,
+      uPivotX: uFlipAuto ? (um.w - um.innerEdgeX*0.7) : (um.innerEdgeX*0.7),
+      uPivotY: Math.max(18, um.shTopY + um.shCapH*0.5),
+      uElbowX: uElX, uElbowY: um.elY,
+      lElbowX: lElX, lElbowY: lm.elY,
+      shSkin:um.shSkin.fill, shRim:um.shSkin.rim, shPatchR:clamp(um.shW*fU*0.36, 10, 24),
+      elSkin:um.elSkin.fill, elRim:um.elSkin.rim, elPatchR:clamp(um.elW*fU*0.465, 8, 28),
+      uFlipAuto, lFlipAuto:uFlipAuto,
+      flatElbow:(!um.isRounded || !lm.isRounded)
+    };
+    render(); return;
+  }
+  if(!state.torso && (state.upper || state.lower)){ render(); return; }
   if(resetTune){
     state.tune = {uScPct:100, lScPct:100, shDx:0, shDy:0, elOv:0, shDotDx:0, shDotDy:0, elDotDx:0, elDotDy:0};
     syncTuneSliders();
@@ -954,6 +1033,39 @@ function drawCharacter(ctx, showGuides=false, scaleMul=1){
 
   const sides = state.sideMode==='both' ? ['L','R'] : (state.sideMode==='left' ? ['L'] : ['R']);
 
+  // Standalone single-part preview when only Bhuja OR only Kohni is uploaded
+  if(!state.torso && state.upper && !state.lower){
+    const sc = Math.min(260/state.upper.h, 220/state.upper.w);
+    ctx.drawImage(state.upper.canvas, STAGE*0.5 - state.upper.w*sc*0.5, 420 - state.upper.h*sc*0.5, state.upper.w*sc, state.upper.h*sc);
+    ctx.restore(); return;
+  }
+  if(!state.torso && !state.upper && state.lower){
+    const sc = Math.min(260/state.lower.h, 220/state.lower.w);
+    ctx.drawImage(state.lower.canvas, STAGE*0.5 - state.lower.w*sc*0.5, 420 - state.lower.h*sc*0.5, state.lower.w*sc, state.lower.h*sc);
+    ctx.restore(); return;
+  }
+  // Traso + Bhuja only (before Kohni is added) -> attach & bend Bhuja live!
+  if(state.torso && state.upper && !state.lower){
+    for(const s of sides){
+      const isR = s === 'R';
+      const uSc = r.uScaleBase * (state.tune.uScPct/100);
+      const shXL = r.shX + state.tune.shDx + state.tune.shDotDx;
+      const shX = isR ? (STAGE - shXL) : shXL;
+      const shY = r.shY + state.tune.shDy + state.tune.shDotDy;
+      const shDeg = isR ? state.ang.shR : state.ang.shL;
+      const shRad = deg2rad(isR ? -shDeg : shDeg);
+      const uFlip = (r.uFlipAuto !== state.flipUpper) !== isR;
+      const uPivX = isR ? (state.upper.w - r.uPivotX) : r.uPivotX;
+      if(state.patchOn) drawSkinPatch(ctx, shX, shY, r.shPatchR*(state.tune.uScPct/100), r.shSkin, r.shRim);
+      drawSpriteAtPivot(ctx, state.upper.canvas, uPivX, r.uPivotY, uSc, shX, shY, shRad, uFlip);
+    }
+  }
+  // Traso + Kohni only (before Bhuja is added) -> show Kohni neatly to side awaiting Bhuja
+  if(state.torso && !state.upper && state.lower){
+    const sc = Math.min(180/state.lower.h, 120/state.lower.w);
+    ctx.drawImage(state.lower.canvas, r.shX - state.lower.w*sc - 18, r.shY + 40, state.lower.w*sc, state.lower.h*sc);
+  }
+
   for(const s of sides){
     if(!state.upper || !state.lower) continue;
     const g = getSideGeom(s);
@@ -974,6 +1086,13 @@ function drawCharacter(ctx, showGuides=false, scaleMul=1){
 
   if(state.torso){
     ctx.drawImage(state.torso.canvas, r.tx, r.ty, state.torso.w*r.tScale, state.torso.h*r.tScale);
+    if(showGuides && (!state.upper || !state.lower)){
+      const dr = 6.2 / Math.max(0.75, Math.sqrt(state.zoom));
+      for(const s of sides){
+        const sx = s==='R' ? (STAGE - r.shX) : r.shX;
+        drawDot(ctx, sx, r.shY, dr, '#dc2626', '');
+      }
+    }
   }
 
   if(showGuides && state.upper && state.lower){
@@ -1226,6 +1345,43 @@ function setSlotThumb(tSel, sSel, slotSel, canvas, label){
   $(tSel).innerHTML = `<img src="${canvas.toDataURL('image/png')}" alt="">`;
   $(sSel).textContent = label;
   $(slotSel).classList.add('loaded');
+  syncEmptyHint();
+}
+function resetSlotThumb(tSel, sSel, slotSel, placeholder='Add photo'){
+  $(tSel).innerHTML = '+';
+  $(sSel).textContent = placeholder;
+  $(slotSel).classList.remove('loaded');
+}
+function clearSinglePart(kind){
+  stopAnim();
+  if(kind==='torso'){
+    state.torso = null;
+    resetSlotThumb('#thTorso','#stTorso','#slotTorso');
+  }else if(kind==='upper'){
+    state.upper = null; state.fullArmRaw = null; $('#cutLineBox').hidden = true;
+    resetSlotThumb('#thUpper','#stUpper','#slotUpper');
+  }else if(kind==='lower'){
+    state.lower = null; state.fullArmRaw = null; $('#cutLineBox').hidden = true;
+    resetSlotThumb('#thLower','#stLower','#slotLower');
+  }
+  autoAttach(false);
+  showToast(kind==='torso' ? 'Traso hataya gaya' : (kind==='upper' ? 'Bhuja hataya gaya' : 'Kohni hataya gaya'));
+}
+function clearAllParts(silent=false){
+  stopAnim();
+  state.torso = null; state.upper = null; state.lower = null; state.fullArmRaw = null;
+  state.flipUpper = false; state.flipLower = false;
+  state.ang = {shL:0, elL:0, shR:0, elR:0};
+  state.tune = {uScPct:100, lScPct:100, shDx:0, shDy:0, elOv:0, shDotDx:0, shDotDy:0, elDotDx:0, elDotDy:0};
+  state.zoom = 1.0; state.panX = 0; state.panY = 0;
+  $('#cutLineBox').hidden = true;
+  resetSlotThumb('#thTorso','#stTorso','#slotTorso');
+  resetSlotThumb('#thUpper','#stUpper','#slotUpper');
+  resetSlotThumb('#thLower','#stLower','#slotLower');
+  syncAngleSliders(); syncTuneSliders();
+  syncEmptyHint();
+  render();
+  if(!silent) showToast('Saare parts hata diye gaye! Ab naye parts upload karein.');
 }
 
 async function handleUpload(kind, file){
@@ -1248,21 +1404,21 @@ async function handleUpload(kind, file){
       state.torso = {canvas:cropped, w:cropped.width, h:cropped.height, meta:analyzeTorso(cropped)};
       setSlotThumb('#thTorso','#stTorso','#slotTorso', cropped, `${cropped.width}×${cropped.height}`);
       autoAttach(true);
-      showToast(`✓ Naya Traso jud gaya${bgNote}! Dono part auto-fit!`);
+      showToast((state.upper&&state.lower) ? `✓ Naya Traso jud gaya${bgNote}! Auto-fit done!` : `✓ Traso loaded${bgNote}! Ab 2. Bhuja & 3. Kohni (ya Full Arm) dalo.`);
     }else if(kind === 'upper'){
       state.fullArmRaw = null; $('#cutLineBox').hidden = true;
       state.upper = {canvas:cropped, w:cropped.width, h:cropped.height, meta:analyzeUpperArm(cropped), fromFull:false};
       state.flipUpper = false;
       setSlotThumb('#thUpper','#stUpper','#slotUpper', cropped, `${cropped.width}×${cropped.height}`);
       autoAttach(true);
-      showToast(`✓ Bhuja (Part 1) auto-joined${bgNote}!`);
+      showToast((state.torso&&state.lower) ? `✓ Bhuja (Part 1) auto-joined${bgNote}!` : `✓ Bhuja loaded${bgNote}! Ab baaki parts dalo.`);
     }else if(kind === 'lower'){
       state.fullArmRaw = null; $('#cutLineBox').hidden = true;
       state.lower = {canvas:cropped, w:cropped.width, h:cropped.height, meta:analyzeLowerArm(cropped), fromFull:false};
       state.flipLower = false;
       setSlotThumb('#thLower','#stLower','#slotLower', cropped, `${cropped.width}×${cropped.height}`);
       autoAttach(true);
-      showToast(`✓ Kohni (Part 2) auto-joined${bgNote}!`);
+      showToast((state.torso&&state.upper) ? `✓ Kohni (Part 2) auto-joined${bgNote}!` : `✓ Kohni loaded${bgNote}! Ab baaki parts dalo.`);
     }else if(kind === 'full'){
       state.fullArmRaw = cropped;
       state.cutPct = Math.round(detectElbowCutPct(cropped)*2)/2;
@@ -1445,9 +1601,13 @@ function exportSmproj(){
 }
 
 /* Events */
-$('#slotTorso').onclick = ()=>$('#inTorso').click();
-$('#slotUpper').onclick = ()=>$('#inUpper').click();
-$('#slotLower').onclick = ()=>$('#inLower').click();
+$$('.slot-x').forEach(btn=>btn.addEventListener('click', e=>{
+  e.stopPropagation(); e.preventDefault();
+  clearSinglePart(btn.dataset.rm);
+}));
+$('#slotTorso').onclick = e=>{ if(e.target.closest('.slot-x')) return; $('#inTorso').click(); };
+$('#slotUpper').onclick = e=>{ if(e.target.closest('.slot-x')) return; $('#inUpper').click(); };
+$('#slotLower').onclick = e=>{ if(e.target.closest('.slot-x')) return; $('#inLower').click(); };
 $('#slotFull').onclick  = ()=>$('#inFull').click();
 $('#inTorso').onchange = e=>{ handleUpload('torso', e.target.files[0]); e.target.value=''; };
 $('#inUpper').onchange = e=>{ handleUpload('upper', e.target.files[0]); e.target.value=''; };
@@ -1460,9 +1620,19 @@ $('#autoBgBtn').onclick = ()=>{
   $('#autoBgBtn').classList.toggle('red', !state.autoBg);
   showToast(state.autoBg ? 'Auto BG Removal ON' : 'Auto BG Removal OFF');
 };
+$('#clearAllBtn').onclick = ()=>clearAllParts(false);
 $('#resetDemoBtn').onclick = ()=>loadDemo();
 $('#autoJodBtn').onclick = ()=>{
   stopAnim();
+  const miss = [];
+  if(!state.torso) miss.push('1. Traso');
+  if(!state.upper) miss.push('2. Bhuja');
+  if(!state.lower) miss.push('3. Kohni');
+  if(miss.length){
+    autoAttach(false);
+    showToast('Pehle upload karein: ' + miss.join(', '));
+    return;
+  }
   autoAttach(true);
   animateToPose(POSES.rest, 200);
   $$('.pbtn[data-pose]').forEach(b=>b.classList.toggle('on', b.dataset.pose==='rest'));
@@ -1567,17 +1737,17 @@ $$('.step-btn').forEach(b=>b.onclick=()=>{
 $('#expPngBtn').onclick = exportTransparentPng;
 $('#expSmprojBtn').onclick = exportSmproj;
 $('#expUpperBtn').onclick = ()=>{
-  if(!state.upper) return;
+  if(!state.upper){ showToast('Pehle 2. Bhuja upload karein'); return; }
   state.upper.canvas.toBlob(b=>{ if(b){ downloadBlob(b, 'StoryMotion_Bhuja_Part1.png'); showToast('✓ Bhuja PNG saved!'); } }, 'image/png');
 };
 $('#expLowerBtn').onclick = ()=>{
-  if(!state.lower) return;
+  if(!state.lower){ showToast('Pehle 3. Kohni upload karein'); return; }
   state.lower.canvas.toBlob(b=>{ if(b){ downloadBlob(b, 'StoryMotion_Kohni_Part2.png'); showToast('✓ Kohni PNG saved!'); } }, 'image/png');
 };
 
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
-loadDemo();
+clearAllParts(true);
 })();
 </script>
 </body>
