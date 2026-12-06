@@ -1,8 +1,8 @@
 {
  "index.html": {
-  "file_id": "1uKSVvycG01KYgGIaRnofknPDO-AsV5ne",
-  "sha256": "90035c2fd67ef6572fed84a1bed7411d0a502fd1f508699b0caab245f952e29a",
-  "size": 19745594
+  "file_id": "1KW2rwel7n6ug4scxnwPHW4rPGaGk2ii2",
+  "sha256": "380dabd206e8978733a76e43a9671f179bb29f768d264f7dfd613d0eb991ac89",
+  "size": 19754649
  },
  "start.html": {
   "file_id": "1Yr6oU8DIL0c1R-73Q3P8i4_O07ZbLz94",
@@ -70,8 +70,13 @@
   "size": 66995
  },
  "StoryMotion-Editor-Gallery-TEST.html": {
-  "file_id": "1M2p3wezMi1G-M8xw4QqZCmTXzd21sdpw",
-  "sha256": "3c737113521dbbc730d0423726616fa38b933f8f1347534c85889528a1dcbc6c",
-  "size": 19741597
+  "file_id": "1jtEwBspxp4hXESDOWJrSKhjSsrgWw5D3",
+  "sha256": "b377de6a00882a711f64420ef63abccb6f085e0c649598a1dc6a640a0f18821b",
+  "size": 19750652
+ },
+ "2part-arm-test.html": {
+  "file_id": "1zaBNpgdYE5mdZflaxT_Fee4rM742xXny",
+  "sha256": "05091c4031818d14b40e924b3cda9e82619280a1d1628be85b0e5f99b046f56d",
+  "size": 226662
  }
 }
