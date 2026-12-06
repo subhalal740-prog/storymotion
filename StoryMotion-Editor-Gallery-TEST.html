@@ -614,8 +614,8 @@ document.querySelector('.tracing-photo-button').addEventListener('click',e=>{e.p
 <section id="editorScreen" class="editor-screen" hidden>
 <header class="editor-header"><button id="editorClose" title="Close" aria-label="Close">✕</button><button type="button" id="projPill" class="proj-pill" title="Project save / Auto-Save / My Projects"><span class="proj-pill-dot" aria-hidden="true"></span><span id="projPillTxt" class="proj-pill-txt">💾 Save Project</span><span id="projPillSub" class="proj-pill-sub"></span></button><div class="editor-header-actions"><button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button><button id="save" title="Download PNG" aria-label="Download PNG"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></button></div></header>
 <div class="editor-stage"><div class="stage-bg" id="stageBg" aria-hidden="true"></div><button id="moreOpen" class="more-open" type="button" aria-label="More tools" aria-haspopup="true" aria-expanded="false" title="More tools"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="1.85"/><circle cx="12" cy="12" r="1.85"/><circle cx="12" cy="19" r="1.85"/></svg></button><aside id="morePanel" class="more-panel" hidden><button id="projectsOpen" class="proj-open-btn" type="button" aria-label="My Projects">My Projects</button><button id="partsOpen" class="parts-open" aria-label="My Parts" aria-expanded="false">My Parts</button><button id="openPhotoRig" type="button">Rig Editor</button><button id="openMasterRig" type="button">Master Rig</button></aside><aside id="partsPanel" class="parts-panel" hidden><header><b>My Parts <span id="partsCount" class="parts-count"></span></b><button id="partsClose" aria-label="Close My Parts">×</button></header><button type="button" id="partsUploadBtn" class="parts-upload-btn"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 20h16"/></svg><span>Upload Body Part</span></button><input id="partsUploadInput" type="file" accept="image/*" multiple hidden><p class="parts-note" id="partsNote">Gallery se 1 ya ek saath kai body parts upload karein</p><div id="partsList"></div></aside><button class="layers-open" id="layersOpen" aria-label="Layers" aria-expanded="false" title="Layers"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></button><aside class="layers-panel" id="layersPanel" hidden><header><b>Layers</b><button type="button" id="layersClose" aria-label="Close layers">✕</button></header><div id="layerList"></div></aside><div class="canvas-frame" id="canvasFrame"><canvas id="photoCanvas" width="800" height="800" aria-label="Image editor canvas"></canvas><canvas id="handlesCanvas" width="800" height="800" aria-hidden="true"></canvas></div></div>
-<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerJoint" class="sb-btn sb-btn-joint" title="Ball Joint / Gol Circle Guide aur Skin Cap lagayein" aria-label="Joint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#ff0000" stroke="#000000" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#ffffff"/></svg><span>Joint</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Width, Height and Lock Kandha panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0×0</span><button type="button" id="npKandhaBtn" class="np-pin-toggle" aria-pressed="false" title="Upar ka kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npTopPin" class="np-btn np-btn-pin is-on" aria-pressed="true" title="Upar ka hissa fix rakhein">📌 Top</button><button type="button" id="npLockRatio" class="np-btn np-btn-ratio" aria-pressed="false" title="Width aur Height alag ya saath badlein">🔓 Free</button><button type="button" id="npKReset" class="np-btn np-btn-ghost" hidden title="Kandha warp reset karke original HD haath wapas layein">↺ Reset</button><button type="button" id="npKJodBtn" class="np-btn np-btn-fit" hidden title="Wapas Jod me jakar 0°/90°/180° test karein">🔗 Jod Test</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row" id="npWRow"><span id="npWLbl" class="np-axis np-axis-w">Width</span><button type="button" id="npWMinus" class="np-step" aria-label="Width kam karein">−</button><input type="range" id="npWSlider" class="np-range np-range-w" min="12" max="760" step="1" value="100" aria-label="Width slider"><button type="button" id="npWPlus" class="np-step" aria-label="Width badhayein">+</button><span id="npWVal" class="np-val np-val-w">100 px</span></div><div class="np-slider-row" id="npHRow"><span id="npHLbl" class="np-axis np-axis-h">Height</span><button type="button" id="npMinus" class="np-step" aria-label="Height kam karein">−</button><input type="range" id="npSlider" class="np-range np-range-h" min="12" max="760" step="1" value="100" aria-label="Height slider"><button type="button" id="npPlus" class="np-step" aria-label="Height badhayein">+</button><span id="npVal" class="np-val np-val-h">100 px</span></div><div id="npTip" class="np-tip"><b>🔒 Kandha</b> dabao — upar ka kandha 100% LOCK, sirf neeche ka haath chhota/bada/mota hoga!</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdKandhaBtn" class="jd-chip-btn jd-chip-kandha" title="Kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button><button type="button" id="jdPatch" class="jd-mini jd-mini-patch" aria-pressed="false" title="Shoulder ke peeche skin-colour circle patch chhupayein"><span id="jdPatchDot" class="jd-swatch" aria-hidden="true"></span><span>Patch</span></button></div><div class="jd-rot-box" id="jdRotBox"><div class="jd-rot-top"><span class="jd-rot-lbl"><span class="jd-rot-dot" aria-hidden="true"></span>SHOULDER</span><span class="jd-rot-lim">0°</span><input id="jdRot" class="jd-rot-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder angle slider 0 to 180 degrees"><span class="jd-rot-lim">180°</span><span id="jdRotVal" class="jd-rot-val">0°</span></div><div class="jd-rot-btns"><button type="button" id="jdRot0" class="jd-rbtn is-active">0°</button><button type="button" id="jdRot90" class="jd-rbtn">90°</button><button type="button" id="jdRot180" class="jd-rbtn">180°</button><button type="button" id="jdRotReset" class="jd-rbtn jd-rbtn-reset">RESET</button></div></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!</div></div></section><section id="jointPanel" class="joint-panel" hidden role="region" aria-label="Joint Circle panel"><header class="jc-head"><span id="jcTitle" class="jc-title"><i class="jc-red-dot" aria-hidden="true"></i><span id="jcTitleTxt">JOINT</span></span><span id="jcDimChip" class="jc-chip">No Circle</span><button type="button" id="jcEyeBtn" class="jd-chip-btn is-on" aria-pressed="true" title="Top layer par red joint circle dikhayein ya chhupayein">👁 Show</button><button type="button" id="jcClose" class="np-close" aria-label="Close Joint">✕</button></header><div class="jc-body"><div class="jc-presets" id="jcPresets" role="group" aria-label="Joint circle presets"><button type="button" class="jc-pre" data-jk="kandhaL">+ Kandha L</button><button type="button" class="jc-pre" data-jk="kandhaR">+ Kandha R</button><button type="button" class="jc-pre" data-jk="kohni">+ Kohni</button><button type="button" class="jc-pre" data-jk="kalai">+ Kalai</button><button type="button" class="jc-pre" data-jk="ghutna">+ Ghutna</button><button type="button" class="jc-pre" data-jk="gardan">+ Gardan</button></div><div class="jc-row"><div class="jc-seg"><button type="button" id="jcModeHandle" class="jc-seg-btn is-on" aria-pressed="true" title="Solid red Adobe Animate joint handle (top layer, PNG export me nahi aata)">● Solid</button><button type="button" id="jcModeCap" class="jc-seg-btn" aria-pressed="false" title="Asli skin-color gol cap (HD PNG me export hoga)">● Cap</button></div><button type="button" id="jcDragModeBtn" class="jc-mini jc-mini-rot is-on" aria-pressed="true" title="Rotate: center fixed, drag se haath ghumao | Move: circle khiskao">↻ Rotate</button><button type="button" id="jcPlaceBtn" class="jc-mini" hidden title="Cap ko part ke peeche ya aage rakhein">Peeche</button><button type="button" id="jcOutlineBtn" class="jc-mini" hidden aria-pressed="false" title="Cap par 2px black border on/off">Line</button><button type="button" id="jcColorBtn" class="jc-mini jc-col-btn" title="Circle ka rang chunein"><span id="jcColorDot" class="jc-swatch"></span></button><input type="color" id="jcColorInp" value="#ff0000" hidden><button type="button" id="jcAutoCol" class="jc-mini" hidden title="Asli skin rang auto-pick karein">Auto</button><button type="button" id="jcDelBtn" class="jc-mini jc-mini-del" aria-label="Circle delete karein" title="Selected circle hatayein">🗑</button></div><div class="jc-srow"><span class="jc-slbl">Golai</span><button type="button" id="jcSm" class="np-step" aria-label="Chhota circle">−</button><input id="jcSlider" class="jc-slider" type="range" min="10" max="200" step="2" value="30" aria-label="Joint circle size px"><button type="button" id="jcLg" class="np-step" aria-label="Bada circle">+</button><span id="jcVal" class="jc-val">30px</span></div><div class="jc-acts"><button type="button" id="jcMatchBtn" class="jc-act jc-act-match" title="Is part ke circle ko doosri layer ke circle par exact snap karein">🧲 Match</button><button type="button" id="jcSameRBtn" class="jc-act jc-act-ghost" title="Doosri layer ke circle jitni exact golai karein">Same Ø</button><button type="button" id="jcTestBtn" class="jc-act jc-act-test" title="Circle center par 90° / 180° ghumakar test karein">↻ 90°</button><button type="button" id="jcZeroBtn" class="jc-act jc-act-zero" title="Haath ko wapas 0° seedha karein">↺ 0°</button></div><div id="jcTip" class="jc-tip"><b>+ Kandha L</b> dabao → solid red <b>30px</b> joint circle top par aayega. Drag karke haath ghumao!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
-<span id="buildStamp" aria-hidden="true">99e55ac-mp18</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
+<div id="bgBusy" class="bg-busy" hidden>Background remove ho raha hai…<br><small>Pehli baar model load hone mein samay lag sakta hai.</small></div><div class="editor-bottom"><div id="selectionBar" class="selection-bar" hidden role="toolbar" aria-label="Selected item controls"><span id="selTag" class="sel-tag" aria-live="polite">Photo</span><button type="button" id="layerJod" class="sb-btn sb-btn-jod" title="Traso ke saath Haath / Baju seedha jodein" aria-label="Jod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L10.8 5.13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 11a5 5 0 0 0-7.07 0L4.81 13.12a5 5 0 0 0 7.07 7.07l1.3-1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Jod</span></button><button type="button" id="layerNaap" class="sb-btn sb-btn-naap" title="Kandha / Part size naap dekhein ya match karein" aria-label="Naap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16L16 4l4 4L8 20H4v-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12.5 7.5l2 2M9.5 10.5l2 2M6.5 13.5l2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Naap</span></button><button type="button" id="layerJoint" class="sb-btn sb-btn-joint" title="Ball Joint / Gol Circle Guide aur Skin Cap lagayein" aria-label="Joint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#ff0000" stroke="#000000" stroke-width="2.2"/><circle cx="12" cy="12" r="1.8" fill="#ffffff"/></svg><span>Joint</span></button><button type="button" id="layerBack" class="sb-btn" title="Sabse peeche bhejein" aria-label="Send to Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="layerDown" class="sb-btn" title="1 layer peeche bhejein" aria-label="Backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="layerUp" class="sb-btn" title="1 layer aage laayein" aria-label="Forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="layerFront" class="sb-btn" title="Sabse aage laayein" aria-label="Bring to Front"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button><button type="button" id="layerLock" class="sb-btn" title="Lock ya Unlock karein" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lock</span></button><button type="button" id="layerDuplicate" class="sb-btn" title="Selected item duplicate karein" aria-label="Duplicate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Duplicate</span></button><button type="button" id="layerDelete" class="sb-btn sb-btn-danger" title="Selected item delete karein" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button></div><div id="toolPanel" class="tool-panel" hidden></div><section id="armTestPanel" class="arm-test-panel" hidden role="region" aria-label="ARM TEST panel"><header class="at-head"><div class="at-title-wrap"><span class="at-title">ARM TEST</span><span id="armStatusBadge" class="at-badge" hidden></span></div><button type="button" id="armClose" class="at-close" aria-label="Close ARM TEST" title="Close ARM TEST">✕</button></header><div class="at-body"><div class="at-joint" id="armRowS"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-s" aria-hidden="true"></span>SHOULDER</span><div class="at-jright"><button type="button" id="armPinS" class="at-gola-btn" data-pin="S" title="Shoulder gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValS" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderS" class="at-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder rotate slider 0 to 180 degrees"><span class="at-lim">180°</span></div></div><div class="at-joint" id="armRowE"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-e" aria-hidden="true"></span>ELBOW</span><div class="at-jright"><button type="button" id="armPinE" class="at-gola-btn" data-pin="E" title="Elbow gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValE" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderE" class="at-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Elbow rotate slider 0 to 120 degrees"><span class="at-lim">120°</span></div></div><div class="at-joint" id="armRowW"><div class="at-jtop"><span class="at-jlabel"><span class="at-dot at-dot-w" aria-hidden="true"></span>WRIST</span><div class="at-jright"><button type="button" id="armPinW" class="at-gola-btn" data-pin="W" title="Wrist gola handle move karein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gola</span></button><span id="armValW" class="at-deg">0°</span></div></div><div class="at-slider-row"><span class="at-lim">0°</span><input id="armSliderW" class="at-slider" type="range" min="0" max="90" step="1" value="0" aria-label="Wrist rotate slider 0 to 90 degrees"><span class="at-lim">90°</span></div></div><div class="at-sec"><span class="at-sec-lbl">Test Angle</span><div class="at-grid-3"><button type="button" id="armTest0" class="at-btn" data-arm-angle="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="6" r="2.2"/><path d="M12 8.5V20"/></svg><span>0°</span></button><button type="button" id="armTest90" class="at-btn" data-arm-angle="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2"/><path d="M8.5 12H20"/><path d="M6 19v-4.5" opacity=".35"/></svg><span>90°</span></button><button type="button" id="armTest180" class="at-btn" data-arm-angle="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="18" r="2.2"/><path d="M12 15.5V4"/></svg><span>180°</span></button></div></div><div class="at-sec"><span class="at-sec-lbl">Layer</span><div class="at-grid-2"><button type="button" id="armLayerBack" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" opacity=".28" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5v10.5M16.5 13l3 3 3-3M16.5 19.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Send to Back</span></button><button type="button" id="armLayerDown" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 6.5v11M16.5 14.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Backward</span></button><button type="button" id="armLayerUp" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 15l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 17.5v-11M16.5 9.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Forward</span></button><button type="button" id="armLayerFront" class="at-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l6-3 6 3-6 3-6-3z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 18.5V8M16.5 11l3-3 3 3M16.5 4.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bring to Front</span></button></div></div><button type="button" id="armReset" class="at-btn at-btn-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>RESET (0°)</span></button><button type="button" id="armLock" class="at-btn at-btn-full" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9M12 15v2.5"/></svg><span>LOCK · OFF</span></button></div></section><section id="naapPanel" class="naap-panel" hidden role="region" aria-label="Naap Width, Height and Lock Kandha panel"><header class="np-head"><span id="npTitle" class="np-title">NAAP</span><span id="npDimChip" class="np-dim-chip">0×0</span><button type="button" id="npKandhaBtn" class="np-pin-toggle" aria-pressed="false" title="Upar ka kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="npLineBtn" class="np-line-toggle" aria-pressed="false" title="Kandha patli line naap">📏 Line</button><button type="button" id="npClose" class="np-close" aria-label="Close Naap">✕</button></header><div class="np-body"><div class="np-actions"><button type="button" id="npCopy" class="np-btn">Copy Naap</button><button type="button" id="npBajuFit" class="np-btn np-btn-baju" hidden>Baju Fit</button><button type="button" id="npSameFit" class="np-btn np-btn-fit" disabled>Same Fit</button><button type="button" id="npTopPin" class="np-btn np-btn-pin is-on" aria-pressed="true" title="Upar ka hissa fix rakhein">📌 Top</button><button type="button" id="npLockRatio" class="np-btn np-btn-ratio" aria-pressed="false" title="Width aur Height alag ya saath badlein">🔓 Free</button><button type="button" id="npKReset" class="np-btn np-btn-ghost" hidden title="Kandha warp reset karke original HD haath wapas layein">↺ Reset</button><button type="button" id="npKJodBtn" class="np-btn np-btn-fit" hidden title="Wapas Jod me jakar 0°/90°/180° test karein">🔗 Jod Test</button><button type="button" id="npResetDots" class="np-btn np-btn-ghost" hidden>Reset</button></div><div class="np-slider-row" id="npWRow"><span id="npWLbl" class="np-axis np-axis-w">Width</span><button type="button" id="npWMinus" class="np-step" aria-label="Width kam karein">−</button><input type="range" id="npWSlider" class="np-range np-range-w" min="12" max="760" step="1" value="100" aria-label="Width slider"><button type="button" id="npWPlus" class="np-step" aria-label="Width badhayein">+</button><span id="npWVal" class="np-val np-val-w">100 px</span></div><div class="np-slider-row" id="npHRow"><span id="npHLbl" class="np-axis np-axis-h">Height</span><button type="button" id="npMinus" class="np-step" aria-label="Height kam karein">−</button><input type="range" id="npSlider" class="np-range np-range-h" min="12" max="760" step="1" value="100" aria-label="Height slider"><button type="button" id="npPlus" class="np-step" aria-label="Height badhayein">+</button><span id="npVal" class="np-val np-val-h">100 px</span></div><div id="npTip" class="np-tip"><b>🔒 Kandha</b> dabao — upar ka kandha 100% LOCK, sirf neeche ka haath chhota/bada/mota hoga!</div></div></section><section id="jodPanel" class="jod-panel" hidden role="region" aria-label="Jod Shoulder panel"><header class="jd-head"><span id="jdTitle" class="jd-title">JOD</span><button type="button" id="jdKandhaBtn" class="jd-chip-btn jd-chip-kandha" title="Kandha 100% LOCK karke sirf neeche ka haath chhota/bada/mota karein">🔒 Kandha</button><button type="button" id="jdSwap" class="jd-chip-btn" title="Body aur Haath badlein">⇄ Badlo</button><button type="button" id="jdPinsBtn" class="jd-chip-btn" aria-pressed="false" title="2-dot exact pin snap">📍 Pins</button><button type="button" id="jdClose" class="np-close" aria-label="Close Jod">✕</button></header><div class="jd-body"><div class="jd-row"><button type="button" id="jdLeft" class="jd-btn jd-btn-left">⬅ Left Jod</button><button type="button" id="jdRight" class="jd-btn jd-btn-right">Right Jod ➡</button><button type="button" id="jdPinSnap" class="jd-btn jd-btn-right" hidden>🔗 Pin Jod</button><button type="button" id="jdAutoL" class="jd-btn jd-btn-ghost" hidden>Auto L</button><button type="button" id="jdAutoR" class="jd-btn jd-btn-ghost" hidden>Auto R</button></div><div class="jd-row"><button type="button" id="jdFlip" class="jd-mini" title="Haath ulta/seedha flip karein">⇄ Flip</button><button type="button" id="jdOrder" class="jd-mini" title="Traso ke peeche ya aage rakhein">Peeche</button><button type="button" id="jdSm" class="jd-mini jd-mini-sq" aria-label="Chhota" title="Kandhe par chhota karein">−</button><button type="button" id="jdLg" class="jd-mini jd-mini-sq" aria-label="Bada" title="Kandhe par bada karein">+</button><button type="button" id="jdLink" class="jd-mini" aria-pressed="false" title="Traso hilane par haath saath chale">🔗 Saath</button><button type="button" id="jdPatch" class="jd-mini jd-mini-patch" aria-pressed="false" title="Shoulder ke peeche skin-colour circle patch chhupayein"><span id="jdPatchDot" class="jd-swatch" aria-hidden="true"></span><span>Patch</span></button></div><div class="jd-rot-box" id="jdRotBox"><div class="jd-rot-top"><span class="jd-rot-lbl"><span class="jd-rot-dot" aria-hidden="true"></span>SHOULDER</span><span class="jd-rot-lim">0°</span><input id="jdRot" class="jd-rot-slider" type="range" min="0" max="180" step="1" value="0" aria-label="Shoulder angle slider 0 to 180 degrees"><span class="jd-rot-lim">180°</span><span id="jdRotVal" class="jd-rot-val">0°</span></div><div class="jd-rot-btns"><button type="button" id="jdRot0" class="jd-rbtn is-active">0°</button><button type="button" id="jdRot90" class="jd-rbtn">90°</button><button type="button" id="jdRot180" class="jd-rbtn">180°</button><button type="button" id="jdRotReset" class="jd-rbtn jd-rbtn-reset">RESET</button></div></div><div id="jdTip" class="jd-tip"><b>1 tap:</b> <b>Left Jod</b> / <b>Right Jod</b> → 30px overlap + Back layer + skin circle patch!</div></div></section><section id="jointPanel" class="joint-panel" hidden role="region" aria-label="Joint Circle panel"><header class="jc-head"><span id="jcTitle" class="jc-title"><i class="jc-red-dot" aria-hidden="true"></i><span id="jcTitleTxt">JOINT</span></span><button type="button" id="jcDimChip" class="jc-chip" title="Active circle ya doosri layer ke circle par jump karein">No Circle</button><button type="button" id="jcEyeBtn" class="jd-chip-btn is-on" aria-pressed="true" title="Circle ko Show ya Off (hide) karein">👁 Show</button><button type="button" id="jcClose" class="np-close" aria-label="Close Joint">✕</button></header><div class="jc-body"><div class="jc-presets" id="jcPresets" role="group" aria-label="Joint circle presets"><button type="button" class="jc-pre" data-jk="kandhaL">+ Kandha L</button><button type="button" class="jc-pre" data-jk="kandhaR">+ Kandha R</button><button type="button" class="jc-pre" data-jk="kohni">+ Kohni</button><button type="button" class="jc-pre" data-jk="kalai">+ Kalai</button><button type="button" class="jc-pre" data-jk="ghutna">+ Ghutna</button><button type="button" class="jc-pre" data-jk="gardan">+ Gardan</button></div><div class="jc-row"><div class="jc-seg"><button type="button" id="jcModeHandle" class="jc-seg-btn is-on" aria-pressed="true" title="Solid Adobe Animate joint handle (PNG export me nahi aata)">● Solid</button><button type="button" id="jcModeCap" class="jc-seg-btn" aria-pressed="false" title="Skin-color gol cap (HD PNG me export hoga)">● Cap</button></div><button type="button" id="jcDragModeBtn" class="jc-mini jc-mini-rot is-on" aria-pressed="true" title="Rotate: center fixed, drag se haath ghumao | Move: circle khiskao">↻ Rot</button><button type="button" id="jcPlaceBtn" class="jc-mini" title="Circle ko Upar (top) ya Peeche (backward) bhejein">Upar</button><button type="button" id="jcColorBtn" class="jc-mini jc-col-btn" aria-expanded="false" title="Circle ka rang badlein"><span id="jcColorDot" class="jc-swatch"></span><span>Rang</span></button><input type="color" id="jcColorInp" value="#ff0000" hidden><button type="button" id="jcDelBtn" class="jc-mini jc-mini-del" aria-label="Circle delete karein" title="Selected circle hatayein">🗑</button></div><div class="jc-colors" id="jcColorBar" hidden role="group" aria-label="Circle color picker"><button type="button" class="jc-cdot" data-col="#ff0000" style="background:#ff0000" title="Red #FF0000"></button><button type="button" class="jc-cdot" data-col="#22c55e" style="background:#22c55e" title="Green"></button><button type="button" class="jc-cdot" data-col="#3b82f6" style="background:#3b82f6" title="Blue"></button><button type="button" class="jc-cdot" data-col="#facc15" style="background:#facc15" title="Yellow"></button><button type="button" class="jc-cdot" data-col="#f97316" style="background:#f97316" title="Orange"></button><button type="button" class="jc-cdot" data-col="#ec4899" style="background:#ec4899" title="Pink"></button><button type="button" class="jc-cdot" data-col="#ffffff" style="background:#ffffff" title="White"></button><button type="button" id="jcAutoCol" class="jc-mini jc-mini-sm" title="Asli skin rang auto-pick karein">Skin Auto</button><button type="button" id="jcOutlineBtn" class="jc-mini jc-mini-sm" aria-pressed="true" title="2px black border ON/OFF">Border</button><button type="button" id="jcCustomCol" class="jc-mini jc-mini-sm" title="Custom color chunein">🎨</button></div><div class="jc-srow"><span class="jc-slbl">Golai</span><button type="button" id="jcSm" class="np-step" aria-label="Chhota circle">−</button><input id="jcSlider" class="jc-slider" type="range" min="10" max="200" step="2" value="30" aria-label="Joint circle size px"><button type="button" id="jcLg" class="np-step" aria-label="Bada circle">+</button><span id="jcVal" class="jc-val">30px</span></div><div class="jc-acts"><button type="button" id="jcMatchBtn" class="jc-act jc-act-match" title="Is part ke circle ko doosri layer ke circle par exact snap karein">🧲 Match</button><button type="button" id="jcSameRBtn" class="jc-act jc-act-ghost" title="Doosri layer ke circle jitni exact golai karein">Same Ø</button><button type="button" id="jcTestBtn" class="jc-act jc-act-test" title="Circle center par 90° / 180° ghumakar test karein">↻ 90°</button><button type="button" id="jcZeroBtn" class="jc-act jc-act-zero" title="Haath ko wapas 0° seedha karein">↺ 0°</button></div><div id="jcTip" class="jc-tip"><b>+ Kandha L</b> dabao → solid red <b>30px</b> circle · <b>👁 Show/Off</b> se hide, <b>Rang</b> se color, <b>Upar/Peeche</b> se backward!</div></div></section><div class="editor-hint" id="editorHint">Neeche tools ko side mein scroll karein.</div>
+<span id="buildStamp" aria-hidden="true">99e55ac-mp19</span><nav class="tool-scroll" id="toolsNav" aria-label="Editing tools"></nav></div>
 <input id="overlayFile" type="file" accept="image/*" hidden>
 </section>
 <style>
@@ -810,17 +810,18 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 .pa-clean-bg:active{background:rgba(56,189,248,.28)}
 .pa-clean-bg:disabled{opacity:.45;cursor:wait}
 
-/* OISPSUI-JointCircle: Solid Red Adobe Animate Joint Handle + Fixed Shoulder Pivot Rotate + Optional HD Skin Cap */
+/* OISPSUI-JointCircle: Solid Red Adobe Animate Joint Handle + Fixed Shoulder Pivot Rotate + Backward + Color Swatches + Optional HD Skin Cap */
 .editor-screen.joint-open .canvas-frame{flex:1 1 auto;min-height:0;width:auto !important;height:auto;max-width:100%;max-height:min(100%,100vw);aspect-ratio:1}
 .editor-screen.joint-open #selectionBar,.editor-screen.joint-open #toolPanel{display:none !important}
 .sb-btn-joint{background:#ef4444 !important;color:#fff !important;font-weight:800 !important}
 .sb-btn-joint:active{background:#dc2626 !important}
-.joint-panel{background:#000;color:#fff;border-top:1px solid #3c2628;max-height:44dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
+.joint-panel{background:#000;color:#fff;border-top:1px solid #3c2628;max-height:46dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;font-family:Arial,sans-serif}
 .joint-panel[hidden]{display:none !important}
 .jc-head{position:sticky;top:0;z-index:2;background:#0a0708;display:flex;align-items:center;gap:6px;padding:6px 9px;border-bottom:1px solid #2b1f21}
 .jc-title{display:inline-flex;align-items:center;gap:6px;font:800 12.5px/1 Arial,sans-serif;letter-spacing:.35px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .jc-red-dot{width:11px;height:11px;border-radius:50%;background:#ff0000;border:2px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.55);flex:0 0 auto;display:inline-block}
-.jc-chip{font:700 10.5px/1 Arial,sans-serif;color:#fecaca;background:#1f0d0f;border:1px solid #6b2126;border-radius:999px;padding:4px 8px;white-space:nowrap;flex:0 0 auto}
+.jc-chip{font:700 10.5px/1 Arial,sans-serif;color:#fecaca;background:#1f0d0f;border:1px solid #6b2126;border-radius:999px;padding:4px 8px;white-space:nowrap;flex:0 0 auto;cursor:default}
+.jc-chip.is-jump{background:#7f1d1d;border-color:#ff4444;color:#fff;cursor:pointer}
 #jcEyeBtn.is-on{border-color:#ef4444;background:rgba(239,68,68,.2);color:#fecaca}
 .jc-body{padding:6px 9px 7px;display:flex;flex-direction:column;gap:6px}
 .jc-presets{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
@@ -829,19 +830,25 @@ pointer-events:none;user-select:none;letter-spacing:.2px}
 .jc-pre:active{background:#7f1d1d;border-color:#ff0000}
 .jc-row{display:flex;align-items:center;gap:4px}
 .jc-seg{display:flex;background:#111318;border:1px solid #2e343d;border-radius:8px;padding:2px;gap:2px;flex:1 1 auto;min-width:0}
-.jc-seg-btn{flex:1;padding:5px 5px;border:0;border-radius:6px;background:transparent;color:#9ca3af;font:700 11px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.jc-seg-btn{flex:1;padding:5px 3px;border:0;border-radius:6px;background:transparent;color:#9ca3af;font:700 10.5px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap}
 .jc-seg-btn#jcModeHandle.is-on{background:#ff0000;color:#fff;font-weight:800}
 .jc-seg-btn#jcModeCap.is-on{background:#f59e0b;color:#1c1103;font-weight:800}
-.jc-mini{padding:5px 8px;border-radius:7px;border:1px solid #32363f;background:#14161b;color:#e5e7eb;font:700 11px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.jc-mini{padding:5px 6px;border-radius:7px;border:1px solid #32363f;background:#14161b;color:#e5e7eb;font:700 10.5px/1.1 Arial,sans-serif;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .jc-mini[hidden]{display:none !important}
 .jc-mini:active{background:#232730}
 .jc-mini.is-on{border-color:#22c55e;background:rgba(34,197,94,.2);color:#86efac}
 .jc-mini-rot.is-on{border-color:#38bdf8;background:rgba(14,165,233,.22);color:#7dd3fc}
 .jc-mini-rot.is-move{border-color:#facc15;background:rgba(250,204,21,.2);color:#fef08a}
 .jc-mini:disabled,.jc-seg-btn:disabled,.jc-act:disabled{opacity:.38;cursor:not-allowed}
-.jc-col-btn{padding:4px 5px;display:inline-flex;align-items:center;justify-content:center}
-.jc-swatch{width:15px;height:15px;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 1px #fff;background:#ff0000;display:block}
-.jc-mini-del{color:#fca5a5;border-color:#4c2628;background:#1c1011;padding:5px 7px}
+.jc-col-btn{padding:4px 6px;display:inline-flex;align-items:center;gap:4px}
+.jc-swatch{width:13px;height:13px;border-radius:50%;border:1.5px solid #000;box-shadow:0 0 0 1px #fff;background:#ff0000;display:block;flex:0 0 auto}
+.jc-mini-del{color:#fca5a5;border-color:#4c2628;background:#1c1011;padding:5px 6px}
+.jc-colors{display:flex;align-items:center;gap:5px;padding:4px 6px;background:#101116;border:1px solid #2e323b;border-radius:8px;overflow-x:auto;scrollbar-width:none}
+.jc-colors[hidden]{display:none !important}
+.jc-colors::-webkit-scrollbar{display:none}
+.jc-cdot{width:22px;height:22px;border-radius:50%;border:2px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.55);cursor:pointer;flex:0 0 auto;padding:0}
+.jc-cdot.is-sel{box-shadow:0 0 0 2px #fff}
+.jc-mini-sm{padding:4px 7px;font-size:10px}
 .jc-srow{display:flex;align-items:center;gap:6px}
 .jc-slbl{font:700 11px/1 Arial,sans-serif;color:#fca5a5;min-width:32px}
 .jc-slider{flex:1;min-width:0;accent-color:#ff0000;height:22px;cursor:pointer}
@@ -2011,6 +2018,7 @@ function pixSmall(src,grid){
 function drawLayer(ctx,l){
   let ox=l.ox||0,oy=l.oy||0;
   if(typeof drawJodPatch==='function'&&l.jodPatch&&l.jodPatch.on)drawJodPatch(ctx,l,1,0,0);
+  if(typeof drawJointBackHandles==='function'&&l.jointCircles&&l.jointCircles.length)drawJointBackHandles(ctx,l);
   if(typeof drawJointCaps==='function'&&l.jointCircles&&l.jointCircles.length)drawJointCaps(ctx,l,'back',1,0,0);
   if(!l.pixArt){ctx.drawImage(l.canvas,ox,oy);}
   else{let grid=l.pixArt,small=pixSmall(l.canvas,grid);
@@ -4360,6 +4368,7 @@ const joint={
   drag:null,
   snapHit:null,
   sliding:false,
+  colorOpen:false,
   testDeg:0,
   testBase:null,
   testRaf:0,
@@ -4528,6 +4537,32 @@ function jointFindNearestOther(srcLayer,srcCircle){
   }
   return best;
 }
+function drawJointBackHandles(ctx,l){
+  if(!joint.showGuides)return;
+  let arr=l&&l.jointCircles;
+  if(!Array.isArray(arr)||!arr.length)return;
+  let ox=l.ox||0,oy=l.oy||0;
+  let _cw=Math.max(20,can.getBoundingClientRect().width||360);
+  let k=800/_cw;
+  for(let c of arr){
+    if(!c||c.mode==='cap'||c.place!=='back'||!(c.r>0))continue;
+    let cx=c.x+ox,cy=c.y+oy,r=c.r;
+    if(!isFinite(cx)||!isFinite(cy)||!isFinite(r)||r<=0.5)continue;
+    ctx.save();
+    ctx.globalAlpha=1;
+    ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle=jcHandleColor(c);ctx.fill();
+    if(c.outline!==false){
+      ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle='#000000';ctx.lineWidth=Math.max(2,2*k);ctx.stroke();
+    }
+    let pr=Math.max(1.8,Math.min(3.6,1.4*k));
+    ctx.beginPath();ctx.arc(cx,cy,pr,0,Math.PI*2);
+    ctx.fillStyle='#FFFFFF';ctx.fill();
+    ctx.restore();
+  }
+}
 function drawJointCaps(ctx,l,place,S,bx,by){
   let arr=l&&l.jointCircles;
   if(!Array.isArray(arr)||!arr.length)return;
@@ -4572,11 +4607,13 @@ function _jcDrawSolidHandle(cx,cy,r,fillCol,k,opts){
     hg.fill();
   }
   // Exact 2px solid black border (no dotted line!)
-  hg.beginPath();
-  hg.arc(cx,cy,r,0,Math.PI*2);
-  hg.strokeStyle='#000000';
-  hg.lineWidth=Math.max(2,2*k);
-  hg.stroke();
+  if(opts.outline!==false){
+    hg.beginPath();
+    hg.arc(cx,cy,r,0,Math.PI*2);
+    hg.strokeStyle='#000000';
+    hg.lineWidth=Math.max(2,2*k);
+    hg.stroke();
+  }
   // Exact Adobe Animate tiny white center registration pinpoint
   let pr=Math.max(1.8,Math.min(3.6,1.4*k));
   hg.beginPath();
@@ -4613,27 +4650,31 @@ function drawPassiveJointGuides(){
     if(!l.visible||!Array.isArray(l.jointCircles)||!l.jointCircles.length)continue;
     let ox=l.ox||0,oy=l.oy||0;
     for(let c of l.jointCircles){
-      if(!c||c.mode==='cap'||!(c.r>0))continue;
-      _jcDrawSolidHandle(c.x+ox,c.y+oy,c.r,jcHandleColor(c),k,{});
+      if(!c||c.mode==='cap'||c.place==='back'||!(c.r>0))continue;
+      _jcDrawSolidHandle(c.x+ox,c.y+oy,c.r,jcHandleColor(c),k,{outline:c.outline!==false});
     }
   }
 }
 function drawJointOverlay(){
+  if(!joint.showGuides)return;
   let _cw=can.getBoundingClientRect().width;
   if(_cw<20)return;
   let k=800/_cw;
   let tgt=jointTargetLayer();
   let sel=jointSelectedCircle();
-  // 1. Other visible layers' solid handles on TOP layer
+  // 1. Other visible layers' solid handles
   for(let l of layers){
     if(!l.visible||!Array.isArray(l.jointCircles)||!l.jointCircles.length)continue;
     if(tgt&&l.id===tgt.id)continue;
     let ox=l.ox||0,oy=l.oy||0;
     for(let c of l.jointCircles){
       if(!c||!(c.r>0))continue;
+      let isBehind=(c.mode==='cap'||c.place==='back');
       let isSnap=joint.snapHit&&joint.snapHit.circleId===c.id&&joint.snapHit.layerId===l.id;
+      if(c.mode!=='cap'&&c.place==='back'&&!isSnap)continue;
       _jcDrawSolidHandle(c.x+ox,c.y+oy,c.r,c.mode==='cap'?(c.fill||'#f3b68b'):jcHandleColor(c),k,{
-        borderOnly:c.mode==='cap',
+        borderOnly:isBehind,
+        outline:c.outline!==false,
         matched:isSnap,
         badge:isSnap?null:(c.kind==='kandhaL'?'L':c.kind==='kandhaR'?'R':c.label)
       });
@@ -4644,23 +4685,43 @@ function drawJointOverlay(){
     let ox=tgt.ox||0,oy=tgt.oy||0;
     for(let c of tgt.jointCircles){
       if(!c||!(c.r>0)||(sel&&c.id===sel.id))continue;
+      if(c.mode!=='cap'&&c.place==='back')continue;
       _jcDrawSolidHandle(c.x+ox,c.y+oy,c.r,c.mode==='cap'?(c.fill||'#f3b68b'):jcHandleColor(c),k,{
         borderOnly:c.mode==='cap',
+        outline:c.outline!==false,
         badge:(c.kind==='kandhaL'?'L':c.kind==='kandhaR'?'R':c.label)
       });
     }
-    // 3. Active selected handle strictly on TOP-MOST z-order!
+    // 3. Active selected handle strictly on TOP (unless placed 'back' -> only pill badge shows above while circle sits cleanly behind layer!)
     if(sel&&sel.r>0){
       let matched=!!joint.snapHit;
       let dia=Math.round(sel.r*2);
       let ang=Math.round(Number(tgt.jcAngle)||0);
-      let badge=matched?('✓ MATCH! · '+dia+'px'):(sel.label+(ang!==0?(' · '+ang+'°'):(' · '+dia+'px')));
-      _jcDrawSolidHandle(sel.x+ox,sel.y+oy,sel.r,sel.mode==='cap'?(sel.fill||'#f3b68b'):jcHandleColor(sel),k,{
-        active:true,
-        borderOnly:sel.mode==='cap',
-        matched:matched,
-        badge:badge
-      });
+      let badge=matched?('✓ MATCH! · '+dia+'px'):(sel.label+(ang!==0?(' · '+ang+'°'):(' · '+dia+'px'))+(sel.place==='back'?' · Back':''));
+      if(sel.mode!=='cap'&&sel.place==='back'){
+        // Draw crisp label pill & tiny center dot only, keeping solid red circle visibly BEHIND the layer!
+        let fs=Math.max(10,Math.round(9.5*k));
+        hg.save();
+        hg.font='bold '+fs+'px Arial';
+        let tw=hg.measureText(badge).width,pw=tw+fs*0.95,ph=fs*1.52;
+        let cx=sel.x+ox,cy=sel.y+oy;
+        let bx=Math.max(4,Math.min(796-pw,cx-pw/2));
+        let by=cy-sel.r-ph-Math.max(6,4.5*k);
+        if(by<4)by=cy+sel.r+Math.max(6,4.5*k);
+        hg.fillStyle=matched?'#052e16':'#0b0b0e';hg.strokeStyle=matched?'#22c55e':'#000';hg.lineWidth=Math.max(1.5,1.2*k);
+        hg.beginPath();hg.roundRect?hg.roundRect(bx,by,pw,ph,ph*0.45):hg.rect(bx,by,pw,ph);hg.fill();hg.stroke();
+        hg.fillStyle=matched?'#86efac':'#fff';hg.textAlign='center';hg.textBaseline='middle';
+        hg.fillText(badge,bx+pw/2,by+ph/2+0.5);
+        hg.restore();
+      }else{
+        _jcDrawSolidHandle(sel.x+ox,sel.y+oy,sel.r,sel.mode==='cap'?(sel.fill||'#f3b68b'):jcHandleColor(sel),k,{
+          active:true,
+          borderOnly:sel.mode==='cap',
+          outline:sel.outline!==false,
+          matched:matched,
+          badge:badge
+        });
+      }
     }
   }
 }
@@ -4737,7 +4798,7 @@ function jcAddPreset(kind){
   let obj={
     id,kind,label:meta.label,
     x:Number(x.toFixed(1)),y:Number(y.toFixed(1)),r:r,
-    mode:'handle',place:'back',
+    mode:'handle',place:'top',
     handleCol:'#FF0000',_handleColManual:false,
     fill:skin.fill,rim:skin.rim,outCol:'#000000',
     outline:true,opacity:1
@@ -4748,6 +4809,7 @@ function jcAddPreset(kind){
   l.jcAngle=0;
   joint.selId=id;
   joint.snapHit=null;
+  joint.showGuides=true;
   joint.dragMode=l.locked?'move':'rotate';
   state();
   syncJointUI();
@@ -4830,8 +4892,13 @@ function syncJointUI(){
   let dia=has?Math.round(c.r*2):JOINT_DEFAULT_DIA;
   let ang=l?Math.round(Number(l.jcAngle)||0):0;
   joint.testDeg=ang;
-  if(chip)chip.textContent=has?(c.label+' · '+dia+'px'+(ang!==0?(' · '+ang+'°'):'')):'No Circle';
-  let mh=$('#jcModeHandle'),mc=$('#jcModeCap'),dm=$('#jcDragModeBtn'),pl=$('#jcPlaceBtn'),ol=$('#jcOutlineBtn'),cb=$('#jcColorBtn'),cd=$('#jcColorDot'),ci=$('#jcColorInp'),ac=$('#jcAutoCol'),dl=$('#jcDelBtn');
+  let otherAny=(!has)?layers.find(o=>o.visible&&(!l||o.id!==l.id)&&Array.isArray(o.jointCircles)&&o.jointCircles.length):null;
+  if(chip){
+    if(has){chip.textContent=c.label+' · '+dia+'px'+(ang!==0?(' · '+ang+'°'):'');chip.classList.remove('is-jump');chip.dataset.jumpLayer='';}
+    else if(otherAny){chip.textContent='● Edit '+otherAny.jointCircles[0].label;chip.classList.add('is-jump');chip.dataset.jumpLayer=String(otherAny.id);}
+    else{chip.textContent='No Circle';chip.classList.remove('is-jump');chip.dataset.jumpLayer='';}
+  }
+  let mh=$('#jcModeHandle'),mc=$('#jcModeCap'),dm=$('#jcDragModeBtn'),pl=$('#jcPlaceBtn'),ol=$('#jcOutlineBtn'),cb=$('#jcColorBtn'),cd=$('#jcColorDot'),ci=$('#jcColorInp'),ac=$('#jcAutoCol'),cbar=$('#jcColorBar'),dl=$('#jcDelBtn');
   let sl=$('#jcSlider'),sm=$('#jcSm'),lg=$('#jcLg'),vl=$('#jcVal');
   let mb=$('#jcMatchBtn'),sr=$('#jcSameRBtn'),tb=$('#jcTestBtn'),zb=$('#jcZeroBtn'),tip=$('#jcTip');
   if(mh){mh.disabled=!has;mh.classList.toggle('is-on',has&&!isCap);mh.setAttribute('aria-pressed',has&&!isCap?'true':'false');}
@@ -4842,15 +4909,24 @@ function syncJointUI(){
     dm.classList.toggle('is-on',has&&!effMove);
     dm.classList.toggle('is-move',has&&effMove);
     dm.setAttribute('aria-pressed',!effMove?'true':'false');
-    dm.textContent=effMove?'✋ Move':'↻ Rotate';
+    dm.textContent=effMove?'✋ Move':'↻ Rot';
   }
-  if(pl){pl.hidden=!isCap;pl.disabled=!isCap;pl.textContent=(c&&c.place==='front')?'Aage':'Peeche';pl.classList.toggle('is-on',isCap&&(c.place!=='front'));}
-  if(ol){ol.hidden=!isCap;ol.disabled=!isCap;ol.classList.toggle('is-on',isCap&&!!c.outline);ol.setAttribute('aria-pressed',isCap&&c.outline?'true':'false');}
-  if(ac){ac.hidden=!isCap;ac.disabled=!isCap;}
+  if(pl){
+    pl.hidden=false;pl.disabled=!has;
+    let isBack=has&&(c.place==='back');
+    pl.textContent=isBack?'Peeche':'Upar';
+    pl.classList.toggle('is-on',isBack);
+  }
   let hex=has?(isCap?jcRgbToHex(c.fill):jcRgbToHex(jcHandleColor(c))):'#ff0000';
-  if(cb)cb.disabled=!has;
+  if(cb){cb.disabled=!has;cb.classList.toggle('is-on',has&&!!joint.colorOpen);cb.setAttribute('aria-expanded',has&&joint.colorOpen?'true':'false');}
   if(cd)cd.style.background=hex;
   if(ci)ci.value=hex;
+  if(cbar){
+    cbar.hidden=!(has&&joint.colorOpen);
+    cbar.querySelectorAll('.jc-cdot').forEach(b=>b.classList.toggle('is-sel',jcRgbToHex(b.dataset.col)===hex));
+  }
+  if(ol){ol.disabled=!has;let bOn=has&&(c.outline!==false);ol.classList.toggle('is-on',bOn);ol.setAttribute('aria-pressed',bOn?'true':'false');}
+  if(ac){ac.disabled=!has;}
   if(dl)dl.disabled=!has;
   if(sl){sl.disabled=!has;sl.value=String(Math.max(10,Math.min(200,dia)));}
   if(sm)sm.disabled=!has;
@@ -4868,7 +4944,8 @@ function syncJointUI(){
   }
   if(zb){zb.disabled=!(has&&l&&!l.locked&&Math.abs(ang)>0);}
   if(tip){
-    if(!has)tip.innerHTML='<b>+ Kandha L</b> dabao → solid red <b>30px</b> joint circle top par aayega. Drag karke haath ghumao!';
+    if(!has&&otherAny)tip.innerHTML='Is layer par circle nahi hai — <b>+ Kandha L</b> lagao, ya upar red circle / <b>● Edit '+otherAny.jointCircles[0].label+'</b> dabao!';
+    else if(!has)tip.innerHTML='<b>+ Kandha L</b> dabao → solid red <b>30px</b> circle · <b>👁 Show/Off</b> hide, <b>Rang</b> color, <b>Upar/Peeche</b> backward!';
     else if(l&&l.locked)tip.innerHTML='<b>Torso LOCK:</b> Red circle drag karke exact kandhe par rakho → fir <b>Haath</b> select karke <b>🧲 Match</b> dabao.';
     else if(effMove)tip.innerHTML='<b>✋ Move Mode:</b> Red circle drag karke shoulder par set karo → fir <b>✋ Move</b> dabakar <b>↻ Rotate</b> ON karo!';
     else tip.innerHTML='<b>Center FIXED hai!</b> Red circle ya haath drag karke ghuma lo · <b>Golai</b> slider se size badlo ('+dia+'px).';
@@ -4913,7 +4990,7 @@ function closeJoint(silent){
   if(!joint.open)return;
   if(joint.testRaf){cancelAnimationFrame(joint.testRaf);joint.testRaf=0;}
   if(joint.sliding){joint.sliding=false;state();}
-  joint.open=false;joint.drag=null;joint.snapHit=null;
+  joint.open=false;joint.drag=null;joint.snapHit=null;joint.colorOpen=false;
   $('#jointPanel').hidden=true;
   screen.classList.remove('joint-open');
   nav.querySelectorAll('button').forEach(b=>{if(b.dataset.tool==='Joint')b.classList.remove('active');});
@@ -5051,10 +5128,16 @@ function jointHandlePointerEnd(e){
 
 $('#layerJoint').onclick=e=>{e.preventDefault();openJoint(selectedPart());};
 $('#jcClose').onclick=()=>closeJoint(false);
+$('#jcDimChip').onclick=()=>{
+  let jid=$('#jcDimChip').dataset.jumpLayer;
+  if(!jid)return;
+  let ol=layers.find(x=>String(x.id)===jid&&x.visible);
+  if(ol)attachJointLayer(ol);
+};
 $('#jcEyeBtn').onclick=()=>{
   joint.showGuides=!joint.showGuides;
-  syncJointUI();drawFrame();
-  hint.textContent=joint.showGuides?'👁 Red joint circles top layer par dikhenge (PNG export me nahi aate).':'👁 Joint circles hide ho gaye.';
+  syncJointUI();render();
+  hint.textContent=joint.showGuides?'👁 Joint circles ON (dikh rahe hain).':'👁 Joint circles OFF (hide ho gaye).';
 };
 $('#jcPresets').onclick=e=>{
   let btn=e.target.closest('.jc-pre');
@@ -5072,7 +5155,7 @@ $('#jcModeCap').onclick=()=>{
   let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
   let sk=jcSampleSkinAt(l,c.x,c.y,c.r);
   if(!c._colManual){c.fill=sk.fill;c.rim=sk.rim;c.outCol='#000000';}
-  c.mode='cap';
+  c.mode='cap';if(c.place==='top')c.place='back';
   state();syncJointUI();render();
   hint.textContent='● Skin Cap ON — HD PNG me export hoga!';
 };
@@ -5085,16 +5168,36 @@ $('#jcDragModeBtn').onclick=()=>{
     :'✋ Move Mode: Red circle ko drag karke exact shoulder par set karo.';
 };
 $('#jcPlaceBtn').onclick=()=>{
-  let c=jointSelectedCircle();if(!c||c.mode!=='cap')return;
-  c.place=(c.place==='front'?'back':'front');
+  let c=jointSelectedCircle();if(!c)return;
+  if(c.mode==='cap'){c.place=(c.place==='back'?'front':'back');}
+  else{c.place=(c.place==='back'?'top':'back');}
   state();syncJointUI();render();
+  hint.textContent=c.place==='back'?'Circle PEECHE (backward) chala gaya!':'Circle UPAR (top layer) par aa gaya!';
 };
 $('#jcOutlineBtn').onclick=()=>{
-  let c=jointSelectedCircle();if(!c||c.mode!=='cap')return;
-  c.outline=!c.outline;
+  let c=jointSelectedCircle();if(!c)return;
+  c.outline=(c.outline===false);
   state();syncJointUI();render();
 };
 $('#jcColorBtn').onclick=()=>{
+  let c=jointSelectedCircle();if(!c)return;
+  joint.colorOpen=!joint.colorOpen;
+  syncJointUI();
+};
+$('#jcColorBar').onclick=e=>{
+  let dot=e.target.closest('.jc-cdot');
+  if(!dot)return;
+  let c=jointSelectedCircle();if(!c)return;
+  let hex=dot.dataset.col||'#ff0000';
+  if(c.mode==='cap'){
+    c.fill=hex;c.rim=jcShadeHex(hex,0.87);c.outCol='#000000';c._colManual=true;
+  }else{
+    c.handleCol=hex;c._handleColManual=(hex.toLowerCase()!=='#ff0000');
+  }
+  state();syncJointUI();render();
+  hint.textContent='Circle ka rang badal gaya ('+hex.toUpperCase()+')!';
+};
+$('#jcCustomCol').onclick=()=>{
   let c=jointSelectedCircle();if(!c)return;
   let inp=$('#jcColorInp');if(inp){inp.value=c.mode==='cap'?jcRgbToHex(c.fill):jcRgbToHex(jcHandleColor(c));inp.click();}
 };
@@ -5113,8 +5216,9 @@ $('#jcAutoCol').onclick=()=>{
   let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
   let sk=jcSampleSkinAt(l,c.x,c.y,c.r);
   c.fill=sk.fill;c.rim=sk.rim;c.outCol='#000000';c._colManual=false;
+  if(c.mode!=='cap'){c.handleCol=sk.fill;c._handleColManual=true;}
   state();syncJointUI();render();
-  hint.textContent='🎨 Circle ke neeche se asli skin rang match ho gaya!';
+  hint.textContent='🎨 Asli skin rang match ho gaya!';
 };
 $('#jcDelBtn').onclick=()=>{
   let l=jointTargetLayer(),c=jointSelectedCircle();if(!l||!c)return;
