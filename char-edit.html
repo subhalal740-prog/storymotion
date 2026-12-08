@@ -1147,16 +1147,16 @@ function drawStripWarp(c, src, imgW, imgH, sy0, sy1, px, topX, topY, botX, botY,
 const HEAD_BOX_BASE = { cx:294, cy:146, w:196, h:214 };
 const BODY_BOX_BASE = { cx:291, cy:566, w:306, h:638 };
 
-// Compact Zero-Tear 8-Outfit Engine for StoryMotion Character Editor v2
+// Broadcast-Quality Zero-Tear 8-Outfit Engine v3 for StoryMotion Character Editor
 const OUTFITS = [
-  { id:'doctor',  name:'Doctor Coat',  top:'doctor_coat', sleeve:'full',   topCol:'#f2f5f8', bot:'pant',       botCol:'#1d6f68', acc:'#227d76', shoe:'shoes',   gamcha:false, mala:false, steth:true  },
-  { id:'bluekp',  name:'Blue Kurta',   top:'kurta_long',  sleeve:'threeq', topCol:'#2f7ec0', bot:'pyjama',     botCol:'#f2f2ee', acc:'#2f7ec0', shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'doctor',  name:'Doctor Coat',  top:'doctor_coat', sleeve:'full',   topCol:'#f4f6f9', bot:'pant',       botCol:'#1d6f68', acc:'#218077', shoe:'shoes',   gamcha:false, mala:false, steth:true  },
+  { id:'bluekp',  name:'Blue Kurta',   top:'kurta_long',  sleeve:'threeq', topCol:'#2f7ec0', bot:'pyjama',     botCol:'#f3f2ed', acc:'#22629a', shoe:'chappal', gamcha:false, mala:false, steth:false },
   { id:'orig',    name:'Dada Orig',    top:'kurta_orig',  sleeve:'half',   topCol:null,      bot:'dhoti',      botCol:null,      acc:null,      shoe:'chappal', gamcha:true,  mala:true,  steth:false },
-  { id:'pinklg',  name:'Pink Lungi',   top:'shirt',       sleeve:'half',   topCol:'#2ca048', bot:'lungi_pink', botCol:'#e2648f', acc:'#2ca048', shoe:'chappal', gamcha:false, mala:false, steth:false },
-  { id:'greydh',  name:'Grey Dhoti',   top:'kurta_clean', sleeve:'half',   topCol:'#f2f0ea', bot:'dhoti',      botCol:'#8fa8b6', acc:null,      shoe:'chappal', gamcha:false, mala:false, steth:false },
-  { id:'bluelg',  name:'Blue Lungi',   top:'shirt',       sleeve:'half',   topCol:'#c83737', bot:'lungi_blue', botCol:'#2463ba', acc:'#c83737', shoe:'chappal', gamcha:false, mala:false, steth:false },
-  { id:'nehru',   name:'Nehru Jacket', top:'nehru_jacket',sleeve:'half',   topCol:'#7bc7e8', bot:'dhoti',      botCol:'#f2f2ee', acc:'#763f21', shoe:'chappal', gamcha:false, mala:false, steth:false },
-  { id:'greenpj', name:'Green Pyjama', top:'kurta_long',  sleeve:'full',   topCol:'#1f7a52', bot:'pyjama',     botCol:'#f4eedb', acc:'#d4a843', shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'pinklg',  name:'Pink Lungi',   top:'shirt',       sleeve:'half',   topCol:'#2da44a', bot:'lungi_pink', botCol:'#e2648f', acc:'#2da44a', shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'greydh',  name:'Grey Dhoti',   top:'kurta_clean', sleeve:'half',   topCol:'#f4f1ea', bot:'dhoti',      botCol:'#8da6b4', acc:null,      shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'bluelg',  name:'Blue Lungi',   top:'shirt',       sleeve:'half',   topCol:'#cc3939', bot:'lungi_blue', botCol:'#2463ba', acc:'#cc3939', shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'nehru',   name:'Nehru Jacket', top:'nehru_jacket',sleeve:'half',   topCol:'#7cc8e9', bot:'dhoti',      botCol:'#f4f2ec', acc:'#784021', shoe:'chappal', gamcha:false, mala:false, steth:false },
+  { id:'greenpj', name:'Green Pyjama', top:'kurta_long',  sleeve:'full',   topCol:'#1e7b52', bot:'pyjama',     botCol:'#f4eedb', acc:'#d9ae46', shoe:'chappal', gamcha:false, mala:false, steth:false },
 ];
 
 const EXTRAS_ASSETS = { gamcha:true, mala:true, steth:false, glasses:false, watch:false };
@@ -1168,6 +1168,9 @@ function _mkCv(w, h) { const c = document.createElement('canvas'); c.width = w; 
 function _rgbStr(rgb, a=1) { return a<1 ? `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})` : `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; }
 function _shade(rgb, f, cool=0) {
   return [clamp(Math.round(rgb[0]*f - cool*6),0,255), clamp(Math.round(rgb[1]*f - cool*2),0,255), clamp(Math.round(rgb[2]*f + cool*8),0,255)];
+}
+function _lift(rgb, add) {
+  return [clamp(Math.round(rgb[0]+add),0,255), clamp(Math.round(rgb[1]+add),0,255), clamp(Math.round(rgb[2]+add),0,255)];
 }
 function _getOutfit() { return OUTFITS.find(o => o.id === CUR_OUTFIT) || OUTFITS[2]; }
 
@@ -1201,63 +1204,214 @@ function _activeAccRgb() {
   return r;
 }
 
-// Build full / 3-4 tailored sleeve directly over Dada's real RGBA arm silhouette (0px gap!)
-function _paintSleeveSprite(key, topLit, topSh, mode, isUpper) {
+// Smooth anti-aliased vector Bezier tailored sleeve (ZERO short-sleeve notch, ZERO jagged elbow edge!)
+function _paintSleeveSprite(key, topLit, topSh, mode, isUpper, isCoat) {
   const orig = ORIG_IMGS[key], lit = LIT_IMGS[key], w = orig.width, h = orig.height;
   const isL = key.includes('_L_');
-  const tCv = _mkCv(w, h), tc = tCv.getContext('2d'); tc.drawImage(orig, 0, 0);
-  const od = tc.getImageData(0, 0, w, h).data;
-  const out = _mkCv(w, h), oc = out.getContext('2d'); oc.drawImage(lit, 0, 0);
-  const id = oc.getImageData(0, 0, w, h), d = id.data;
-  const cutY = isUpper ? 999 : (mode === 'full' ? 95 : 66);
+  const ink = '#2b211a';
+  const topDp = _shade(topLit, 0.72, 0.55);
+  const topHi = _lift(topLit, 18);
+  const out = _mkCv(w, h), c = out.getContext('2d');
+  c.lineJoin = 'round'; c.lineCap = 'round';
 
-  // Build silhouette mask expanded by 2px horizontally for cloth drape on lower arm
-  for (let y = 0; y < h; y++) {
-    const tilt = isL ? -(10 - (y*0.02)) : (10 - (y*0.02));
-    const cuffY = cutY + (isL ? 0 : 0);
-    if (y > cuffY + 5) continue;
-    let xmin = w, xmax = -1;
-    for (let x = 0; x < w; x++) {
-      if (od[(y*w + x)*4 + 3] > 90) { if (x < xmin) xmin = x; if (x > xmax) xmax = x; }
+  if (isUpper) {
+    // Upper arm exact measured centerline:
+    // L: shoulder(47, 10) w=44 -> mid(36, 74) w=43 -> elbow(26, 134) r=20.5
+    // R: shoulder(23, 10) w=44 -> mid(34, 74) w=43 -> elbow(43, 134) r=20.5
+    const sx = isL ? 46 : 24, sy = 14;
+    const ex = isL ? 26 : 44, ey = isL ? 129 : 127;
+    const rwBot = isCoat ? 20.4 : 19.4;
+    // Exact anchor matching drawShoulderBridge at dyS=40 (local y=35): L out=20.7, R out=49.6!
+    const outX0 = isL ? 26.5 : 43.5;
+    const inX0  = isL ? 63.5 : 5.5;
+    const outXm = isL ? 14.5 : 55.5;
+    const inXm  = isL ? 55.5 : 14.5;
+    const outX1 = isL ? ex - rwBot : ex + rwBot;
+    const inX1  = isL ? ex + rwBot : ex - rwBot;
+
+    const tube = () => {
+      c.beginPath();
+      c.moveTo(outX0, sy + 6);
+      c.quadraticCurveTo(outXm, 70, outX1, ey);
+      // Rounded bottom cap inside elbow weld (NO hard horizontal stroke across elbow!)
+      c.arc(ex, ey, rwBot, isL ? Math.PI : 0, isL ? 0 : Math.PI, isL);
+      c.quadraticCurveTo(inXm, 70, inX0, sy);
+      c.quadraticCurveTo(sx, sy - 6, outX0, sy + 6);
+      c.closePath();
+    };
+    tube();
+    // Smooth cylindrical 3-stop shading
+    const gx0 = isL ? outXm : inXm, gx1 = isL ? inXm : outXm;
+    const gr = c.createLinearGradient(gx0, 0, gx1, 0);
+    if (isL) {
+      gr.addColorStop(0, _rgbStr(topSh));
+      gr.addColorStop(0.28, _rgbStr(topSh, 0.92));
+      gr.addColorStop(0.42, _rgbStr(topLit));
+      gr.addColorStop(0.84, _rgbStr(topLit));
+      gr.addColorStop(1, _rgbStr(topHi, 0.85));
+    } else {
+      gr.addColorStop(0, _rgbStr(topHi, 0.85));
+      gr.addColorStop(0.16, _rgbStr(topLit));
+      gr.addColorStop(0.58, _rgbStr(topLit));
+      gr.addColorStop(0.72, _rgbStr(topSh, 0.92));
+      gr.addColorStop(1, _rgbStr(topSh));
     }
-    if (xmax < xmin) continue;
-    const pad = isUpper ? 1 : 2;
-    const x0 = Math.max(1, xmin - pad), x1 = Math.min(w - 2, xmax + pad);
-    const span = Math.max(1, x1 - x0);
-    for (let x = x0; x <= x1; x++) {
-      const i = (y*w + x)*4;
-      const curveCuff = cuffY + Math.sin(((x - x0)/span) * Math.PI) * 3.5;
-      if (!isUpper && y > curveCuff + 2.2) {
-        // Soft wrist cast shadow on skin just below cuff
-        if (d[i+3] > 80 && y <= curveCuff + 6.5) {
-          d[i] = Math.round(d[i]*0.80); d[i+1] = Math.round(d[i+1]*0.78); d[i+2] = Math.round(d[i+2]*0.76);
-        }
-        continue;
-      }
-      const isCuffEdge = !isUpper && Math.abs(y - curveCuff) <= 1.5;
-      const isSideInk = (x <= x0 + 1 || x >= x1 - 1);
-      // Keep original sleeve outer top transparent gapless
-      const u = (x - x0) / span;
-      const shadedSide = isL ? (u < 0.28) : (u > 0.72);
-      const col = (isSideInk || isCuffEdge) ? [42, 33, 27] : (shadedSide ? topSh : topLit);
-      d[i] = col[0]; d[i+1] = col[1]; d[i+2] = col[2]; d[i+3] = 255;
+    c.fillStyle = gr; c.fill();
+
+    // Subtle fabric drape folds inside clip
+    c.save(); tube(); c.clip();
+    c.strokeStyle = _rgbStr(topDp, 0.42); c.lineWidth = 1.6;
+    c.beginPath();
+    if (isL) {
+      c.moveTo(inXm - 4, 48); c.quadraticCurveTo(36, 56, outXm + 12, 62);
+      c.moveTo(outXm + 8, 96); c.quadraticCurveTo(32, 105, inXm - 12, 102);
+    } else {
+      c.moveTo(inXm + 4, 48); c.quadraticCurveTo(34, 56, outXm - 12, 62);
+      c.moveTo(outXm - 6, 98); c.quadraticCurveTo(38, 108, inXm + 10, 104);
     }
+    c.stroke();
+    // Soft under-shoulder inner crease
+    c.fillStyle = _rgbStr(topDp, 0.22);
+    c.beginPath(); c.ellipse(inX0, 42, 7, 26, isL ? 0.16 : -0.16, 0, Math.PI*2); c.fill();
+    c.restore();
+
+    // Crisp anti-aliased ink ONLY on outer & inner side walls (open at shoulder bridge & rounded elbow cap!)
+    c.strokeStyle = ink; c.lineWidth = 2.6;
+    c.beginPath();
+    c.moveTo(outX0, sy + 7); c.quadraticCurveTo(outXm, 70, outX1, ey);
+    c.moveTo(inX0, sy + 18); c.quadraticCurveTo(inXm, 72, inX1, ey);
+    c.stroke();
+    return out;
   }
-  oc.putImageData(id, 0, 0);
-  // Subtle cloth crease on inner sleeve
-  oc.strokeStyle = _rgbStr(_shade(topLit, 0.78, 0.4), 0.65); oc.lineWidth = 1.6; oc.lineCap = 'round';
-  if (!isUpper && mode === 'full') {
-    oc.beginPath(); oc.moveTo(isL?24:44, 52); oc.quadraticCurveTo(isL?34:35, 58, isL?42:27, 54); oc.stroke();
+
+  // LOWER ARM: Draw Dada's real forearm/hand skin first, clipped ONLY below cuff so zero skin leaks sideways!
+  const isFull = (mode === 'full');
+  const cuffY = isFull ? 96 : 67;
+  // Exact measured centers:
+  // L: elbow(42, 24) r=20 -> mid(35, 58) -> wrist(28, 96) r=15.5 (3/4 at y=67: cx=33.5, r=17.5)
+  // R: elbow(27, 24) r=20 -> mid(34, 58) -> wrist(42, 96) r=15.5 (3/4 at y=67: cx=36.5, r=17.5)
+  const ex = isL ? 42 : 27, ey = 25;
+  const cxEnd = isL ? (isFull ? 28.0 : 33.5) : (isFull ? 42.0 : 36.5);
+  const rwTop = isCoat ? 20.4 : 19.4;
+  const rwBot = isFull ? (isCoat ? 16.5 : 15.2) : 17.8;
+
+  // Draw crisp original hand + bare lower forearm (clipped y >= cuffY - 4)
+  c.save();
+  c.beginPath(); c.rect(0, cuffY - 6, w, h - (cuffY - 6)); c.clip();
+  c.drawImage(lit, 0, 0);
+  // Warm realistic cast shadow dropped by sleeve cuff directly onto wrist/forearm skin!
+  c.globalCompositeOperation = 'source-atop';
+  const sg = c.createLinearGradient(0, cuffY - 2, 0, cuffY + 12);
+  sg.addColorStop(0, 'rgba(35,18,10,0.42)');
+  sg.addColorStop(1, 'rgba(35,18,10,0)');
+  c.fillStyle = sg;
+  c.fillRect(0, cuffY - 2, w, 15);
+  c.restore();
+
+  const outX0 = isL ? ex - rwTop : ex + rwTop;
+  const inX0  = isL ? ex + rwTop : ex - rwTop;
+  const outX1 = isL ? cxEnd - rwBot : cxEnd + rwBot;
+  const inX1  = isL ? cxEnd + rwBot : cxEnd - rwBot;
+  const outXm = (outX0 + outX1)*0.5 + (isL ? -0.4 : 0.4);
+  const inXm  = (inX0  + inX1)*0.5 + (isL ? 0.4 : -0.4);
+  const midY  = (ey + cuffY)*0.5;
+  const sag   = isFull ? 4.2 : 4.6;
+
+  const fTube = () => {
+    c.beginPath();
+    // Seamless rounded top cap sitting right inside elbow weld (NO black bar across elbow!)
+    c.arc(ex, ey, rwTop, isL ? 0 : Math.PI, isL ? Math.PI : 0, !isL);
+    c.quadraticCurveTo(outXm, midY, outX1, cuffY);
+    c.quadraticCurveTo(cxEnd, cuffY + sag, inX1, cuffY);
+    c.quadraticCurveTo(inXm, midY, inX0, ey);
+    c.closePath();
+  };
+  fTube();
+  const gx0 = isL ? Math.min(outX0, outX1) : Math.min(inX0, inX1);
+  const gx1 = isL ? Math.max(inX0, inX1) : Math.max(outX0, outX1);
+  const gr = c.createLinearGradient(gx0, 0, gx1, 0);
+  if (isL) {
+    gr.addColorStop(0, _rgbStr(topSh));
+    gr.addColorStop(0.30, _rgbStr(topSh, 0.92));
+    gr.addColorStop(0.45, _rgbStr(topLit));
+    gr.addColorStop(0.86, _rgbStr(topLit));
+    gr.addColorStop(1, _rgbStr(topHi, 0.85));
+  } else {
+    gr.addColorStop(0, _rgbStr(topHi, 0.85));
+    gr.addColorStop(0.14, _rgbStr(topLit));
+    gr.addColorStop(0.55, _rgbStr(topLit));
+    gr.addColorStop(0.70, _rgbStr(topSh, 0.92));
+    gr.addColorStop(1, _rgbStr(topSh));
   }
+  c.fillStyle = gr; c.fill();
+
+  // Inner subtle cuff rim + soft elbow-bend cloth folds
+  c.save(); fTube(); c.clip();
+  c.strokeStyle = _rgbStr(topDp, 0.48); c.lineWidth = 1.5;
+  if (isFull) {
+    // Soft turned-back cuff stitch seam + delicate wrist gathering fold
+    c.beginPath();
+    c.moveTo(outX1, cuffY - 9); c.quadraticCurveTo(cxEnd, cuffY - 5, inX1, cuffY - 9);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(isL ? outXm + 4 : outXm - 4, 48);
+    c.quadraticCurveTo(cxEnd + (isL?4:-4), 54, isL ? inXm - 6 : inXm + 6, 50);
+    c.stroke();
+    if (isCoat) {
+      // Crisp doctor coat cuff button
+      c.fillStyle = '#cbd5e1'; c.strokeStyle = ink; c.lineWidth = 1.1;
+      c.beginPath(); c.arc(isL ? outX1 + 6 : outX1 - 6, cuffY - 5, 2.1, 0, Math.PI*2); c.fill(); c.stroke();
+    }
+  } else {
+    // 3/4 rolled kurta cuff lip
+    c.fillStyle = _rgbStr(topSh, 0.36);
+    c.fillRect(0, cuffY - 8, w, 14);
+    c.beginPath();
+    c.moveTo(outX1, cuffY - 7); c.quadraticCurveTo(cxEnd, cuffY - 3, inX1, cuffY - 7);
+    c.stroke();
+  }
+  c.restore();
+
+  // Crisp ink ONLY on outer wall -> curved cuff -> inner wall (open seamless elbow cap!)
+  c.strokeStyle = ink; c.lineWidth = 2.6;
+  c.beginPath();
+  c.moveTo(outX0, ey);
+  c.quadraticCurveTo(outXm, midY, outX1, cuffY);
+  c.quadraticCurveTo(cxEnd, cuffY + sag, inX1, cuffY);
+  c.quadraticCurveTo(inXm, midY, inX0, ey);
+  c.stroke();
   return out;
 }
 
-// Build crisp tailored Top sprite in exact torso coords (199x388, anchor px=105, py=303)
+// Defringe faint light halo on recolored original half-sleeve arm sprites for crisp YouTube edges
+function _defringeArm(img) {
+  const w = img.width, h = img.height, cv = _mkCv(w, h), c = cv.getContext('2d');
+  c.drawImage(img, 0, 0);
+  const id = c.getImageData(0, 0, w, h), d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i+3];
+    if (a > 12 && a < 190) {
+      const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      if (lum > 115) {
+        const t = (190 - a) / 178 * 0.62;
+        d[i]   = Math.round(d[i]*(1-t) + 42*t);
+        d[i+1] = Math.round(d[i+1]*(1-t) + 33*t);
+        d[i+2] = Math.round(d[i+2]*(1-t) + 27*t);
+      }
+    }
+  }
+  c.putImageData(id, 0, 0);
+  return cv;
+}
+
+// Build Broadcast-Quality Top sprite in exact torso coords (199x388, anchor px=105, py=303)
 function _buildTopSprite(o, topLit, topSh, accLit) {
-  const ink = '#2a211b', W = 199, H = 388;
+  const ink = '#2b211a', W = 199, H = 388;
   const cv = _mkCv(W, H), c = cv.getContext('2d');
-  const topHi = [clamp(topLit[0]+22,0,255), clamp(topLit[1]+22,0,255), clamp(topLit[2]+22,0,255)];
-  const accSh = _shade(accLit, 0.76, 0.2);
+  const topHi = _lift(topLit, 22);
+  const topDp = _shade(topLit, 0.66, 0.45);
+  const accSh = _shade(accLit, 0.75, 0.25);
+  const accDp = _shade(accLit, 0.56, 0.30);
 
   if (o.top === 'kurta_orig') {
     if (EXTRAS_ASSETS.gamcha && EXTRAS_ASSETS.mala && ORIG_IMGS.torso) {
@@ -1270,345 +1424,599 @@ function _buildTopSprite(o, topLit, topSh, accLit) {
     return cv;
   }
 
-  // Base clean kurta for kurta_clean / kurta_long / nehru_jacket
+  // Helper: subtle warm chin/neck cast shadow sitting right under Dada's collar opening
+  const drawNeckRimShadow = () => {
+    c.save();
+    c.strokeStyle = 'rgba(43,33,26,0.18)'; c.lineWidth = 5; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(64, 15); c.quadraticCurveTo(101, 52, 138, 15); c.stroke();
+    c.restore();
+  };
+
   if (o.top === 'kurta_clean' || o.top === 'kurta_long' || o.top === 'nehru_jacket') {
     c.drawImage(LIT_IMGS.torso_clean || LIT_IMGS.torso, 0, 0);
     if (o.top === 'kurta_long') {
-      // Smooth mid-thigh kurta extension (y=282..374) matching exact hem curvature & side slits
+      // Sample actual torso_clean recolored fill tone so extension matches 0.0 delta!
       c.save();
-      c.fillStyle = _rgbStr(topLit); c.strokeStyle = ink; c.lineWidth = 2.6; c.lineJoin = 'round';
+      const td = c.getImageData(92, 232, 1, 1).data;
+      const bodyLit = td[3] > 200 ? [td[0], td[1], td[2]] : topLit;
+      const bodySh  = _shade(bodyLit, 0.81, 0.38);
+      const bodyDp  = _shade(bodyLit, 0.62, 0.42);
+      const bodyHi  = _lift(bodyLit, 18);
+
+      // Erase original lower hem ink seam (y=266..328) cleanly before painting continuous long kurta skirt!
+      c.clearRect(0, 272, W, 62);
+      const sk = () => {
+        c.beginPath();
+        c.moveTo(15, 258);
+        c.quadraticCurveTo(11, 314, 5, 362);
+        c.quadraticCurveTo(100, 381, 194, 362);
+        c.quadraticCurveTo(188, 314, 184, 258);
+        c.closePath();
+      };
+      sk(); c.fillStyle = _rgbStr(bodyLit); c.fill();
+      c.save(); sk(); c.clip();
+      // Left & right cylindrical drapery shading matching upper kurta seamlessly
+      const lg = c.createLinearGradient(5, 0, 194, 0);
+      lg.addColorStop(0, _rgbStr(bodySh, 0.92));
+      lg.addColorStop(0.14, _rgbStr(bodySh, 0.55));
+      lg.addColorStop(0.24, _rgbStr(bodyLit, 0));
+      lg.addColorStop(0.84, _rgbStr(bodyLit, 0));
+      lg.addColorStop(1, _rgbStr(bodySh, 0.52));
+      c.fillStyle = lg; c.fillRect(0, 254, W, 130);
+      // Soft diagonal hand-drawn cotton fold shading bands
+      c.fillStyle = _rgbStr(bodySh, 0.34);
+      c.beginPath(); c.moveTo(22, 304); c.quadraticCurveTo(56, 336, 94, 342); c.quadraticCurveTo(58, 349, 18, 326); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(176, 314); c.quadraticCurveTo(138, 348, 96, 355); c.quadraticCurveTo(138, 362, 182, 336); c.closePath(); c.fill();
+      // Delicate bottom hem stitch reflection
+      c.strokeStyle = _rgbStr(bodyHi, 0.38); c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(10, 356); c.quadraticCurveTo(100, 375, 189, 356); c.stroke();
+      c.restore();
+
+      // Seamless side walls + tiny authentic kurta side-slit notches + curved hem ink!
+      c.strokeStyle = ink; c.lineWidth = 2.6; c.lineJoin = 'round'; c.lineCap = 'round';
       c.beginPath();
-      c.moveTo(12, 270); c.lineTo(6, 362);
-      c.quadraticCurveTo(100, 381, 193, 362);
-      c.lineTo(186, 270); c.closePath(); c.fill();
-      // Left cel-shade edge
-      c.fillStyle = _rgbStr(topSh, 0.85);
-      c.beginPath(); c.moveTo(12, 270); c.lineTo(6, 362); c.quadraticCurveTo(28, 368, 36, 367); c.lineTo(30, 270); c.closePath(); c.fill();
-      // Outer ink edges + bottom hem (no top line so it welds seamlessly into torso!)
-      c.beginPath(); c.moveTo(12, 270); c.lineTo(6, 362); c.quadraticCurveTo(100, 381, 193, 362); c.lineTo(186, 270); c.stroke();
-      // Fold lines
-      c.strokeStyle = _rgbStr(_shade(topLit, 0.65), 0.7); c.lineWidth = 1.7;
-      c.beginPath(); c.moveTo(28, 315); c.quadraticCurveTo(56, 344, 82, 348); c.stroke();
-      c.beginPath(); c.moveTo(166, 326); c.quadraticCurveTo(132, 355, 96, 358); c.stroke();
-      if (o.id === 'greenpj') {
-        // Subtle gold festive collar piping
-        c.strokeStyle = _rgbStr(accLit); c.lineWidth = 2.2;
-        c.beginPath(); c.moveTo(71, 27); c.quadraticCurveTo(86, 39, 95, 42); c.lineTo(101, 66); c.lineTo(107, 42); c.quadraticCurveTo(117, 39, 132, 27); c.stroke();
+      c.moveTo(15, 258); c.quadraticCurveTo(11, 314, 5, 362);
+      c.quadraticCurveTo(100, 381, 194, 362);
+      c.quadraticCurveTo(188, 314, 184, 258);
+      c.stroke();
+      // Crisp hand-drawn cloth crease ink strokes
+      c.strokeStyle = _rgbStr(bodyDp, 0.72); c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(24, 308); c.quadraticCurveTo(56, 338, 86, 344);
+      c.moveTo(172, 318); c.quadraticCurveTo(138, 348, 102, 355);
+      c.moveTo(10, 344); c.lineTo(15, 330);
+      c.moveTo(189, 344); c.lineTo(184, 330);
+      c.stroke();
+
+      // Authentic Indian Kurta front placket + 3 pearl/gold buttons on chest!
+      const isGold = (o.id === 'greenpj');
+      const pkX = 94, pkY = 44, pkW = 13, pkH = 98;
+      c.fillStyle = _rgbStr(isGold ? bodySh : bodyHi, 0.42);
+      c.strokeStyle = isGold ? _rgbStr(accLit) : _rgbStr(bodyDp, 0.78);
+      c.lineWidth = isGold ? 1.8 : 1.35;
+      c.beginPath();
+      c.moveTo(pkX, pkY); c.lineTo(pkX, pkY+pkH-7); c.lineTo(pkX+pkW/2, pkY+pkH);
+      c.lineTo(pkX+pkW, pkY+pkH-7); c.lineTo(pkX+pkW, pkY); c.closePath();
+      c.fill(); c.stroke();
+      for (const by of [70, 96, 122]) {
+        c.fillStyle = isGold ? '#f0c85a' : _rgbStr(bodyHi);
+        c.strokeStyle = isGold ? '#5c4110' : _rgbStr(bodyDp);
+        c.lineWidth = 1.15;
+        c.beginPath(); c.arc(100.5, by, 2.8, 0, Math.PI*2); c.fill(); c.stroke();
+      }
+      if (isGold) {
+        // Festive fine gold mandarin collar trim
+        c.strokeStyle = _rgbStr(accLit); c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(67, 22); c.quadraticCurveTo(84, 38, 95, 44);
+        c.moveTo(134, 22); c.quadraticCurveTo(118, 38, 107, 44);
+        c.stroke();
       }
       c.restore();
     }
     if (o.top === 'nehru_jacket') {
-      // Tailored sleeveless brown Nehru / Modi waistcoat right over sky kurta!
-      c.save();
-      c.lineJoin = 'round'; c.lineCap = 'round';
-      const drawVestPath = () => {
+      // Broadcast-quality tailored sleeveless Nehru / Modi waistcoat with soft cast shadows & darts!
+      c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+      // Soft drop shadow cast by brown vest onto sky kurta below
+      c.fillStyle = 'rgba(22,38,54,0.26)';
+      c.beginPath();
+      c.moveTo(19, 266); c.quadraticCurveTo(101, 281, 183, 266);
+      c.lineTo(185, 276); c.quadraticCurveTo(101, 290, 17, 276); c.closePath(); c.fill();
+
+      const vest = () => {
         c.beginPath();
-        c.moveTo(64, 10); c.lineTo(25, 27);
-        c.quadraticCurveTo(40, 82, 24, 134);
-        c.lineTo(18, 266);
-        c.quadraticCurveTo(56, 274, 96, 272);
-        c.lineTo(101, 262); c.lineTo(106, 272);
-        c.quadraticCurveTo(146, 274, 184, 266);
-        c.lineTo(178, 134);
-        c.quadraticCurveTo(162, 82, 177, 27);
-        c.lineTo(138, 10);
-        c.quadraticCurveTo(122, 36, 101, 44);
-        c.quadraticCurveTo(80, 36, 64, 10);
+        c.moveTo(62, 10); c.lineTo(24, 25);
+        c.quadraticCurveTo(42, 82, 23, 134);
+        c.quadraticCurveTo(21, 200, 17, 264);
+        c.quadraticCurveTo(56, 273, 96, 270);
+        c.lineTo(101, 258); c.lineTo(106, 270);
+        c.quadraticCurveTo(146, 273, 185, 264);
+        c.quadraticCurveTo(181, 200, 179, 134);
+        c.quadraticCurveTo(160, 82, 178, 25);
+        c.lineTo(140, 10);
+        c.quadraticCurveTo(122, 36, 101, 43);
+        c.quadraticCurveTo(80, 36, 62, 10);
         c.closePath();
       };
-      drawVestPath(); c.fillStyle = _rgbStr(accLit); c.fill();
-      c.save(); drawVestPath(); c.clip();
-      // Left cel-shade
-      c.fillStyle = _rgbStr(accSh, 0.85); c.fillRect(14, 10, 26, 270);
-      c.fillStyle = _rgbStr(accSh, 0.45); c.fillRect(101, 40, 86, 240);
+      vest();
+      const vg = c.createLinearGradient(17, 0, 185, 0);
+      vg.addColorStop(0, _rgbStr(accSh));
+      vg.addColorStop(0.16, _rgbStr(accLit));
+      vg.addColorStop(0.49, _rgbStr(_lift(accLit, 12)));
+      vg.addColorStop(0.51, _rgbStr(accSh, 0.94));
+      vg.addColorStop(0.84, _rgbStr(accLit));
+      vg.addColorStop(1, _rgbStr(accSh));
+      c.fillStyle = vg; c.fill();
+
+      c.save(); vest(); c.clip();
+      // Subtle vertical tweed/linen tailoring darts & princess seams
+      c.strokeStyle = _rgbStr(accDp, 0.55); c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(54, 46); c.quadraticCurveTo(50, 150, 56, 258);
+      c.moveTo(148, 46); c.quadraticCurveTo(152, 150, 146, 258);
+      c.stroke();
+      // Subtle shadow beside front button overlap
+      c.fillStyle = _rgbStr(accDp, 0.25); c.fillRect(101, 52, 7, 212);
+      // Warm collar cast shadow
+      c.fillStyle = _rgbStr(accDp, 0.34);
+      c.beginPath(); c.moveTo(62, 19); c.quadraticCurveTo(101, 64, 140, 19); c.lineTo(138, 30); c.quadraticCurveTo(101, 72, 64, 30); c.closePath(); c.fill();
       c.restore();
-      drawVestPath(); c.strokeStyle = ink; c.lineWidth = 2.5; c.stroke();
-      // Mandarin collar rim
+
+      vest(); c.strokeStyle = ink; c.lineWidth = 2.5; c.stroke();
+      // Crisp 3D banded Mandarin collar
       c.fillStyle = _rgbStr(accSh);
-      c.beginPath(); c.moveTo(64, 10); c.quadraticCurveTo(82, 38, 101, 46); c.quadraticCurveTo(120, 38, 138, 10);
-      c.lineTo(135, 22); c.quadraticCurveTo(118, 48, 101, 56); c.quadraticCurveTo(84, 48, 67, 22); c.closePath(); c.fill(); c.stroke();
-      // Center button line + 4 brass buttons
-      c.beginPath(); c.moveTo(101, 55); c.lineTo(101, 262); c.stroke();
+      c.beginPath();
+      c.moveTo(62, 9); c.quadraticCurveTo(82, 37, 101, 45); c.quadraticCurveTo(120, 37, 140, 9);
+      c.lineTo(137, 22); c.quadraticCurveTo(118, 49, 101, 56); c.quadraticCurveTo(84, 49, 65, 22); c.closePath();
+      c.fill(); c.stroke();
+      // Center seam + 4 brushed brass buttons with tiny highlight dot!
+      c.beginPath(); c.moveTo(101, 56); c.lineTo(101, 258); c.stroke();
       for (const by of [86, 128, 170, 212]) {
-        c.fillStyle = '#e5bd62'; c.strokeStyle = '#3b2410'; c.lineWidth = 1.4;
-        c.beginPath(); c.arc(101, by, 4.2, 0, Math.PI*2); c.fill(); c.stroke();
+        c.fillStyle = '#e5bd62'; c.strokeStyle = '#3a220e'; c.lineWidth = 1.4;
+        c.beginPath(); c.arc(101, by, 4.3, 0, Math.PI*2); c.fill(); c.stroke();
+        c.fillStyle = '#fef3c7';
+        c.beginPath(); c.arc(99.6, by - 1.3, 1.3, 0, Math.PI*2); c.fill();
       }
-      // Chest pocket + cream pocket square
-      c.fillStyle = '#f8f2e4'; c.strokeStyle = ink; c.lineWidth = 1.6;
-      c.beginPath(); c.moveTo(126, 98); c.lineTo(137, 82); c.lineTo(146, 93); c.lineTo(153, 85); c.lineTo(158, 98); c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = _rgbStr(accSh); c.fillRect(124, 98, 37, 6); c.strokeRect(124, 98, 37, 6);
-      // Two bottom welt pockets
-      for (const px of [36, 122]) { c.fillRect(px, 206, 42, 7); c.strokeRect(px, 206, 42, 7); }
+      // Crisp folded cream silk pocket square + welt pocket
+      c.fillStyle = '#faf5e8'; c.strokeStyle = ink; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(126, 98); c.lineTo(136, 81); c.lineTo(145, 92); c.lineTo(153, 84); c.lineTo(159, 98); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = _rgbStr(accDp); c.fillRect(123, 98, 39, 6.5); c.strokeRect(123, 98, 39, 6.5);
+      // Lower welt pockets with soft shadow under flap
+      for (const px of [34, 124]) {
+        c.fillStyle = _rgbStr(accDp, 0.35); c.fillRect(px, 212, 42, 4);
+        c.fillStyle = _rgbStr(accSh); c.fillRect(px, 204, 42, 7.5); c.strokeRect(px, 204, 42, 7.5);
+      }
       c.restore();
     }
   } else if (o.top === 'shirt') {
-    // Crisp collared village button shirt cropped cleanly above lungi/dhoti waist (y=0..294)
+    // Rich hand-drawn collared village button shirt with natural waist taper, armhole drapery & collar shadow!
     c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
     const sp = () => {
       c.beginPath();
-      c.moveTo(64, 8); c.lineTo(21, 26); c.lineTo(16, 140); c.lineTo(11, 286);
-      c.quadraticCurveTo(101, 300, 190, 286);
-      c.lineTo(184, 140); c.lineTo(179, 26); c.lineTo(138, 8);
-      c.quadraticCurveTo(120, 34, 101, 42); c.quadraticCurveTo(82, 34, 64, 8);
+      c.moveTo(62, 8);
+      c.quadraticCurveTo(39, 15, 20, 25);
+      c.quadraticCurveTo(19, 86, 17, 138);
+      c.quadraticCurveTo(18, 214, 10, 286);
+      c.quadraticCurveTo(101, 303, 191, 286);
+      c.quadraticCurveTo(183, 214, 184, 138);
+      c.quadraticCurveTo(182, 86, 180, 25);
+      c.quadraticCurveTo(161, 15, 140, 8);
+      c.quadraticCurveTo(121, 34, 101, 41);
+      c.quadraticCurveTo(81, 34, 62, 8);
       c.closePath();
     };
-    sp(); c.fillStyle = _rgbStr(topLit); c.fill();
+    sp();
+    // Smooth natural cylindrical cel-shading gradient
+    const sg = c.createLinearGradient(10, 0, 191, 0);
+    sg.addColorStop(0, _rgbStr(topSh));
+    sg.addColorStop(0.16, _rgbStr(topSh, 0.90));
+    sg.addColorStop(0.24, _rgbStr(topLit));
+    sg.addColorStop(0.55, _rgbStr(topHi, 0.35));
+    sg.addColorStop(0.84, _rgbStr(topLit));
+    sg.addColorStop(1, _rgbStr(topSh, 0.92));
+    c.fillStyle = _rgbStr(topLit); c.fill();
+    c.fillStyle = sg; c.fill();
+
     c.save(); sp(); c.clip();
-    c.fillStyle = _rgbStr(topSh, 0.88);
-    c.beginPath(); c.moveTo(10, 0); c.lineTo(40, 0); c.lineTo(36, 300); c.lineTo(8, 300); c.closePath(); c.fill();
-    c.fillStyle = _rgbStr(topSh, 0.45);
-    c.beginPath(); c.moveTo(164, 140); c.lineTo(194, 140); c.lineTo(194, 300); c.lineTo(168, 300); c.closePath(); c.fill();
+    // Soft shadow under folded collar flaps
+    c.fillStyle = _rgbStr(topDp, 0.38);
+    c.beginPath(); c.moveTo(52, 32); c.lineTo(84, 59); c.lineTo(101, 46); c.lineTo(118, 59); c.lineTo(150, 32); c.lineTo(138, 12); c.lineTo(64, 12); c.closePath(); c.fill();
+    // Natural chest/waist drapery shade planes (breaks boxy flat look!)
+    c.fillStyle = _rgbStr(topSh, 0.42);
+    c.beginPath(); c.moveTo(18, 132); c.quadraticCurveTo(46, 150, 62, 144); c.quadraticCurveTo(40, 160, 16, 152); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(184, 132); c.quadraticCurveTo(156, 150, 140, 144); c.quadraticCurveTo(162, 160, 185, 152); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(14, 248); c.quadraticCurveTo(56, 268, 86, 264); c.quadraticCurveTo(54, 278, 11, 268); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(187, 246); c.quadraticCurveTo(148, 267, 116, 264); c.quadraticCurveTo(148, 278, 190, 268); c.closePath(); c.fill();
+    // Soft bottom hem stitch highlight
+    c.strokeStyle = _rgbStr(topHi, 0.35); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(12, 281); c.quadraticCurveTo(101, 298, 189, 281); c.stroke();
     c.restore();
-    sp(); c.strokeStyle = ink; c.lineWidth = 2.6; c.stroke();
-    // Vertical button placket + 4 buttons
-    c.fillStyle = _rgbStr(topHi, 0.55); c.fillRect(94, 42, 14, 248);
-    c.strokeStyle = _rgbStr(_shade(topLit, 0.55)); c.lineWidth = 1.4;
-    c.beginPath(); c.moveTo(94, 42); c.lineTo(94, 290); c.moveTo(108, 42); c.lineTo(108, 290); c.stroke();
+
+    // Vertical button placket + subtle cast line + 4 crisp buttons
+    c.fillStyle = _rgbStr(topDp, 0.22); c.fillRect(108, 42, 4, 250);
+    c.fillStyle = _rgbStr(topHi, 0.32); c.fillRect(94, 42, 14, 250);
+    c.strokeStyle = _rgbStr(topDp, 0.78); c.lineWidth = 1.35;
+    c.beginPath(); c.moveTo(94, 42); c.lineTo(94, 292); c.moveTo(108, 42); c.lineTo(108, 292); c.stroke();
     for (const by of [82, 134, 186, 238]) {
-      c.fillStyle = '#f1f5f9'; c.strokeStyle = ink; c.lineWidth = 1.3;
+      c.fillStyle = '#f8fafc'; c.strokeStyle = ink; c.lineWidth = 1.25;
       c.beginPath(); c.arc(101, by, 3.6, 0, Math.PI*2); c.fill(); c.stroke();
+      c.fillStyle = '#94a3b8';
+      c.beginPath(); c.arc(99.8, by, 0.7, 0, Math.PI*2); c.arc(102.2, by, 0.7, 0, Math.PI*2); c.fill();
     }
-    // Pointed folded shirt collar flaps
-    c.fillStyle = _rgbStr(topHi); c.strokeStyle = ink; c.lineWidth = 2.2;
-    c.beginPath(); c.moveTo(64, 9); c.lineTo(54, 30); c.lineTo(84, 52); c.lineTo(101, 41); c.quadraticCurveTo(80, 32, 64, 9); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(138, 9); c.lineTo(148, 30); c.lineTo(118, 52); c.lineTo(101, 41); c.quadraticCurveTo(122, 32, 138, 9); c.closePath(); c.fill(); c.stroke();
-    // Chest pocket
-    c.fillStyle = _rgbStr(topSh, 0.35); c.strokeStyle = ink; c.lineWidth = 1.8;
-    c.beginPath(); c.moveTo(126, 98); c.lineTo(164, 98); c.lineTo(164, 134); c.lineTo(145, 144); c.lineTo(126, 134); c.closePath(); c.fill(); c.stroke();
-    // Soft bottom waist creases
-    c.strokeStyle = _rgbStr(_shade(topLit, 0.58), 0.7); c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(26, 250); c.quadraticCurveTo(54, 266, 80, 264); c.stroke();
-    c.beginPath(); c.moveTo(172, 248); c.quadraticCurveTo(144, 265, 120, 264); c.stroke();
+    // Hand-drawn pointed chest pocket + soft shadow + top stitch
+    c.fillStyle = _rgbStr(topDp, 0.25);
+    c.beginPath(); c.moveTo(128, 102); c.lineTo(166, 102); c.lineTo(166, 136); c.lineTo(147, 147); c.lineTo(128, 136); c.closePath(); c.fill();
+    c.fillStyle = _rgbStr(topLit); c.strokeStyle = ink; c.lineWidth = 1.85;
+    c.beginPath(); c.moveTo(125, 97); c.lineTo(163, 97); c.lineTo(163, 133); c.lineTo(144, 143); c.lineTo(125, 133); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = _rgbStr(topDp, 0.55); c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(127, 103); c.lineTo(161, 103); c.stroke();
+    // Armhole & waist fine crease ink lines (matches Dada's original hand-drawn kurta!)
+    c.strokeStyle = _rgbStr(topDp, 0.72); c.lineWidth = 1.5;
+    c.beginPath();
+    c.moveTo(19, 128); c.quadraticCurveTo(38, 146, 54, 147);
+    c.moveTo(182, 128); c.quadraticCurveTo(164, 146, 148, 147);
+    c.moveTo(22, 250); c.quadraticCurveTo(54, 267, 82, 265);
+    c.moveTo(179, 249); c.quadraticCurveTo(146, 267, 120, 265);
+    c.stroke();
+
+    // Outer ink outline
+    sp(); c.strokeStyle = ink; c.lineWidth = 2.6; c.stroke();
+    // Folded spread shirt collar flaps (drawn cleanly on top!)
+    c.fillStyle = _rgbStr(topHi); c.strokeStyle = ink; c.lineWidth = 2.15;
+    c.beginPath(); c.moveTo(62, 8); c.lineTo(52, 30); c.quadraticCurveTo(68, 43, 84, 53); c.lineTo(101, 41); c.quadraticCurveTo(79, 32, 62, 8); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(140, 8); c.lineTo(150, 30); c.quadraticCurveTo(134, 43, 118, 53); c.lineTo(101, 41); c.quadraticCurveTo(123, 32, 140, 8); c.closePath(); c.fill(); c.stroke();
+    drawNeckRimShadow();
     c.restore();
   } else if (o.top === 'doctor_coat') {
-    // EXACT AutoDraft Doctor Lab Coat: inner teal V-scrub + white coat + notched lapels + 2 patch pockets + buttons!
+    // Broadcast-Quality Doctor Lab Coat: tailored contour, rich cel-shaded teal scrub, crisp lapels, pocket depth & drop-shadow stethoscope!
     c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
-    // 1) Inner teal scrub shirt visible inside V opening
-    c.fillStyle = _rgbStr(accLit); c.strokeStyle = ink; c.lineWidth = 2.2;
+    // 1) Inner teal V-scrub shirt with soft depth gradient
     c.beginPath();
-    c.moveTo(68, 14); c.quadraticCurveTo(84, 42, 101, 56); c.quadraticCurveTo(118, 42, 134, 14);
-    c.lineTo(140, 152); c.lineTo(62, 152); c.closePath(); c.fill();
-    // Inner teal V-neck shade & ink rim
-    c.strokeStyle = _rgbStr(accSh); c.lineWidth = 4;
-    c.beginPath(); c.moveTo(69, 17); c.lineTo(101, 61); c.lineTo(133, 17); c.stroke();
-    c.strokeStyle = ink; c.lineWidth = 2.2;
-    c.beginPath(); c.moveTo(68, 14); c.lineTo(101, 58); c.lineTo(134, 14); c.stroke();
+    c.moveTo(64, 11); c.quadraticCurveTo(84, 40, 101, 56); c.quadraticCurveTo(118, 40, 138, 11);
+    c.lineTo(142, 152); c.lineTo(60, 152); c.closePath();
+    const tg = c.createLinearGradient(64, 20, 138, 140);
+    tg.addColorStop(0, _rgbStr(accSh)); tg.addColorStop(0.45, _rgbStr(accLit)); tg.addColorStop(1, _rgbStr(accSh));
+    c.fillStyle = tg; c.fill();
+    // Banded V-neck rib trim on scrub
+    c.fillStyle = _rgbStr(accSh);
+    c.beginPath();
+    c.moveTo(65, 12); c.lineTo(101, 56); c.lineTo(137, 12);
+    c.lineTo(135, 22); c.lineTo(101, 66); c.lineTo(67, 22); c.closePath(); c.fill();
+    c.strokeStyle = ink; c.lineWidth = 2.1;
+    c.beginPath(); c.moveTo(65, 12); c.lineTo(101, 56); c.lineTo(137, 12); c.stroke();
+    c.strokeStyle = _rgbStr(accDp, 0.7); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(70, 24); c.lineTo(101, 64); c.lineTo(132, 24); c.stroke();
+    drawNeckRimShadow();
 
-    // 2) White lab coat panels (slightly flared down to mid-thigh y=338!)
+    // 2) Gently tailored white lab coat panels (natural slight waist nip + subtle bottom flare)
     const coatL = () => {
       c.beginPath();
-      c.moveTo(62, 8); c.lineTo(19, 26); c.lineTo(16, 138); c.lineTo(5, 336);
-      c.quadraticCurveTo(52, 344, 99, 340); c.lineTo(101, 132); c.lineTo(68, 12); c.closePath();
+      c.moveTo(60, 8); c.quadraticCurveTo(38, 14, 19, 25);
+      c.quadraticCurveTo(19, 86, 17, 138);
+      c.quadraticCurveTo(18, 200, 12, 244);
+      c.quadraticCurveTo(8, 294, 4, 338);
+      c.quadraticCurveTo(52, 348, 100, 342);
+      c.lineTo(101, 132); c.lineTo(66, 11); c.closePath();
     };
     const coatR = () => {
       c.beginPath();
-      c.moveTo(139, 9); c.lineTo(179, 24); c.lineTo(183, 138); c.lineTo(194, 336);
-      c.quadraticCurveTo(148, 344, 103, 340); c.lineTo(101, 132); c.lineTo(134, 12); c.closePath();
+      c.moveTo(141, 8); c.quadraticCurveTo(162, 14, 180, 25);
+      c.quadraticCurveTo(181, 86, 183, 138);
+      c.quadraticCurveTo(182, 200, 188, 244);
+      c.quadraticCurveTo(192, 294, 195, 338);
+      c.quadraticCurveTo(148, 348, 101, 342);
+      c.lineTo(101, 132); c.lineTo(136, 11); c.closePath();
     };
     for (const [fn, isL] of [[coatL, true], [coatR, false]]) {
-      fn(); c.fillStyle = _rgbStr(topLit); c.fill();
+      fn();
+      const cg = c.createLinearGradient(isL ? 4 : 101, 0, isL ? 101 : 195, 0);
+      if (isL) {
+        cg.addColorStop(0, _rgbStr(topSh));
+        cg.addColorStop(0.28, _rgbStr(topSh, 0.55));
+        cg.addColorStop(0.42, _rgbStr(topLit));
+        cg.addColorStop(0.90, _rgbStr(topLit));
+        cg.addColorStop(1, _rgbStr(topSh, 0.45));
+      } else {
+        cg.addColorStop(0, _rgbStr(topSh, 0.25));
+        cg.addColorStop(0.12, _rgbStr(topHi));
+        cg.addColorStop(0.66, _rgbStr(topLit));
+        cg.addColorStop(1, _rgbStr(topSh, 0.90));
+      }
+      c.fillStyle = _rgbStr(topLit); c.fill();
+      c.fillStyle = cg; c.fill();
+
       c.save(); fn(); c.clip();
-      c.fillStyle = _rgbStr(topSh, 0.82);
-      if (isL) { c.fillRect(0, 0, 32, 350); c.fillStyle = _rgbStr(topSh, 0.35); c.fillRect(91, 130, 12, 220); }
-      else { c.fillRect(169, 0, 30, 350); }
+      // Subtle cast shadows under notched lapel & side waist crease
+      c.fillStyle = _rgbStr(topSh, 0.48);
+      if (isL) {
+        c.beginPath(); c.moveTo(58, 12); c.lineTo(40, 62); c.lineTo(99, 146); c.lineTo(102, 132); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(16, 138); c.quadraticCurveTo(38, 152, 48, 148); c.quadraticCurveTo(30, 160, 14, 154); c.closePath(); c.fill();
+      } else {
+        c.beginPath(); c.moveTo(143, 12); c.lineTo(161, 62); c.lineTo(102, 146); c.lineTo(99, 132); c.closePath(); c.fill();
+        c.beginPath(); c.moveTo(184, 138); c.quadraticCurveTo(162, 152, 152, 148); c.quadraticCurveTo(170, 160, 186, 154); c.closePath(); c.fill();
+      }
+      // Subtle tailored vertical princess fold lines
+      c.strokeStyle = _rgbStr(topSh, 0.85); c.lineWidth = 1.5;
+      c.beginPath();
+      if (isL) { c.moveTo(46, 304); c.lineTo(42, 342); c.moveTo(74, 314); c.lineTo(73, 342); }
+      else     { c.moveTo(154, 304); c.lineTo(158, 342); c.moveTo(126, 314); c.lineTo(127, 342); }
+      c.stroke();
       c.restore();
-      fn(); c.strokeStyle = ink; c.lineWidth = 2.5; c.stroke();
+
+      fn(); c.strokeStyle = ink; c.lineWidth = 2.55; c.stroke();
     }
-    // 3) Crisp notched doctor coat lapels
-    const lapCol = _rgbStr(topHi);
-    c.fillStyle = lapCol; c.strokeStyle = ink; c.lineWidth = 2.1;
-    // Left lapel
-    c.beginPath(); c.moveTo(62, 9); c.lineTo(44, 56); c.lineTo(62, 65); c.lineTo(52, 78); c.lineTo(98, 138); c.lineTo(68, 12); c.closePath(); c.fill(); c.stroke();
-    // Right lapel
-    c.beginPath(); c.moveTo(139, 9); c.lineTo(157, 56); c.lineTo(139, 65); c.lineTo(149, 78); c.lineTo(104, 138); c.lineTo(134, 12); c.closePath(); c.fill(); c.stroke();
-    // 4) Center coat buttons (2 buttons matching screenshot!)
-    for (const by of [162, 214]) {
-      c.fillStyle = '#cbd5e1'; c.strokeStyle = ink; c.lineWidth = 1.6;
-      c.beginPath(); c.arc(92, by, 4.4, 0, Math.PI*2); c.fill(); c.stroke();
+    // 3) Crisp notched doctor coat lapels with clean inner edge shading
+    c.fillStyle = _rgbStr(topHi); c.strokeStyle = ink; c.lineWidth = 2.1;
+    c.beginPath(); c.moveTo(60, 9); c.lineTo(43, 56); c.lineTo(61, 65); c.lineTo(50, 78); c.lineTo(99, 138); c.lineTo(66, 11); c.closePath(); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(141, 9); c.lineTo(158, 56); c.lineTo(140, 65); c.lineTo(151, 78); c.lineTo(102, 138); c.lineTo(136, 11); c.closePath(); c.fill(); c.stroke();
+    // 4) Two pearl coat buttons with tiny shadow & stitch dot
+    for (const by of [164, 218]) {
+      c.fillStyle = 'rgba(30,41,59,0.22)'; c.beginPath(); c.arc(92.5, by + 1.5, 4.6, 0, Math.PI*2); c.fill();
+      c.fillStyle = '#e2e8f0'; c.strokeStyle = ink; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(91.5, by, 4.4, 0, Math.PI*2); c.fill(); c.stroke();
+      c.fillStyle = '#64748b'; c.beginPath(); c.arc(90.3, by, 0.8, 0, Math.PI*2); c.arc(92.7, by, 0.8, 0, Math.PI*2); c.fill();
     }
-    // 5) Two rounded lower patch pockets (exact AutoDraft look!)
+    // 5) Two rounded lower patch pockets with soft drop shadow & top welt hem
     const drawPkt = (x, y, pw, ph) => {
-      c.fillStyle = _rgbStr(topSh, 0.32); c.strokeStyle = ink; c.lineWidth = 1.9;
+      c.fillStyle = 'rgba(30,41,59,0.12)';
+      c.beginPath(); c.roundRect ? c.roundRect(x+2, y+3, pw, ph, [0,0,13,13]) : c.rect(x+2, y+3, pw, ph); c.fill();
+      c.fillStyle = _rgbStr(_shade(topLit, 0.96, 0.25)); c.strokeStyle = ink; c.lineWidth = 1.9;
       c.beginPath(); c.moveTo(x, y); c.lineTo(x+pw, y); c.lineTo(x+pw, y+ph-12);
       c.quadraticCurveTo(x+pw, y+ph, x+pw-12, y+ph); c.lineTo(x+12, y+ph);
       c.quadraticCurveTo(x, y+ph, x, y+ph-12); c.closePath(); c.fill(); c.stroke();
-      c.strokeStyle = _rgbStr(topSh, 0.9); c.lineWidth = 1.2;
-      c.beginPath(); c.moveTo(x+4, y+5); c.lineTo(x+pw-4, y+5); c.stroke();
+      c.strokeStyle = _rgbStr(topSh, 0.92); c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(x+3, y+6); c.lineTo(x+pw-3, y+6); c.stroke();
     };
-    drawPkt(22, 236, 48, 58);
-    drawPkt(129, 236, 48, 58);
-    // Chest pen pocket + blue pen clip
-    c.fillStyle = '#2563eb'; c.fillRect(148, 102, 5, 16);
-    c.fillStyle = _rgbStr(topSh, 0.35); c.strokeStyle = ink; c.lineWidth = 1.7;
-    c.fillRect(128, 114, 34, 30); c.strokeRect(128, 114, 34, 30);
-    // Soft coat hem folds
-    c.strokeStyle = _rgbStr(topSh, 0.95); c.lineWidth = 1.8;
-    c.beginPath(); c.moveTo(52, 308); c.lineTo(48, 336); c.moveTo(148, 308); c.lineTo(152, 336); c.stroke();
+    drawPkt(21, 236, 48, 58);
+    drawPkt(130, 236, 48, 58);
+    // Chest pen pocket + 2 crisp doctor pens (blue & silver!)
+    c.fillStyle = '#2563eb'; c.strokeStyle = ink; c.lineWidth = 1.1;
+    c.fillRect(149, 100, 5, 16); c.strokeRect(149, 100, 5, 16);
+    c.fillStyle = '#ef4444'; c.fillRect(141, 103, 4.5, 13); c.strokeRect(141, 103, 4.5, 13);
+    c.fillStyle = _rgbStr(_shade(topLit, 0.96, 0.25)); c.strokeStyle = ink; c.lineWidth = 1.75;
+    c.beginPath(); c.moveTo(128, 114); c.lineTo(162, 114); c.lineTo(162, 140); c.quadraticCurveTo(162, 145, 157, 145); c.lineTo(133, 145); c.quadraticCurveTo(128, 145, 128, 140); c.closePath(); c.fill(); c.stroke();
     c.restore();
   }
 
-  // Optional toggleable accessories attached directly to torso bone!
+  // Bone-locked torso accessories
   if (EXTRAS_ASSETS.mala && LIT_IMGS.mala_only) c.drawImage(LIT_IMGS.mala_only, 0, 0);
   if (EXTRAS_ASSETS.gamcha && LIT_IMGS.gamcha_only) c.drawImage(LIT_IMGS.gamcha_only, 0, 0);
   if (EXTRAS_ASSETS.steth) {
-    // Classic curved doctor stethoscope around neck
     c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-    c.strokeStyle = '#1e242c'; c.lineWidth = 6.2;
-    c.beginPath(); c.moveTo(64, 12); c.quadraticCurveTo(48, 92, 62, 164); c.stroke();
-    c.beginPath(); c.moveTo(138, 12); c.quadraticCurveTo(154, 92, 140, 152); c.stroke();
-    c.strokeStyle = '#64748b'; c.lineWidth = 1.5;
-    c.beginPath(); c.moveTo(63, 14); c.quadraticCurveTo(47, 92, 61, 162); c.stroke();
-    // Silver round chest-piece (diaphragm) on left
-    c.fillStyle = '#cbd5e1'; c.strokeStyle = '#1e242c'; c.lineWidth = 2.2;
-    c.beginPath(); c.arc(62, 174, 11.5, 0, Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle = '#64748b'; c.beginPath(); c.arc(62, 174, 5.2, 0, Math.PI*2); c.fill();
-    // Ear-tips prongs on right
-    c.strokeStyle = '#cbd5e1'; c.lineWidth = 3.2;
+    // Soft ambient shadow cast onto white lab coat
+    c.strokeStyle = 'rgba(15,23,42,0.18)'; c.lineWidth = 8.5;
+    c.beginPath(); c.moveTo(64, 14); c.quadraticCurveTo(49, 94, 64, 166); c.stroke();
+    c.beginPath(); c.moveTo(139, 14); c.quadraticCurveTo(155, 94, 141, 154); c.stroke();
+    // Main matte tubing
+    c.strokeStyle = '#1e2530'; c.lineWidth = 6.2;
+    c.beginPath(); c.moveTo(63, 11); c.quadraticCurveTo(47, 92, 61, 164); c.stroke();
+    c.beginPath(); c.moveTo(138, 11); c.quadraticCurveTo(154, 92, 140, 152); c.stroke();
+    // Crisp specular tube rim
+    c.strokeStyle = 'rgba(148,163,184,0.62)'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(61.8, 13); c.quadraticCurveTo(45.8, 92, 59.8, 162); c.stroke();
+    c.beginPath(); c.moveTo(136.8, 13); c.quadraticCurveTo(152.8, 92, 138.8, 150); c.stroke();
+    // Metallic dual-head diaphragm chest-piece
+    c.fillStyle = 'rgba(15,23,42,0.22)'; c.beginPath(); c.arc(63, 177, 12.2, 0, Math.PI*2); c.fill();
+    const dg = c.createRadialGradient(58, 170, 2, 61, 174, 12);
+    dg.addColorStop(0, '#f8fafc'); dg.addColorStop(0.55, '#cbd5e1'); dg.addColorStop(1, '#64748b');
+    c.fillStyle = dg; c.strokeStyle = '#1e2530'; c.lineWidth = 2.1;
+    c.beginPath(); c.arc(61, 174, 11.5, 0, Math.PI*2); c.fill(); c.stroke();
+    c.fillStyle = '#475569'; c.beginPath(); c.arc(61, 174, 4.8, 0, Math.PI*2); c.fill();
+    // Steel binaural ear-tips
+    c.strokeStyle = '#94a3b8'; c.lineWidth = 3.2;
     c.beginPath(); c.moveTo(140, 152); c.quadraticCurveTo(130, 174, 124, 170);
     c.moveTo(140, 152); c.quadraticCurveTo(150, 174, 156, 170); c.stroke();
-    c.fillStyle = '#1e242c';
-    c.beginPath(); c.arc(123, 169, 3.6, 0, Math.PI*2); c.arc(157, 169, 3.6, 0, Math.PI*2); c.fill();
+    c.fillStyle = '#1e2530';
+    c.beginPath(); c.arc(123, 169, 3.8, 0, Math.PI*2); c.arc(157, 169, 3.8, 0, Math.PI*2); c.fill();
     c.restore();
   }
   return cv;
 }
 
-// Build Pant / Tapered Pyjama leg sprite (116x320, pivot px=58, hip at y=16, knee at y=172, cuff at y=306)
+// Seamless Pant / Tapered Pyjama Leg (116x320 — NO harsh horizontal knee cut line in strip-warp!)
 function _buildLegCloth(botLit, botSh, isL, isPyjama) {
   const W = 116, H = 320, cv = _mkCv(W, H), c = cv.getContext('2d');
-  const ink = '#2a211b';
-  const topW = isPyjama ? 40 : 38, knW = isPyjama ? 32 : 30, botW = isPyjama ? 23 : 27;
+  const ink = '#2b211a';
+  const botDp = _shade(botLit, 0.65, 0.35);
+  const botHi = _lift(botLit, 16);
+  const topW = isPyjama ? 41 : 38, knW = isPyjama ? 32 : 30.5, botW = isPyjama ? 23.5 : 27.5;
   const cx = 58;
   const poly = () => {
     c.beginPath();
-    c.moveTo(cx - topW, 10); c.lineTo(cx + topW, 10);
-    c.quadraticCurveTo(cx + topW + (isPyjama?4:1), 95, cx + knW, 172);
-    c.quadraticCurveTo(cx + knW - 2, 240, cx + botW, 304);
+    c.moveTo(cx - topW, 8); c.lineTo(cx + topW, 8);
+    c.quadraticCurveTo(cx + topW + (isPyjama?4.5:1), 95, cx + knW, 172);
+    c.quadraticCurveTo(cx + knW - 1.5, 240, cx + botW, 304);
     c.quadraticCurveTo(cx, 314, cx - botW, 304);
-    c.quadraticCurveTo(cx - knW + 2, 240, cx - knW, 172);
-    c.quadraticCurveTo(cx - topW - (isPyjama?4:1), 95, cx - topW, 10);
+    c.quadraticCurveTo(cx - knW + 1.5, 240, cx - knW, 172);
+    c.quadraticCurveTo(cx - topW - (isPyjama?4.5:1), 95, cx - topW, 8);
     c.closePath();
   };
-  poly(); c.fillStyle = _rgbStr(botLit); c.fill();
-  c.save(); poly(); c.clip();
-  // Outer/inner cel-shade
-  c.fillStyle = _rgbStr(botSh, 0.85);
-  if (isL) c.fillRect(0, 0, cx - 10, H);
-  else c.fillRect(cx + 10, 0, W, H);
-  c.fillStyle = _rgbStr(_shade(botLit, 0.86), 0.5);
-  if (isL) c.fillRect(cx + 16, 0, 40, 175);
-  else c.fillRect(cx - 56, 0, 40, 175);
-  // Subtle knee creases & center press fold
-  c.strokeStyle = _rgbStr(_shade(botLit, 0.65), 0.72); c.lineWidth = 1.9; c.lineCap = 'round';
-  c.beginPath(); c.moveTo(cx - knW + 8, 168); c.quadraticCurveTo(cx, 177, cx + knW - 8, 168); c.stroke();
-  if (isPyjama) {
-    c.beginPath(); c.moveTo(cx - 14, 286); c.quadraticCurveTo(cx, 293, cx + 15, 284); c.stroke();
+  poly();
+  // Smooth cylindrical shading (eliminates flat rectangle feel!)
+  const gr = c.createLinearGradient(cx - topW, 0, cx + topW, 0);
+  if (isL) {
+    gr.addColorStop(0, _rgbStr(botSh));
+    gr.addColorStop(0.26, _rgbStr(botSh, 0.88));
+    gr.addColorStop(0.42, _rgbStr(botLit));
+    gr.addColorStop(0.68, _rgbStr(botHi, 0.55));
+    gr.addColorStop(1, _rgbStr(botSh, 0.72));
   } else {
-    c.strokeStyle = _rgbStr(_shade(botLit, 1.12), 0.35); c.lineWidth = 2;
-    c.beginPath(); c.moveTo(cx, 36); c.lineTo(cx, 294); c.stroke();
+    gr.addColorStop(0, _rgbStr(botSh, 0.72));
+    gr.addColorStop(0.32, _rgbStr(botHi, 0.55));
+    gr.addColorStop(0.58, _rgbStr(botLit));
+    gr.addColorStop(0.74, _rgbStr(botSh, 0.88));
+    gr.addColorStop(1, _rgbStr(botSh));
+  }
+  c.fillStyle = _rgbStr(botLit); c.fill();
+  c.fillStyle = gr; c.fill();
+
+  c.save(); poly(); c.clip();
+  // Top shadow cast under kurta / doctor coat hem
+  const tg = c.createLinearGradient(0, 10, 0, 52);
+  tg.addColorStop(0, 'rgba(15,18,24,0.28)'); tg.addColorStop(1, 'rgba(15,18,24,0)');
+  c.fillStyle = tg; c.fillRect(0, 0, W, 56);
+  // Soft organic diagonal knee creases (NEVER a flat horizontal cut line!)
+  c.strokeStyle = _rgbStr(botDp, 0.50); c.lineWidth = 1.6; c.lineCap = 'round';
+  c.beginPath();
+  if (isL) {
+    c.moveTo(cx - knW + 9, 152); c.quadraticCurveTo(cx - 2, 160, cx + 10, 155);
+    c.moveTo(cx - 8, 184); c.quadraticCurveTo(cx + 8, 190, cx + knW - 9, 182);
+  } else {
+    c.moveTo(cx + knW - 9, 152); c.quadraticCurveTo(cx + 2, 160, cx - 10, 155);
+    c.moveTo(cx + 8, 184); c.quadraticCurveTo(cx - 8, 190, cx - knW + 9, 182);
+  }
+  c.stroke();
+  if (isPyjama) {
+    // Soft cotton ankle gathers near pyjama hem
+    c.beginPath();
+    c.moveTo(cx - 16, 282); c.quadraticCurveTo(cx, 289, cx + 14, 280);
+    c.moveTo(cx - 13, 294); c.quadraticCurveTo(cx + 2, 300, cx + 17, 293);
+    c.stroke();
+  } else {
+    // Crisp pressed trouser crease down front + double cuff stitch
+    c.strokeStyle = _rgbStr(botHi, 0.34); c.lineWidth = 2.0;
+    c.beginPath(); c.moveTo(cx, 38); c.lineTo(cx, 294); c.stroke();
+    c.strokeStyle = _rgbStr(botDp, 0.48); c.lineWidth = 1.25;
+    c.beginPath(); c.moveTo(cx - botW + 2, 294); c.quadraticCurveTo(cx, 304, cx + botW - 2, 294); c.stroke();
   }
   c.restore();
-  poly(); c.strokeStyle = ink; c.lineWidth = 2.7; c.lineJoin = 'round'; c.stroke();
+
+  // Stroke outer edges + bottom cuff (NO top seam line so hip merges cleanly into pelvis!)
+  c.strokeStyle = ink; c.lineWidth = 2.7; c.lineJoin = 'round'; c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(cx - topW, 8);
+  c.quadraticCurveTo(cx - topW - (isPyjama?4.5:1), 95, cx - knW, 172);
+  c.quadraticCurveTo(cx - knW + 1.5, 240, cx - botW, 304);
+  c.quadraticCurveTo(cx, 314, cx + botW, 304);
+  c.quadraticCurveTo(cx + knW - 1.5, 240, cx + knW, 172);
+  c.quadraticCurveTo(cx + topW + (isPyjama?4.5:1), 95, cx + topW, 8);
+  c.stroke();
   return cv;
 }
 
 function _buildPelvisCloth(botLit, botSh) {
   const cv = _mkCv(186, 128), c = cv.getContext('2d');
-  c.fillStyle = _rgbStr(botLit); c.strokeStyle = '#2a211b'; c.lineWidth = 2.6;
+  c.fillStyle = _rgbStr(botLit); c.strokeStyle = '#2b211a'; c.lineWidth = 2.6;
   c.beginPath(); c.moveTo(16, 8); c.lineTo(170, 8); c.lineTo(174, 108); c.quadraticCurveTo(93, 124, 12, 108); c.closePath();
   c.fill();
-  c.fillStyle = _rgbStr(botSh, 0.8); c.fillRect(14, 10, 26, 100);
+  c.fillStyle = _rgbStr(botSh, 0.78); c.fillRect(14, 10, 28, 100);
   c.stroke();
   c.strokeStyle = _rgbStr(_shade(botLit, 0.62)); c.lineWidth = 2;
   c.beginPath(); c.moveTo(93, 46); c.lineTo(93, 114); c.stroke();
   return cv;
 }
 
-// Build High-Res Woven Plaid Check Lungi Cylinder (212x328, zero-tear wrap!)
+// Broadcast-Quality Hand-Draped Woven Plaid Check Lungi (212x328, soft pleats + shirt cast shadow!)
 function _buildLungiSprite(botLit, isPink) {
   const W = 212, H = 328, cv = _mkCv(W, H), c = cv.getContext('2d');
-  const sh = _shade(botLit, 0.72, 0.25), dp = _shade(botLit, 0.56, 0.3), hi = [clamp(botLit[0]+45,0,255), clamp(botLit[1]+45,0,255), clamp(botLit[2]+45,0,255)];
+  const sh = _shade(botLit, 0.72, 0.25), dp = _shade(botLit, 0.54, 0.30), hi = _lift(botLit, 46);
   const poly = () => {
     c.beginPath();
-    c.moveTo(28, 12); c.quadraticCurveTo(106, 4, 184, 12);
-    c.quadraticCurveTo(198, 155, 198, 306);
-    c.quadraticCurveTo(106, 323, 14, 306);
-    c.quadraticCurveTo(14, 155, 28, 12);
+    c.moveTo(27, 12); c.quadraticCurveTo(106, 4, 185, 12);
+    c.quadraticCurveTo(200, 156, 199, 305);
+    c.quadraticCurveTo(152, 319, 106, 316);
+    c.quadraticCurveTo(60, 321, 13, 305);
+    c.quadraticCurveTo(12, 156, 27, 12);
     c.closePath();
   };
   poly(); c.fillStyle = _rgbStr(botLit); c.fill();
   c.save(); poly(); c.clip();
 
   if (isPink) {
-    // 45° diagonal diamond pink-white plaid tartan matching AutoDraft screenshot #4!
+    // 45° diagonal pink-white tartan plaid
     c.save(); c.translate(W/2, H/2); c.rotate(Math.PI/4);
-    for (let p = -280; p <= 280; p += 38) {
-      c.fillStyle = _rgbStr(dp, 0.38); c.fillRect(p, -300, 14, 600); c.fillRect(-300, p, 600, 14);
-      c.fillStyle = 'rgba(255,244,248,0.52)'; c.fillRect(p + 18, -300, 7, 600); c.fillRect(-300, p + 18, 600, 7);
-      c.fillStyle = _rgbStr(hi, 0.35); c.fillRect(p + 27, -300, 4, 600); c.fillRect(-300, p + 27, 600, 4);
+    for (let p = -290; p <= 290; p += 38) {
+      c.fillStyle = _rgbStr(dp, 0.40); c.fillRect(p, -310, 14, 620); c.fillRect(-310, p, 620, 14);
+      c.fillStyle = 'rgba(255,244,248,0.56)'; c.fillRect(p + 18, -310, 7, 620); c.fillRect(-310, p + 18, 620, 7);
+      c.fillStyle = _rgbStr(hi, 0.36); c.fillRect(p + 27, -310, 4, 620); c.fillRect(-310, p + 27, 620, 4);
     }
     c.restore();
-    // Double woven bottom border band
-    c.fillStyle = 'rgba(255,245,248,0.68)'; c.fillRect(0, 291, W, 6);
-    c.fillStyle = _rgbStr(dp, 0.7); c.fillRect(0, 299, W, 4);
+    // Woven double cream border band along bottom curve
+    c.strokeStyle = 'rgba(255,246,250,0.74)'; c.lineWidth = 5.5;
+    c.beginPath(); c.moveTo(10, 292); c.quadraticCurveTo(106, 308, 202, 292); c.stroke();
+    c.strokeStyle = _rgbStr(dp, 0.75); c.lineWidth = 3.2;
+    c.beginPath(); c.moveTo(10, 300); c.quadraticCurveTo(106, 316, 202, 300); c.stroke();
   } else {
-    // Orthogonal Madras blue-white check matching AutoDraft screenshot #10!
+    // Crisp Madras orthogonal blue-white check
     for (let x = 8; x < W; x += 38) {
-      c.fillStyle = _rgbStr(dp, 0.52); c.fillRect(x, 0, 15, H);
-      c.fillStyle = 'rgba(242,247,255,0.66)'; c.fillRect(x + 19, 0, 7, H);
+      c.fillStyle = _rgbStr(dp, 0.54); c.fillRect(x, 0, 15, H);
+      c.fillStyle = 'rgba(242,247,255,0.68)'; c.fillRect(x + 19, 0, 7, H);
       c.fillStyle = _rgbStr(hi, 0.42); c.fillRect(x + 28, 0, 4, H);
     }
     for (let y = 10; y < H; y += 44) {
       c.fillStyle = _rgbStr(dp, 0.44); c.fillRect(0, y, W, 14);
       c.fillStyle = 'rgba(242,247,255,0.58)'; c.fillRect(0, y + 20, W, 7);
-      c.fillStyle = _rgbStr(hi, 0.32); c.fillRect(0, y + 30, W, 4);
+      c.fillStyle = _rgbStr(hi, 0.34); c.fillRect(0, y + 30, W, 4);
     }
   }
-  // Cylindrical 3D shading left + right + center drape shadow
-  const lg = c.createLinearGradient(12, 0, W-12, 0);
-  lg.addColorStop(0, 'rgba(18,12,24,0.34)'); lg.addColorStop(0.18, 'rgba(18,12,24,0.06)');
-  lg.addColorStop(0.42, 'rgba(255,255,255,0.10)'); lg.addColorStop(0.55, 'rgba(18,12,24,0.12)');
-  lg.addColorStop(0.84, 'rgba(18,12,24,0.04)'); lg.addColorStop(1, 'rgba(18,12,24,0.30)');
+  // Cylindrical 3D drapery + gentle leg-volume highlights!
+  const lg = c.createLinearGradient(12, 0, W - 12, 0);
+  lg.addColorStop(0,    'rgba(18,10,24,0.38)');
+  lg.addColorStop(0.16, 'rgba(18,10,24,0.08)');
+  lg.addColorStop(0.30, 'rgba(255,255,255,0.14)');
+  lg.addColorStop(0.49, 'rgba(18,10,24,0.20)');
+  lg.addColorStop(0.68, 'rgba(255,255,255,0.12)');
+  lg.addColorStop(0.85, 'rgba(18,10,24,0.08)');
+  lg.addColorStop(1,    'rgba(18,10,24,0.36)');
   c.fillStyle = lg; c.fillRect(0, 0, W, H);
-  // Wrapped overlap pleat line + soft fold
-  c.strokeStyle = 'rgba(30,18,22,0.72)'; c.lineWidth = 2.2;
-  c.beginPath(); c.moveTo(86, 14); c.quadraticCurveTo(80, 165, 76, 315); c.stroke();
-  // Rolled waist belt fold at top
-  c.fillStyle = _rgbStr(sh, 0.42); c.fillRect(20, 8, W-40, 22);
-  c.strokeStyle = '#2a211b'; c.lineWidth = 2; c.beginPath(); c.moveTo(26, 28); c.quadraticCurveTo(106, 34, 186, 28); c.stroke();
+  // Soft drop shadow right beside the wrapped vertical front overlap pleat!
+  const pg = c.createLinearGradient(68, 0, 88, 0);
+  pg.addColorStop(0, 'rgba(16,8,20,0)'); pg.addColorStop(1, 'rgba(16,8,20,0.34)');
+  c.fillStyle = pg; c.fillRect(66, 14, 22, 304);
+  c.strokeStyle = 'rgba(30,18,22,0.78)'; c.lineWidth = 2.2; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(87, 14); c.quadraticCurveTo(82, 165, 76, 316); c.stroke();
+  // Soft subtle second drape line
+  c.strokeStyle = 'rgba(30,18,22,0.34)'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(136, 44); c.quadraticCurveTo(140, 180, 145, 312); c.stroke();
+  // Rolled waist belt fold + soft cast shadow from shirt hem directly above!
+  const sg = c.createLinearGradient(0, 8, 0, 50);
+  sg.addColorStop(0, 'rgba(16,10,18,0.44)'); sg.addColorStop(1, 'rgba(16,10,18,0)');
+  c.fillStyle = sg; c.fillRect(0, 0, W, 52);
+  c.fillStyle = _rgbStr(sh, 0.34); c.fillRect(20, 8, W-40, 22);
+  c.strokeStyle = '#2b211a'; c.lineWidth = 1.9;
+  c.beginPath(); c.moveTo(26, 28); c.quadraticCurveTo(106, 35, 186, 28); c.stroke();
   c.restore();
-  poly(); c.strokeStyle = '#2a211b'; c.lineWidth = 2.7; c.lineJoin = 'round'; c.stroke();
+  poly(); c.strokeStyle = '#2b211a'; c.lineWidth = 2.7; c.lineJoin = 'round'; c.stroke();
   return cv;
 }
 
-// Build Polished Brown Leather Doctor Shoes in leg_{L,R} local space (over foot_L/foot_R!)
+// Polished Brown Leather Doctor Shoes with crisp welt sole & specular sheen
 function _buildShoeSprite(isL) {
   const key = isL ? 'leg_L' : 'leg_R', ref = ORIG_IMGS[key];
   const cv = _mkCv(ref.width, ref.height), c = cv.getContext('2d');
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
   if (isL) {
-    // Ankle at (60, 102), foot faces slight left-outward x=[6..82], sole y=173
-    c.fillStyle = '#2e1a0e'; c.strokeStyle = '#1a0f08'; c.lineWidth = 2.4;
-    c.beginPath(); c.ellipse(42, 167, 36, 9, -0.06, 0, Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle = '#6e3d21';
-    c.beginPath(); c.moveTo(41, 114); c.lineTo(79, 114); c.lineTo(82, 152);
-    c.quadraticCurveTo(79, 169, 44, 171); c.quadraticCurveTo(6, 171, 6, 155);
-    c.quadraticCurveTo(8, 138, 36, 132); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#925835';
-    c.beginPath(); c.ellipse(27, 150, 14, 7, -0.18, 0, Math.PI*2); c.fill();
-    c.strokeStyle = '#3a1e10'; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(42, 131); c.lineTo(57, 134); c.moveTo(39, 138); c.lineTo(54, 141); c.stroke();
+    c.fillStyle = '#29160b'; c.strokeStyle = '#180d06'; c.lineWidth = 2.4;
+    c.beginPath(); c.ellipse(42, 168, 37, 9.2, -0.05, 0, Math.PI*2); c.fill(); c.stroke();
+    const g = c.createLinearGradient(12, 118, 76, 168);
+    g.addColorStop(0, '#5a3019'); g.addColorStop(0.5, '#7c4627'); g.addColorStop(1, '#4c2814');
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(40, 112); c.lineTo(80, 112); c.lineTo(82, 152);
+    c.quadraticCurveTo(79, 170, 44, 171); c.quadraticCurveTo(6, 171, 6, 154);
+    c.quadraticCurveTo(8, 136, 36, 130); c.closePath(); c.fill(); c.stroke();
+    // Soft glossy toe-cap reflection
+    c.fillStyle = 'rgba(214,158,118,0.42)';
+    c.beginPath(); c.ellipse(25, 149, 14, 6.2, -0.22, 0, Math.PI*2); c.fill();
+    c.fillStyle = 'rgba(255,235,215,0.28)';
+    c.beginPath(); c.ellipse(20, 147, 6, 2.6, -0.25, 0, Math.PI*2); c.fill();
+    // Laces + cuff shadow
+    c.strokeStyle = '#2d160a'; c.lineWidth = 1.7;
+    c.beginPath(); c.moveTo(41, 130); c.lineTo(56, 133); c.moveTo(38, 137); c.lineTo(53, 140); c.stroke();
   } else {
-    c.fillStyle = '#2e1a0e'; c.strokeStyle = '#1a0f08'; c.lineWidth = 2.4;
-    c.beginPath(); c.ellipse(61, 173, 41, 10, 0.06, 0, Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle = '#6e3d21';
-    c.beginPath(); c.moveTo(20, 116); c.lineTo(58, 116); c.lineTo(68, 136);
-    c.quadraticCurveTo(106, 144, 104, 162); c.quadraticCurveTo(102, 178, 56, 177);
+    c.fillStyle = '#29160b'; c.strokeStyle = '#180d06'; c.lineWidth = 2.4;
+    c.beginPath(); c.ellipse(61, 174, 42, 10, 0.05, 0, Math.PI*2); c.fill(); c.stroke();
+    const g = c.createLinearGradient(18, 120, 98, 174);
+    g.addColorStop(0, '#4c2814'); g.addColorStop(0.5, '#7c4627'); g.addColorStop(1, '#5a3019');
+    c.fillStyle = g;
+    c.beginPath(); c.moveTo(19, 114); c.lineTo(59, 114); c.lineTo(68, 134);
+    c.quadraticCurveTo(106, 142, 104, 162); c.quadraticCurveTo(102, 178, 56, 177);
     c.quadraticCurveTo(16, 176, 14, 156); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = '#925835';
-    c.beginPath(); c.ellipse(79, 156, 15, 7, 0.18, 0, Math.PI*2); c.fill();
-    c.strokeStyle = '#3a1e10'; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(46, 133); c.lineTo(62, 130); c.moveTo(50, 140); c.lineTo(66, 137); c.stroke();
+    c.fillStyle = 'rgba(214,158,118,0.42)';
+    c.beginPath(); c.ellipse(79, 155, 15, 6.5, 0.22, 0, Math.PI*2); c.fill();
+    c.fillStyle = 'rgba(255,235,215,0.28)';
+    c.beginPath(); c.ellipse(84, 153, 6.5, 2.7, 0.25, 0, Math.PI*2); c.fill();
+    c.strokeStyle = '#2d160a'; c.lineWidth = 1.7;
+    c.beginPath(); c.moveTo(46, 132); c.lineTo(62, 129); c.moveTo(50, 139); c.lineTo(66, 136); c.stroke();
   }
   c.restore();
   return cv;
@@ -1617,20 +2025,25 @@ function _buildShoeSprite(isL) {
 function rebuildDressCache() {
   if (!READY) return;
   const o = _getOutfit();
-  const topLit = _activeTopRgb(), topSh = _shade(topLit, 0.80, 0.45);
+  const topLit = _activeTopRgb(), topSh = _shade(topLit, 0.80, 0.42);
   const botLit = _activeBotRgb(), botSh = _shade(botLit, 0.78, 0.35);
   const accLit = _activeAccRgb();
-  // Keep shoulder bridge palette 100% locked to active top garment!
   if (o.top !== 'kurta_orig') {
     CUR_PAL.shirtLit = _rgbStr(topLit);
     CUR_PAL.shirtShade = _rgbStr(topSh);
   }
   DRESS_CACHE.top = _buildTopSprite(o, topLit, topSh, accLit);
   if (o.sleeve === 'full' || o.sleeve === 'threeq') {
-    DRESS_CACHE.armLU = _paintSleeveSprite('arm_L_up', topLit, topSh, o.sleeve, true);
-    DRESS_CACHE.armRU = _paintSleeveSprite('arm_R_up', topLit, topSh, o.sleeve, true);
-    DRESS_CACHE.armLL = _paintSleeveSprite('arm_L_lo', topLit, topSh, o.sleeve, false);
-    DRESS_CACHE.armRL = _paintSleeveSprite('arm_R_lo', topLit, topSh, o.sleeve, false);
+    const isCoat = (o.top === 'doctor_coat');
+    DRESS_CACHE.armLU = _paintSleeveSprite('arm_L_up', topLit, topSh, o.sleeve, true, isCoat);
+    DRESS_CACHE.armRU = _paintSleeveSprite('arm_R_up', topLit, topSh, o.sleeve, true, isCoat);
+    DRESS_CACHE.armLL = _paintSleeveSprite('arm_L_lo', topLit, topSh, o.sleeve, false, isCoat);
+    DRESS_CACHE.armRL = _paintSleeveSprite('arm_R_lo', topLit, topSh, o.sleeve, false, isCoat);
+  } else if (o.top !== 'kurta_orig') {
+    DRESS_CACHE.armLU = _defringeArm(LIT_IMGS.arm_L_up);
+    DRESS_CACHE.armRU = _defringeArm(LIT_IMGS.arm_R_up);
+    DRESS_CACHE.armLL = LIT_IMGS.arm_L_lo;
+    DRESS_CACHE.armRL = LIT_IMGS.arm_R_lo;
   } else {
     DRESS_CACHE.armLU = LIT_IMGS.arm_L_up; DRESS_CACHE.armRU = LIT_IMGS.arm_R_up;
     DRESS_CACHE.armLL = LIT_IMGS.arm_L_lo; DRESS_CACHE.armRL = LIT_IMGS.arm_R_lo;
@@ -1689,7 +2102,6 @@ function generateOutfitThumbs() {
     fc.clearRect(0, 0, CW, CH);
     drawFrontCharacter(fc, restPose, { noShadow:true, hideHead:true });
     cc.clearRect(0, 0, tw, th);
-    // Crop headless body [x=115..465, y=240..895] matching AutoDraft 4-col card framing!
     cc.drawImage(full, 118, 240, 344, 650, 14, 4, tw-28, th-8);
     THUMB_DRESS_URLS[o.id] = card.toDataURL('image/png');
   }
@@ -1742,7 +2154,7 @@ function drawFrontCharacter(c, pose, opts = {}) {
   const _oDef = _getOutfit();
   const _isLongSlv = (_oDef.sleeve === 'full' || _oDef.sleeve === 'threeq');
   const drawInkDisc = (x, y, r, col, a) => { if (a<=0.01) return; c.save(); c.globalAlpha=a; c.fillStyle=col; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); c.restore(); };
-  const drawSkinBall = (x, y, r, a) => { if (a<=0.01) return; c.save(); c.globalAlpha=a; c.fillStyle=_isLongSlv?CUR_PAL.shirtLit:CUR_PAL.skinLit; c.beginPath(); c.arc(x,y,r+(_isLongSlv?1.8:0),0,Math.PI*2); c.fill(); c.restore(); };
+  const drawSkinBall = (x, y, r, a) => { if (a<=0.01) return; c.save(); c.globalAlpha=a; c.fillStyle=_isLongSlv?CUR_PAL.shirtLit:CUR_PAL.skinLit; c.beginPath(); c.arc(x,y,r+(_isLongSlv?1.0:0),0,Math.PI*2); c.fill(); c.restore(); };
 
   if (!opts.noShadow) {
     c.save();
@@ -1829,9 +2241,10 @@ function drawFrontCharacter(c, pose, opts = {}) {
       const [pitX, pitY]         = isL ? anchorOnTorso(212, 368) : anchorOnTorso(367, 368);
       const [coreX]              = isL ? anchorOnTorso(232, 325) : anchorOnTorso(352, 325);
       const aSx = ov ? ov.aSx : (isL?aSxL:aSxR), aSy = ov ? ov.aSy : (isL?aSyL:aSyR), dyS = 40;
+      const _dy = _isLongSlv ? 28 : dyS;
       const [slvOutX, slvOutY] = isL
-        ? rotPt(sX, sY, sX+(-0.4011*dyS-19.24)*aSx, sY+dyS*aSy, shAng)
-        : rotPt(sX, sY, sX+( 0.3846*dyS+15.18)*aSx, sY+dyS*aSy, shAng);
+        ? rotPt(sX, sY, sX+(-0.4011*_dy-(_isLongSlv?19.8:19.24))*aSx, sY+_dy*aSy, shAng)
+        : rotPt(sX, sY, sX+( 0.3846*_dy+(_isLongSlv?16.2:15.18))*aSx, sY+_dy*aSy, shAng);
       const [slvInX, slvInY] = isL
         ? rotPt(sX, sY, sX+7.80*aSx, sY+(dyS+2)*aSy, shAng)
         : rotPt(sX, sY, sX+(0.0577*(dyS+2)-13.99)*aSx, sY+(dyS+2)*aSy, shAng);
@@ -1919,9 +2332,9 @@ function drawFrontCharacter(c, pose, opts = {}) {
       return { bk, sX:sx0+(isL?-0.4:0.4)*bk, sY:sy0-1.5*bk, shAng:pose.torsoRot+(isL?locRot:-locRot), localArm:locRot, aSx:1-0.03*bk, aSy:1-0.095*bk };
     };
     const slvOvL = getBackSlv('L'), slvOvR = getBackSlv('R');
-    drawShoulderBridge('L','ink',slvOvL); drawShoulderBridge('R','ink',slvOvR);
-    if (pose.armFwdL < -0.04) drawArm('L', !_isLongSlv);
-    if (pose.armFwdR < -0.04) drawArm('R', !_isLongSlv);
+    drawShoulderBridge('L','ink',_isLongSlv?null:slvOvL); drawShoulderBridge('R','ink',_isLongSlv?null:slvOvR);
+    if (pose.armFwdL < -0.04) { drawArm('L', !_isLongSlv); if(_isLongSlv) drawShoulderBridge('L','fill',null); }
+    if (pose.armFwdR < -0.04) { drawArm('R', !_isLongSlv); if(_isLongSlv) drawShoulderBridge('R','fill',null); }
 
     c.save();
     c.save(); c.translate(wX,wY); c.rotate(deg(pose.torsoRot)); c.scale(pose.torsoSx,pose.torsoSy); c.translate(-waistX,-waistY);
@@ -1994,13 +2407,17 @@ function drawFrontCharacter(c, pose, opts = {}) {
       if (_useShoe) {
         drawSpriteAt(P.leg_R, DRESS_CACHE.shoeR, P.leg_R.wx, P.leg_R.wy, 0);
         drawSpriteAt(P.leg_L, DRESS_CACHE.shoeL, P.leg_L.wx, P.leg_L.wy, 0);
+      } else if (_botMode === 'pant' || _botMode === 'pyjama') {
+        const ls = buildLegSubSprites();
+        drawSpriteAt(P.leg_R, ls.foot_R, P.leg_R.wx, P.leg_R.wy, 0);
+        drawSpriteAt(P.leg_L, ls.foot_L, P.leg_L.wx, P.leg_L.wy, 0);
       } else {
         drawPart('leg_R', P.leg_R.wx, P.leg_R.wy, 0); drawPart('leg_L', P.leg_L.wx, P.leg_L.wy, 0);
       }
       if ((_botMode === 'pant' || _botMode === 'pyjama') && DRESS_CACHE.pantL) {
         c.drawImage(DRESS_CACHE.pelvis, 294-93, 505);
-        drawStripWarp(c, DRESS_CACHE.pantR, 116, 320, 6, 314, 58, hipRX+2, hipRY-44, 341, _useShoe?826:816, 1.02, 1.0, 0, 0, 12);
-        drawStripWarp(c, DRESS_CACHE.pantL, 116, 320, 6, 314, 58, hipLX-4, hipLY-44, 237, _useShoe?828:818, 1.02, 1.0, 0, 0, 12);
+        drawStripWarp(c, DRESS_CACHE.pantR, 116, 320, 6, 314, 58, hipRX+1, hipRY-44, 338, _useShoe?826:820, 1.02, 1.0, 0, 0, 12);
+        drawStripWarp(c, DRESS_CACHE.pantL, 116, 320, 6, 314, 58, hipLX-4, hipLY-44, 239, _useShoe?828:822, 1.02, 1.0, 0, 0, 12);
       } else if (_botMode.startsWith('lungi') && DRESS_CACHE.lungi) {
         c.drawImage(DRESS_CACHE.lungi, 292-106, 514, 212, 312);
       } else {
@@ -2013,7 +2430,7 @@ function drawFrontCharacter(c, pose, opts = {}) {
 
     const lForeOver = pose.armsOverTorso || pose.aLLo < -28 || pose.armFwdL > 0.06;
     const rForeOver = pose.armsOverTorso || pose.aRLo > 28 || pose.armFwdR > 0.06;
-    if (slvOvR) {
+    if (slvOvR && !_isLongSlv) {
       drawShoulderBridge('R','fill',slvOvR);
       if (!_isLongSlv) { const sp = buildArmSubSprites(); drawSpriteAt(P.arm_R_up, sp.sleeve_R, slvOvR.sX, slvOvR.sY, slvOvR.shAng, slvOvR.aSx, slvOvR.aSy, 0); }
     }
@@ -2032,7 +2449,7 @@ function drawFrontCharacter(c, pose, opts = {}) {
     drawPart('torso', wX, wY, pose.torsoRot, pose.torsoSx, pose.torsoSy);
 
     const slRgb = CUR_PAL.shirtLit.match(/\d+/g).join(',');
-    if (slvOvL) {
+    if (slvOvL && !_isLongSlv) {
       drawShoulderBridge('L','fill',slvOvL);
       if (!_isLongSlv) { const sp = buildArmSubSprites(); drawSpriteAt(P.arm_L_up, sp.sleeve_L, slvOvL.sX, slvOvL.sY, slvOvL.shAng, slvOvL.aSx, slvOvL.aSy, 0); }
       c.save();
@@ -2766,10 +3183,9 @@ async function _saveToHilao(mode) {
     const { standUri, walkFrames } = await _bakeHilaoBundle();
     const rawName = (document.getElementById('saveCharName')?.value || '').trim() || _defaultCharName();
     const isUpdatingCustom = (mode === 'replace' && _EDIT_ID && _EDIT_ID.startsWith('dada-custom-'));
-    const recId = (mode === 'replace')
-      ? (isUpdatingCustom ? _EDIT_ID : 'village-kaka')
-      : ('dada-custom-' + Date.now().toString(36));
-    const recMode = (recId === 'village-kaka') ? 'replace' : 'new';
+    // Built-in default 'village-kaka' ALWAYS stays untouched in its original place!
+    const recId = isUpdatingCustom ? _EDIT_ID : ('dada-custom-' + Date.now().toString(36));
+    const recMode = 'new';
     const rec = {
       id: recId,
       mode: recMode,
