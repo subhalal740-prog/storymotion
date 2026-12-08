@@ -277,6 +277,39 @@
   }
   .studio-back.show{display:flex;}
 
+
+  .ad-save-card{width:min(410px,92vw);background:#181a1f;border:1px solid #2b2f38;border-radius:16px;padding:0;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.72);}
+  .ad-save-hd{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #262932;}
+  .ad-save-hd h3{font-size:17px;font-weight:700;color:#f1f5f9;letter-spacing:-.1px;margin:0;}
+  .ad-save-x{width:34px;height:34px;border-radius:9px;background:#14161b;border:1px solid #2d313b;color:#e2e8f0;font-size:16px;cursor:pointer;display:grid;place-items:center;}
+  .ad-save-x:hover{background:#232732;border-color:#475569;}
+  .ad-save-bd{padding:18px 18px 14px;}
+  .ad-save-lbl{display:block;font-size:13px;font-weight:500;color:#cbd5e1;margin-bottom:10px;}
+  .ad-save-inp{
+    width:100%;background:#14161b;border:1px solid #2d313b;border-radius:11px;
+    padding:12px 14px;color:#f8fafc;font-size:15px;font-weight:500;outline:none;
+    user-select:text;-webkit-user-select:text;margin-bottom:16px;
+  }
+  .ad-save-inp::placeholder{color:#64748b;}
+  .ad-save-inp:focus{border-color:#478be6;box-shadow:0 0 0 2px rgba(71,139,230,.22);}
+  .ad-save-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+  .ad-sbtn{
+    height:44px;border-radius:11px;font-size:14.5px;font-weight:600;cursor:pointer;
+    border:1px solid #2d313b;transition:.14s;display:flex;align-items:center;justify-content:center;
+  }
+  .ad-sbtn.ghost{background:#15171c;color:#f1f5f9;}
+  .ad-sbtn.ghost:hover{background:#222631;border-color:#475569;}
+  .ad-sbtn.blue{background:#478be6;border-color:#478be6;color:#fff;}
+  .ad-sbtn.blue:hover{background:#3b82f6;}
+  .ad-sbtn:disabled{opacity:.55;cursor:wait;}
+  .ad-more-tog{
+    margin-top:12px;width:100%;background:none;border:none;color:#64748b;font-size:10.8px;
+    font-weight:600;cursor:pointer;padding:4px 0;text-align:center;
+  }
+  .ad-more-tog:hover{color:#94a3b8;}
+  .ad-more-wrap{display:none;margin-top:8px;padding-top:10px;border-top:1px solid #262932;max-height:240px;overflow-y:auto;}
+  .ad-more-wrap.open{display:flex;flex-direction:column;gap:6px;}
+
 </style>
 </head>
 <body>
@@ -578,49 +611,47 @@
 
 <!-- Modal 2: Save & Export -->
 <div class="modal-bg" id="saveModal">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>Save &amp; Export Character</h3>
-      <button class="xbtn" id="closeSave">✕</button>
+  <div class="ad-save-card">
+    <div class="ad-save-hd">
+      <h3>Save Changes</h3>
+      <button class="ad-save-x" id="closeSave" aria-label="Close">✕</button>
     </div>
-    <div class="save-name-row" id="studioNameRow">
-      <input type="text" id="saveCharName" placeholder="Character ka naam (e.g. Doctor Dada)" maxlength="28">
-    </div>
-    <div class="save-prog" id="saveProg">⏳ Walk frames bake ho rahe hain...</div>
-    <div class="save-list">
-      <button class="save-opt studio" id="doSaveStudioNew">
-        <div><b>Save as New Character (Hilao Studio)</b><small>Character page par naya card + 16 live walk frames save karein</small></div>
-        <span class="tag">★ NEW CARD</span>
-      </button>
-      <button class="save-opt upd" id="doSaveStudioReplace">
-        <div><b>Update Dada ji FRONT (Hilao Studio)</b><small>Dada ji ka FRONT look + 16 live walk frames update karein</small></div>
-        <span class="tag">UPDATE</span>
-      </button>
-      <button class="save-opt" id="doResetStudioDada" style="border-color:rgba(239,68,68,.35);">
-        <div><b>Reset Dada ji to Original Look</b><small>Original v5.1 Village Dada wapas laayein (Hilao Studio)</small></div>
-        <span class="tag" style="background:rgba(239,68,68,.16);color:#fca5a5;">RESET</span>
-      </button>
-      <button class="save-opt" id="doSaveLocal">
-        <div><b>Save Preset in Browser</b><small>Reload par saari Head/Body/Color settings wapas load hongi</small></div>
-        <span class="tag">INSTANT</span>
-      </button>
-      <button class="save-opt" id="doExportPng">
-        <div><b>Download Character PNG (Transparent HD)</b><small>580×920 RGBA — seedha hilao.html me upload karein</small></div>
-        <span class="tag">PNG</span>
-      </button>
-      <button class="save-opt" id="doExportWalkSheet">
-        <div><b>Download 8-Frame Walk Sheet PNG</b><small>AutoDraft v5.1 walk strip with your custom colors &amp; head adjust</small></div>
-        <span class="tag">STRIP</span>
-      </button>
-      <button class="save-opt" id="doExportJson">
-        <div><b>Download Preset JSON</b><small>Share / backup exact transform &amp; recolor settings</small></div>
-        <span class="tag">JSON</span>
-      </button>
-      <label class="save-opt" for="fileImportJson">
-        <div><b>Load Preset JSON</b><small>Saved .json file wapas apply karein</small></div>
-        <span class="tag">IMPORT</span>
-        <input type="file" id="fileImportJson" accept=".json,application/json" class="hidden">
-      </label>
+    <div class="ad-save-bd">
+      <label class="ad-save-lbl" for="saveCharName">What Would You Like To Call It</label>
+      <input type="text" class="ad-save-inp" id="saveCharName" placeholder="Name" maxlength="32" autocomplete="off">
+      <div class="save-prog" id="saveProg" style="margin:-8px 0 10px;">⏳ 16 walk frames save ho rahe hain...</div>
+      <div class="ad-save-btns">
+        <button class="ad-sbtn ghost" id="doSaveStudioNew">Save as new</button>
+        <button class="ad-sbtn blue" id="doSaveStudioReplace">Update</button>
+      </div>
+      <button type="button" class="ad-more-tog" id="toggleMoreSave">More options (PNG / Walk Sheet / Reset) ▾</button>
+      <div class="ad-more-wrap" id="moreSaveWrap">
+        <button class="save-opt" id="doResetStudioDada" style="border-color:rgba(239,68,68,.35);">
+          <div><b>Reset Dada ji to Original</b><small>Original v5.1 Village Dada wapas laayein</small></div>
+          <span class="tag" style="background:rgba(239,68,68,.16);color:#fca5a5;">RESET</span>
+        </button>
+        <button class="save-opt" id="doSaveLocal">
+          <div><b>Save Preset in Browser</b><small>Local quick preset save</small></div>
+          <span class="tag">INSTANT</span>
+        </button>
+        <button class="save-opt" id="doExportPng">
+          <div><b>Download Character PNG (HD)</b><small>580×920 RGBA transparent image</small></div>
+          <span class="tag">PNG</span>
+        </button>
+        <button class="save-opt" id="doExportWalkSheet">
+          <div><b>Download 8-Frame Walk Sheet</b><small>Transparent v5.1 sprite strip</small></div>
+          <span class="tag">STRIP</span>
+        </button>
+        <button class="save-opt" id="doExportJson">
+          <div><b>Download Preset JSON</b><small>Shareable recipe file</small></div>
+          <span class="tag">JSON</span>
+        </button>
+        <label class="save-opt" for="fileImportJson">
+          <div><b>Load Preset JSON</b><small>Saved .json file wapas apply karein</small></div>
+          <span class="tag">IMPORT</span>
+          <input type="file" id="fileImportJson" accept=".json,application/json" class="hidden">
+        </label>
+      </div>
     </div>
   </div>
 </div>
@@ -2654,7 +2685,29 @@ async function _bakeHilaoBundle() {
   const effFlip = !ST.flipChar;
   if (effFlip) { hc.translate(CW, 0); hc.scale(-1, 1); }
   drawFrontCharacter(hc, evalPose('rest', 0, 0), { noShadow: true });
-  const standUri = _encodeWebpOrPng(hd, 0.88);
+  // Fit stand sprite into EXACT 410x870 card master (top=24, feet=844, cx=205) matching CHAR_VIEWS['village-kaka']!
+  const cardCv = document.createElement('canvas'); cardCv.width = 410; cardCv.height = 870;
+  const cc = cardCv.getContext('2d');
+  const px = hc.getImageData(0, 0, CW, CH).data;
+  let x0 = CW, y0 = CH, x1 = -1, y1 = -1;
+  for (let y = 0; y < CH; y++) {
+    for (let x = 0; x < CW; x++) {
+      if (px[(y*CW + x)*4 + 3] > 18) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 > x0 && y1 > y0) {
+    const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+    const sc = Math.min(358 / bw, 820 / bh);
+    const dw = Math.round(bw * sc), dh = Math.round(bh * sc);
+    const dx = Math.round((410 - dw) / 2), dy = Math.round(844 - dh);
+    cc.drawImage(hd, x0, y0, bw, bh, dx, dy, dw, dh);
+  } else {
+    cc.drawImage(hd, 0, 0, CW, CH, 0, 0, 410, 870);
+  }
+  const standUri = _encodeWebpOrPng(cardCv, 0.90);
 
   const wf = 360, wh = 572;
   const sm = document.createElement('canvas'); sm.width = wf; sm.height = wh;
@@ -2680,12 +2733,26 @@ function _defaultCharName() {
 }
 
 const _origOpenSave = document.getElementById('btnSave').onclick;
+let _loadedCustomName = '';
 document.getElementById('btnSave').onclick = () => {
   const inp = document.getElementById('saveCharName');
-  if (inp) inp.value = _defaultCharName();
+  if (inp) {
+    inp.value = _loadedCustomName || _defaultCharName();
+    setTimeout(() => { inp.focus(); inp.select(); }, 40);
+  }
   const pr = document.getElementById('saveProg');
   if (pr) pr.classList.remove('show');
+  const mw = document.getElementById('moreSaveWrap');
+  if (mw) mw.classList.remove('open');
+  const tms = document.getElementById('toggleMoreSave');
+  if (tms) tms.textContent = 'More options (PNG / Walk Sheet / Reset) ▾';
   _origOpenSave();
+};
+const _tms = document.getElementById('toggleMoreSave');
+if (_tms) _tms.onclick = () => {
+  const mw = document.getElementById('moreSaveWrap');
+  const open = mw.classList.toggle('open');
+  _tms.textContent = open ? 'Hide more options ▴' : 'More options (PNG / Walk Sheet / Reset) ▾';
 };
 
 async function _saveToHilao(mode) {
@@ -2707,7 +2774,7 @@ async function _saveToHilao(mode) {
       id: recId,
       mode: recMode,
       baseChar: 'village-kaka',
-      name: recId === 'village-kaka' ? 'Village Dada' : rawName,
+      name: rawName || (recId === 'village-kaka' ? 'Village Dada' : _defaultCharName()),
       outfit: CUR_OUTFIT,
       standUri,
       walkFrames,
@@ -2758,18 +2825,19 @@ if (_btnBS && (_FROM_STUDIO || location.protocol.startsWith('http'))) {
 // After boot is READY: load edited card preset if editing existing & open 5-View Picker if ?open=picker!
 (function _waitBridgeBoot() {
   if (!READY) { setTimeout(_waitBridgeBoot, 40); return; }
+  const _reqView = (_QS.get('view') || '').toLowerCase();
+  const _vMap = { 'front':'front', '34front':'34front', 'side':'side', '34back':'34back', 'back':'back' };
+  if (_reqView && _vMap[_reqView]) setView(_vMap[_reqView]);
   if (_EDIT_ID) {
     _ceGet(_EDIT_ID).then(rec => {
       if (rec && rec.preset) {
+        _loadedCustomName = rec.name || '';
         applyPreset(rec.preset);
-        if (_EDIT_ID.startsWith('dada-custom-')) {
-          const bRep = document.getElementById('doSaveStudioReplace');
-          if (bRep) bRep.querySelector('b').textContent = 'Update "' + rec.name + '" (Hilao Studio)';
-        }
+        if (_reqView && _vMap[_reqView]) setView(_vMap[_reqView]);
       }
     }).catch(() => {});
   }
-  if (_OPEN_PICKER) {
+  if (_OPEN_PICKER && !_reqView) {
     document.getElementById('viewPickerModal').classList.add('show');
   }
 })();
