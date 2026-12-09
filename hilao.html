@@ -1736,6 +1736,13 @@ try{ localStorage.removeItem('hilao.sel'); localStorage.removeItem('hilao.anim')
     <div class="tts-key-help"><span>Proxy mode me key server par rehti hai; phir kisi browser me key nahi maangega.</span></div>
   </div>
   <div class="tts-dialogue"><div class="tts-input-label"><span>Dialogue</span></div><textarea id="ttsText" maxlength="2500" placeholder="Dialogue likho, phir voice par tap karo…"></textarea></div>
+  <style>
+  .tts-auto-row{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:7px 9px;border:1px solid #303b45;border-radius:9px;background:#171d22;font-size:10px;color:#aebdca;line-height:1.35}
+  .tts-auto-row label{display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#dbe6f2;font-weight:700;cursor:pointer}
+  .tts-auto-row input{width:15px;height:15px;margin:0;accent-color:#56a8ff}
+  .tts-auto-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8fa8bd}
+  </style>
+  <div class="tts-auto-row"><label for="ttsAutoVoice"><input id="ttsAutoVoice" type="checkbox" checked> 🎭 Auto Voice</label><span id="ttsAutoHint">Dadi:, Maa:, Baccha:, Hero:, Commentary:</span></div>
   <div class="tts-cats" id="ttsCats" role="tablist" aria-label="Voice categories">
     <button type="button" class="tts-cat active" data-tts-cat="foryou" role="tab" aria-selected="true">For you</button>
     <button type="button" class="tts-cat" data-tts-cat="male" role="tab" aria-selected="false">Male</button>
@@ -5138,9 +5145,10 @@ apply.onclick=async()=>{if(!ready()){error('Editor load ho raha hai. Thoda ruk k
   ['roopa','Mature female','female'],['kavitha','Warm elder female','female'],['priya','Soft female','female'],['suhani','Young bright female','female'],['ritu','Clear female','female'],['neha','Expressive female','female'],['pooja','Gentle female','female'],['simran','Natural female','female'],['kavya','Story female','female'],['ishita','Friendly female','female'],['shreya','Polished female','female'],['shruti','Sweet female','female'],['rupali','Warm female','female']
  ].map(x=>({id:x[0],name:x[0].charAt(0).toUpperCase()+x[0].slice(1),desc:x[1],gender:x[2],speaker:x[0],pace:1}));
  const LS='sm_voice_studio_v1', PICK='hilao.ttsSpeaker';
- let state={cat:'foryou',speaker:'ratan',label:'Dada ji',pace:.94,gender:'male',busy:false,url:null,blob:null,previewPlaying:'',previewLoading:'',previewToken:0,previewUrl:null};
+ let state={cat:'foryou',speaker:'ratan',label:'Dada ji',pace:.94,gender:'male',busy:false,url:null,blob:null,previewPlaying:'',previewLoading:'',previewToken:0,previewUrl:null,autoVoice:true,lastStoryKey:''};
  try{const p=JSON.parse(localStorage.getItem(PICK)||'null');if(p&&p.speaker){state.speaker=p.speaker;state.label=p.label||p.speaker;state.pace=Number(p.pace)||1;state.gender=p.gender||'male';}}catch(e){}
  const $=id=>document.getElementById(id);
+ try{state.autoVoice=localStorage.getItem('hilao.ttsAutoVoice')!=='0';}catch(e){}
  const sheet=()=>$('ttsVoiceSheet'), scrim=()=>$('ttsScrim');
  function cfg(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{};}catch(e){return{};}}
  function key(){const c=cfg();return String(c.keys&&c.keys.sarvam||'').trim();}
@@ -5159,27 +5167,144 @@ apply.onclick=async()=>{if(!ready()){error('Editor load ho raha hai. Thoda ruk k
  const previewCache=new Map();
  function stopPreview(repaint){state.previewToken=(state.previewToken||0)+1;const a=$('ttsAudio');if(a&&state.previewPlaying)a.pause();state.previewPlaying='';state.previewLoading='';if(repaint!==false)renderVoices();}
  async function previewVoice(speaker,label,pace){if(!hasAuth()){$('ttsKeyBox').hidden=false;syncKey();$('ttsApiKey').focus();setStatus('Pehle Sarvam API key ya permanent proxy save karo, phir ▶ dabao.','error');return;}const text=PREVIEW_LINES[speaker]||'Namaste! Yeh meri asli AI awaaz ka preview hai.';const rate=Number(pace)||1;const cacheKey=speaker+'|'+rate+'|'+text;const token=(state.previewToken||0)+1;state.previewToken=token;const old=$('ttsAudio');if(old&&state.previewPlaying)old.pause();state.previewPlaying='';state.previewLoading=speaker;renderVoices();setStatus(`⏳ ${label} ki real preview taiyar ho rahi hai…`);try{let entry=previewCache.get(cacheKey);if(!entry){const body={text:text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:speaker,pace:Number(rate.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};const r=await ttsFetch(body);const raw=await r.text();if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');const blob=b64Blob(b64,'audio/mpeg');entry={blob:blob,url:URL.createObjectURL(blob)};previewCache.set(cacheKey,entry);}if(token!==state.previewToken)return;const audio=$('ttsAudio');audio.src=entry.url;$('ttsResult').hidden=false;state.previewUrl=entry.url;state.previewPlaying=speaker;state.previewLoading='';audio.onended=()=>{if(state.previewToken===token){state.previewPlaying='';renderVoices();}};audio.onpause=()=>{if(!audio.ended&&state.previewPlaying===speaker&&state.previewToken===token){state.previewPlaying='';renderVoices();}};renderVoices();playResult(`🔊 Sample line · ${label} ki AI voice (aapka likha text nahi).`);}catch(err){console.error('TTS preview:',err);if(token===state.previewToken){state.previewLoading='';renderVoices();let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur API key/proxy check karo.';setStatus('❌ Preview: '+msg,'error');}}finally{if(token===state.previewToken&&state.previewLoading===speaker){state.previewLoading='';renderVoices();}}}
- function open(){const el=sheet(),sc=scrim();if(!el||!sc)return;try{const p=$('panel');if(p&&!p.hidden&&typeof window.closePanel==='function')window.closePanel();}catch(e){}el.hidden=false;sc.hidden=false;el.scrollTop=0;document.body.classList.add('tts-open');const d=$('ttsDockBtn');if(d){d.classList.add('active');d.setAttribute('aria-expanded','true');}syncKey();renderVoices();}
+ function open(){const el=sheet(),sc=scrim();if(!el||!sc)return;try{const p=$('panel');if(p&&!p.hidden&&typeof window.closePanel==='function')window.closePanel();}catch(e){}el.hidden=false;sc.hidden=false;el.scrollTop=0;document.body.classList.add('tts-open');const d=$('ttsDockBtn');if(d){d.classList.add('active');d.setAttribute('aria-expanded','true');}syncKey();renderVoices();syncAuto();}
  function close(focus){const el=sheet(),sc=scrim();if(!el||el.hidden)return;el.hidden=true;if(sc)sc.hidden=true;document.body.classList.remove('tts-open');const d=$('ttsDockBtn');if(d){d.classList.remove('active');d.setAttribute('aria-expanded','false');if(focus)d.focus({preventScroll:true});}}
  function b64Blob(b64,mime){const bin=atob(b64),len=bin.length,bytes=new Uint8Array(len);for(let i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:mime});}
  function blobURLDuration(url){return new Promise(resolve=>{const a=new Audio();let done=false;const fin=v=>{if(done)return;done=true;resolve(Number.isFinite(v)&&v>0?v:0);};a.preload='metadata';a.onloadedmetadata=()=>fin(a.duration);a.onerror=()=>fin(0);a.src=url;setTimeout(()=>fin(0),9000);});}
  function blobDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error||new Error('Audio read failed'));r.readAsDataURL(blob);});}
  async function attach(blob,duration){const data=await blobDataURL(blob),id='tts-'+Date.now(),name=state.label+' · '+($('ttsText').value.trim().slice(0,28)||'Dialogue');const api=window.__smEd;if(!api||typeof api.ttsAttach!=='function')throw new Error('Editor audio bridge ready nahi hai — page reload karo.');if(!api.ttsAttach({id:id,name:name,duration:duration,data:data}))throw new Error('Audio timeline par nahi lag saka.');}
- async function previewTyped(){const text=$('ttsText').value.trim();if(!text){setStatus('Pehle dialogue likho — phir voice par tap karo.','error');$('ttsText').focus();return;}if(!hasAuth()){$('ttsKeyBox').hidden=false;syncKey();$('ttsApiKey').focus();setStatus('Pehle Sarvam API key ya permanent proxy save karo, phir voice par tap karo.','error');return;}const speaker=state.speaker,label=state.label,rate=Number(state.pace)||1,cacheKey=speaker+'|'+rate+'|'+text;const token=(state.previewToken||0)+1;state.previewToken=token;const old=$('ttsAudio');if(old&&state.previewPlaying)old.pause();state.previewPlaying='';state.previewLoading=speaker;renderVoices();setStatus(`⏳ ${label} aapka dialogue bol raha hai…`);try{let entry=previewCache.get(cacheKey);if(!entry){const body={text:text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:speaker,pace:Number(rate.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};const r=await ttsFetch(body);const raw=await r.text();if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');const blob=b64Blob(b64,'audio/mpeg');entry={blob:blob,url:URL.createObjectURL(blob)};previewCache.set(cacheKey,entry);}if(token!==state.previewToken)return;const audio=$('ttsAudio');audio.src=entry.url;$('ttsResult').hidden=false;state.previewUrl=entry.url;state.previewPlaying=speaker;state.previewLoading='';state.blob=entry.blob;state.duration=await blobURLDuration(entry.url);state.lastText=text;state.lastSpeaker=speaker;state.lastPace=rate;audio.onended=()=>{if(state.previewToken===token){state.previewPlaying='';renderVoices();}};audio.onpause=()=>{if(!audio.ended&&state.previewPlaying===speaker&&state.previewToken===token){state.previewPlaying='';renderVoices();}};renderVoices();playResult(`🔊 Aapka text · ${label} ki AI voice — timeline me add karne ke liye ＋ Add Voice dabao.`);}catch(err){console.error('TTS typed preview:',err);if(token===state.previewToken){state.previewLoading='';renderVoices();let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur API key/proxy check karo.';setStatus('❌ '+msg,'error');}}finally{if(token===state.previewToken&&state.previewLoading===speaker){state.previewLoading='';renderVoices();}}}
+ const AUTO_VOICE_DEFS=[
+  {speaker:'roopa',pace:.94,label:'Dadi / Budhi Amma',aliases:['budhi amma','buddhi amma','dadi ji','dadiji','dadi','दादी जी','दादीजी','दादी','बुढ़ी अम्मा','बुढ़िया']},
+  {speaker:'ratan',pace:.94,label:'Dada ji',aliases:['dada ji','dadaji','dada','दादा जी','दादाजी','दादा']},
+  {speaker:'priya',pace:.98,label:'Maa',aliases:['desi maa','maa ji','maa','माँ','मां','मम्मी','मummy']},
+  {speaker:'suhani',pace:1.06,label:'Baccha',aliases:['bachcha','baccha','bacha','chotu','बच्चा','छोटू']},
+  {speaker:'rohan',pace:1.02,label:'Hero / Jawan Ladka',aliases:['jawan ladka','hero','hiro','hiroo','jawan','हीरो','नवयुवक']},
+  {speaker:'shubh',pace:.96,label:'Story Commentary',aliases:['story commentary','commentary','narrator','narration','सूत्रधार','नैरेटर','कमेंट्री']},
+  {speaker:'kabir',pace:.98,label:'Doctor / Sir',aliases:['doctor','sir','डॉक्टर','सर']},
+  {speaker:'dev',pace:.88,label:'Villain / Bhoot',aliases:['villain','bhoot','भूत','खलनायक','चुड़ैल']}
+ ];
+ const AUTO_ALIASES=[];
+ function normAuto(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[\[\]()]/g,'').replace(/\s+/g,' ').trim();}
+ AUTO_VOICE_DEFS.forEach(d=>d.aliases.forEach(a=>AUTO_ALIASES.push({def:d,n:normAuto(a)})));
+ AUTO_ALIASES.sort((a,b)=>b.n.length-a.n.length);
+ function autoMatch(tag){
+  let n=normAuto(tag).replace(/\s+(?:ne kaha|boli|bola|says|said|kehati hai|कहती है|ने कहा|बोली|बोला)$/,'').trim();
+  if(!n)return null;
+  for(const x of AUTO_ALIASES){if(n===x.n||n.startsWith(x.n+' '))return x.def;}
+  return null;
+ }
+ function autoPlan(text){
+  if(state.autoVoice===false)return null;
+  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!lines.length)return null;
+  const segs=[];let found=false,current=null;
+  for(const line of lines){
+   const m=line.match(/^[\[\(]?\s*([^\)\]:\-\n]{1,36}?)\s*[\]\)]?\s*[:\-]\s*(.+?)\s*$/);
+   const def=m?autoMatch(m[1]):null;
+   if(def){
+    found=true;const body=m[2].trim();
+    if(current&&current.speaker===def.speaker&&Math.abs(current.pace-def.pace)<.001)current.text+='\n'+body;
+    else{current={speaker:def.speaker,pace:def.pace,label:def.label,text:body};segs.push(current);}
+   }else if(current)current.text+='\n'+line;
+   else{current={speaker:'shubh',pace:.96,label:'Story Commentary',text:line};segs.push(current);}
+  }
+  return found?segs.filter(s=>s.text.trim()):null;
+ }
+ function autoPlanKey(plan){return 'story:'+JSON.stringify((plan||[]).map(s=>[s.speaker,s.pace,s.text]));}
+ function applyAutoSpeaker(seg){
+  if(!seg)return;
+  const card=(CURATED||[]).find(v=>v.speaker===seg.speaker);
+  state.speaker=seg.speaker;state.label=card?card.name:seg.label;state.pace=Number(seg.pace)||1;state.gender=card?card.gender:state.gender;
+  try{localStorage.setItem(PICK,JSON.stringify({speaker:state.speaker,label:state.label,pace:state.pace,gender:state.gender}));}catch(e){}
+ }
+ function updateAutoHint(){
+  const hint=$('ttsAutoHint');if(!hint)return;
+  if(state.autoVoice===false){hint.textContent='Auto band — speaker card se voice choose karo.';return;}
+  const plan=autoPlan($('ttsText')?$('ttsText').value:'');
+  if(plan&&plan.length){const names=[];plan.forEach(s=>{if(!names.includes(s.label))names.push(s.label);});hint.textContent='🎭 '+names.join(' → ');}
+  else hint.textContent='Naam se shuru karo: Dadi:, Maa:, Baccha:, Hero:, Commentary:';
+ }
+ function syncAuto(){const el=$('ttsAutoVoice');if(el)el.checked=state.autoVoice!==false;updateAutoHint();}
+ async function storyEntry(seg,i,total){
+  const key=seg.speaker+'|'+seg.pace+'|'+seg.text;
+  let entry=previewCache.get(key);
+  if(!entry){
+   setStatus(`🎭 ${i+1}/${total}: ${seg.label} ki real voice…`);
+   const body={text:seg.text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:seg.speaker,pace:Number(seg.pace.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};
+   const r=await ttsFetch(body),raw=await r.text();
+   if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}
+   let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}
+   const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');
+   const blob=b64Blob(b64,'audio/mpeg');entry={blob:blob,url:URL.createObjectURL(blob)};previewCache.set(key,entry);
+  }
+  return entry;
+ }
+ function audioBufferToWav(buffer){
+  const sr=buffer.sampleRate,data=buffer.getChannelData(0),len=data.length,ab=new ArrayBuffer(44+len*2),v=new DataView(ab);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+len*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*2,true);
+  let o=44;for(let i=0;i<len;i++){const x=Math.max(-1,Math.min(1,data[i]));v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);o+=2;}
+  return ab;
+ }
+ function resampleMono(data,from,to){
+  if(from===to)return data;
+  const n=Math.max(1,Math.round(data.length*to/from)),out=new Float32Array(n),ratio=from/to;
+  for(let i=0;i<n;i++){const pos=i*ratio,a=Math.floor(pos),b=Math.min(data.length-1,a+1),f=pos-a;out[i]=(data[a]||0)*(1-f)+(data[b]||0)*f;}
+  return out;
+ }
+ async function buildStoryAudio(plan){
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Is browser me multi-voice audio processing support nahi hai.');
+  const ctx=new AC({sampleRate:24000});
+  try{
+   const bufs=[];let total=0;const sr=24000,pause=Math.round(sr*.22);
+   for(let i=0;i<plan.length;i++){
+    const entry=await storyEntry(plan[i],i,plan.length),ab=await entry.blob.arrayBuffer();
+    const decoded=await ctx.decodeAudioData(ab.slice(0));
+    const mono=new Float32Array(decoded.length);let ch=decoded.numberOfChannels;
+    for(let c=0;c<ch;c++){const d=decoded.getChannelData(c);for(let k=0;k<decoded.length;k++)mono[k]+=d[k]/ch;}
+    const data=resampleMono(mono,decoded.sampleRate,sr);bufs.push(data);total+=data.length+(i<plan.length-1?pause:0);
+   }
+   const out=ctx.createBuffer(1,Math.max(1,total),sr),dst=out.getChannelData(0);let off=0;
+   bufs.forEach((data,i)=>{dst.set(data,off);off+=data.length+(i<bufs.length-1?pause:0);});
+   return new Blob([audioBufferToWav(out)],{type:'audio/wav'});
+  }finally{try{ctx.close();}catch(e){}}
+ }
+ async function previewStory(plan){
+  const token=(state.previewToken||0)+1;state.previewToken=token;const old=$('ttsAudio');if(old&&state.previewPlaying)old.pause();state.previewPlaying='';state.previewLoading='story';renderVoices();setStatus('🎭 Auto story voices taiyar ho rahi hain…');
+  try{
+   const blob=await buildStoryAudio(plan);if(token!==state.previewToken)return;
+   if(state.url)URL.revokeObjectURL(state.url);state.blob=blob;state.url=URL.createObjectURL(blob);state.duration=await blobURLDuration(state.url);state.lastText=$('ttsText').value.trim();state.lastSpeaker='story';state.lastPace=0;state.lastStoryKey=autoPlanKey(plan);
+   const audio=$('ttsAudio');audio.src=state.url;$('ttsResult').hidden=false;state.previewUrl=state.url;state.previewPlaying='story';state.previewLoading='';
+   audio.onended=()=>{if(state.previewToken===token){state.previewPlaying='';renderVoices();}};audio.onpause=()=>{if(!audio.ended&&state.previewPlaying==='story'&&state.previewToken===token){state.previewPlaying='';renderVoices();}};
+   renderVoices();playResult(`🎭 Auto story ready — ${plan.map(s=>s.label).filter((x,i,a)=>a.indexOf(x)===i).join(' → ')}. ＋ Add Voice se canvas par lagao.`);
+  }catch(err){console.error('Auto story preview:',err);if(token===state.previewToken){state.previewLoading='';renderVoices();let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur proxy check karo.';setStatus('❌ '+msg,'error');}}
+  finally{if(token===state.previewToken&&state.previewLoading==='story'){state.previewLoading='';renderVoices();}}
+ }
+ async function generateStory(plan,previewAfter){
+  if(state.busy)return false;state.busy=true;setAddBusy(true,'⏳ Auto Story…');setStatus('🎭 Character voices generate ho rahi hain…');
+  try{
+   stopPreview(false);const blob=await buildStoryAudio(plan);if(state.url)URL.revokeObjectURL(state.url);state.blob=blob;state.url=URL.createObjectURL(blob);const dur=await blobURLDuration(state.url);await attach(blob,dur);state.duration=dur;state.lastText=$('ttsText').value.trim();state.lastSpeaker='story';state.lastPace=0;state.lastStoryKey=autoPlanKey(plan);
+   if(previewAfter!==false){const audio=$('ttsAudio');audio.src=state.url;$('ttsResult').hidden=false;state.previewUrl=state.url;state.previewPlaying='story';playResult(`✅ Auto story (${dur.toFixed(1)}s) timeline me add ho gayi.`);}else setStatus(`✅ Auto story (${dur.toFixed(1)}s) — ${plan.length} voices timeline me add ho gayi.`,'ok');
+   return true;
+  }catch(err){console.error('Auto story:',err);let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur proxy check karo.';setStatus('❌ '+msg,'error');return false;}
+  finally{state.busy=false;setAddBusy(false);}
+ }
+ async function previewTyped(){const text=$('ttsText').value.trim();if(!text){setStatus('Pehle dialogue likho — phir voice par tap karo.','error');$('ttsText').focus();return;}const plan=autoPlan(text);if(plan&&plan.length>1)return previewStory(plan);if(plan&&plan.length===1)applyAutoSpeaker(plan[0]);if(!hasAuth()){$('ttsKeyBox').hidden=false;syncKey();$('ttsApiKey').focus();setStatus('Pehle Sarvam API key ya permanent proxy save karo, phir voice par tap karo.','error');return;}const speaker=state.speaker,label=state.label,rate=Number(state.pace)||1,cacheKey=speaker+'|'+rate+'|'+text;const token=(state.previewToken||0)+1;state.previewToken=token;const old=$('ttsAudio');if(old&&state.previewPlaying)old.pause();state.previewPlaying='';state.previewLoading=speaker;renderVoices();setStatus(`⏳ ${label} aapka dialogue bol raha hai…`);try{let entry=previewCache.get(cacheKey);if(!entry){const body={text:text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:speaker,pace:Number(rate.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};const r=await ttsFetch(body);const raw=await r.text();if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');const blob=b64Blob(b64,'audio/mpeg');entry={blob:blob,url:URL.createObjectURL(blob)};previewCache.set(cacheKey,entry);}if(token!==state.previewToken)return;const audio=$('ttsAudio');audio.src=entry.url;$('ttsResult').hidden=false;state.previewUrl=entry.url;state.previewPlaying=speaker;state.previewLoading='';state.blob=entry.blob;state.duration=await blobURLDuration(entry.url);state.lastText=text;state.lastSpeaker=speaker;state.lastPace=rate;state.lastStoryKey='';audio.onended=()=>{if(state.previewToken===token){state.previewPlaying='';renderVoices();}};audio.onpause=()=>{if(!audio.ended&&state.previewPlaying===speaker&&state.previewToken===token){state.previewPlaying='';renderVoices();}};renderVoices();playResult(`🔊 Aapka text · ${label} ki AI voice — timeline me add karne ke liye ＋ Add Voice dabao.`);}catch(err){console.error('TTS typed preview:',err);if(token===state.previewToken){state.previewLoading='';renderVoices();let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur API key/proxy check karo.';setStatus('❌ '+msg,'error');}}finally{if(token===state.previewToken&&state.previewLoading===speaker){state.previewLoading='';renderVoices();}}}
  function playResult(okMsg){const a=$('ttsAudio'),b=$('ttsReplay');if(!a)return;try{const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(okMsg)setStatus(okMsg,'ok');if(b){b.textContent='❚❚ Pause';b.classList.add('playing');}}).catch(()=>{setStatus('🔊 Voice ready hai — ▶ Play dabao. Browser ne auto-play block kiya.','error');if(b){b.textContent='▶ Play';b.classList.remove('playing');}});}catch(e){setStatus('🔊 Voice ready hai — ▶ Play dabao.','error');}}
  function toggleReplay(){const a=$('ttsAudio');if(!a||!a.src)return;if(a.paused){try{a.currentTime=0;}catch(e){}playResult('✅ Voice dobara play ho rahi hai.');}else a.pause();}
  function revealCanvasAfterAdd(msg){const a=$('ttsAudio');if(a){try{a.pause();a.currentTime=0;}catch(e){}}state.previewPlaying='';renderVoices();close(false);try{const api=window.__smEd;if(api){if(typeof api.pause==='function')api.pause();if(typeof api.seek==='function')api.seek(0);if(typeof api.toast==='function')api.toast(msg+' ▶ Play dabao — voice shuru se chalegi.');}}catch(e){console.error('Canvas reveal:',e);}}
  function setAddBusy(on,label){const b=$('ttsAddVoice');if(!b)return;b.disabled=!!on;b.textContent=on?(label||'⏳ Adding…'):'＋ Add Voice';}
- async function generate(previewAfter){if(state.busy)return false;const text=$('ttsText').value.trim();if(!text){setStatus('Pehle apna Hindi/Hinglish dialogue likho.','error');$('ttsText').focus();return false;}if(text.length>2500){setStatus('Dialogue 2,500 characters se chhota rakho.','error');return false;}if(!hasAuth()){$('ttsKeyBox').hidden=false;syncKey();$('ttsApiKey').focus();setStatus('Real voice ke liye Sarvam API key ya permanent proxy daalo — fake voice nahi banegi.','error');return false;}stopPreview(false);state.busy=true;setAddBusy(true,'⏳ Generating…');setStatus('Sarvam AI real voice bana raha hai…');try{const body={text:text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:state.speaker,pace:Number(state.pace.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};const r=await ttsFetch(body);const raw=await r.text();if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');const blob=b64Blob(b64,'audio/mpeg');if(state.url)URL.revokeObjectURL(state.url);state.blob=blob;state.url=URL.createObjectURL(blob);const audio=$('ttsAudio');audio.src=state.url;$('ttsResult').hidden=false;const dur=await blobURLDuration(state.url);await attach(blob,dur);state.duration=dur;state.lastText=text;state.lastSpeaker=state.speaker;state.lastPace=state.pace;if(previewAfter!==false)playResult(`✅ Real Sarvam MP3 (${dur?dur.toFixed(1)+'s':'ready'}) — ${state.label} ki voice timeline me add ho gayi.`);else setStatus(`✅ Real Sarvam MP3 (${dur?dur.toFixed(1)+'s':'ready'}) — timeline me add ho gayi.`,'ok');return true;}catch(err){console.error('TTS:',err);let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur API key/proxy check karo.';setStatus('❌ '+msg,'error');return false;}finally{state.busy=false;setAddBusy(false);}}
- async function addVoice(){if(state.busy)return;const text=$('ttsText').value.trim(),same=!!state.blob&&state.lastText===text&&state.lastSpeaker===state.speaker&&Math.abs((state.lastPace??-99)-state.pace)<.001;if(!same){const ok=await generate(false);if(ok)revealCanvasAfterAdd('✅ Voice canvas/timeline me add ho gayi.');return;}setAddBusy(true);try{await attach(state.blob,state.duration||0);revealCanvasAfterAdd('✅ Voice timeline me add ho gayi — nayi API call nahi hui.');}catch(err){console.error('TTS add:',err);setStatus('❌ Voice add nahi hui: '+(err.message||err),'error');}finally{setAddBusy(false);}}
+ async function generate(previewAfter){if(state.busy)return false;const text=$('ttsText').value.trim();if(!text){setStatus('Pehle apna Hindi/Hinglish dialogue likho.','error');$('ttsText').focus();return false;}if(text.length>2500){setStatus('Dialogue 2,500 characters se chhota rakho.','error');return false;}const plan=autoPlan(text);if(plan&&plan.length>1)return generateStory(plan,previewAfter);if(plan&&plan.length===1)applyAutoSpeaker(plan[0]);if(!hasAuth()){$('ttsKeyBox').hidden=false;syncKey();$('ttsApiKey').focus();setStatus('Real voice ke liye Sarvam API key ya permanent proxy daalo — fake voice nahi banegi.','error');return false;}stopPreview(false);state.busy=true;setAddBusy(true,'⏳ Generating…');setStatus('Sarvam AI real voice bana raha hai…');try{const body={text:text,target_language_code:'hi-IN',model:'bulbul:v3',speaker:state.speaker,pace:Number(state.pace.toFixed(2)),speech_sample_rate:24000,output_audio_codec:'mp3'};const r=await ttsFetch(body);const raw=await r.text();if(!r.ok){let msg=raw.slice(0,180);try{const j=JSON.parse(raw);msg=j.error?.message||j.message||j.detail||msg;}catch(e){}throw new Error(`Sarvam ${r.status}: ${msg}`);}let j;try{j=JSON.parse(raw);}catch(e){throw new Error('Sarvam response samajh nahi aaya.');}const b64=j.audios&&j.audios[0];if(!b64)throw new Error('Sarvam response me audio nahi mila.');const blob=b64Blob(b64,'audio/mpeg');if(state.url)URL.revokeObjectURL(state.url);state.blob=blob;state.url=URL.createObjectURL(blob);const audio=$('ttsAudio');audio.src=state.url;$('ttsResult').hidden=false;const dur=await blobURLDuration(state.url);await attach(blob,dur);state.duration=dur;state.lastText=text;state.lastSpeaker=state.speaker;state.lastPace=state.pace;state.lastStoryKey='';if(previewAfter!==false)playResult(`✅ Real Sarvam MP3 (${dur?dur.toFixed(1)+'s':'ready'}) — ${state.label} ki voice timeline me add ho gayi.`);else setStatus(`✅ Real Sarvam MP3 (${dur?dur.toFixed(1)+'s':'ready'}) — timeline me add ho gayi.`,'ok');return true;}catch(err){console.error('TTS:',err);let msg=err.message||String(err);if(/Failed to fetch|NetworkError/i.test(msg))msg='Network/CORS error — internet aur API key/proxy check karo.';setStatus('❌ '+msg,'error');return false;}finally{state.busy=false;setAddBusy(false);}}
+ async function addVoice(){if(state.busy)return;const text=$('ttsText').value.trim(),plan=autoPlan(text),storyKey=plan&&plan.length>1?autoPlanKey(plan):'',same=!!state.blob&&state.lastText===text&&(storyKey?state.lastStoryKey===storyKey:(!state.lastStoryKey&&state.lastSpeaker===state.speaker&&Math.abs((state.lastPace??-99)-state.pace)<.001));if(!same){const ok=await generate(false);if(ok)revealCanvasAfterAdd(storyKey?'✅ Auto story canvas/timeline me add ho gayi.':'✅ Voice canvas/timeline me add ho gayi.');return;}setAddBusy(true);try{await attach(state.blob,state.duration||0);revealCanvasAfterAdd(storyKey?'✅ Auto story timeline me add ho gayi — nayi API call nahi hui.':'✅ Voice timeline me add ho gayi — nayi API call nahi hui.');}catch(err){console.error('TTS add:',err);setStatus('❌ Voice add nahi hui: '+(err.message||err),'error');}finally{setAddBusy(false);}}
  document.addEventListener('click',function(e){const op=window.__evtEl(e).closest('[data-tts-open]');if(op){e.preventDefault();e.stopPropagation();open();return;}const cat=window.__evtEl(e).closest('[data-tts-cat]');if(cat){state.cat=cat.dataset.ttsCat;document.querySelectorAll('[data-tts-cat]').forEach(b=>{const on=b===cat;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});renderVoices();return;}const v=window.__evtEl(e).closest('[data-tts-speaker]');if(v){selectCard(v);if($('ttsText').value.trim())previewTyped();else{setStatus('Pehle dialogue likho — phir voice icon par tap karo.');$('ttsText').focus();}return;}if(window.__evtEl(e).closest('#ttsClose')){e.preventDefault();close(true);return;}if(window.__evtEl(e).closest('#ttsScrim')){e.preventDefault();close(true);return;}if(window.__evtEl(e).closest('#ttsKeyToggle')){e.preventDefault();const k=$('ttsKeyBox');k.hidden=!k.hidden;if(!k.hidden){syncKey();$('ttsApiKey').focus();}return;}if(window.__evtEl(e).closest('#ttsSaveKey')){e.preventDefault();saveKey();return;}if(window.__evtEl(e).closest('#ttsAddVoice')){e.preventDefault();addVoice();return;}if(window.__evtEl(e).closest('#ttsReplay')){e.preventDefault();toggleReplay();return;}if(window.__evtEl(e).closest('[data-panel]')&&sheet()&&!sheet().hidden)close(false);},true);
- document.addEventListener('input',function(e){if(e.target&&e.target.id==='ttsText'){try{localStorage.setItem('hilao.ttsDraft',e.target.value);}catch(err){}const c=$('ttsCount');if(c)c.textContent=e.target.value.length+' / 2500';}});
+ document.addEventListener('input',function(e){if(e.target&&e.target.id==='ttsText'){try{localStorage.setItem('hilao.ttsDraft',e.target.value);}catch(err){}const c=$('ttsCount');if(c)c.textContent=e.target.value.length+' / 2500';updateAutoHint();}});
+ document.addEventListener('change',function(e){if(e.target&&e.target.id==='ttsAutoVoice'){state.autoVoice=!!e.target.checked;try{localStorage.setItem('hilao.ttsAutoVoice',state.autoVoice?'1':'0');}catch(err){}updateAutoHint();}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sheet()&&!sheet().hidden)close(true);if(e.key==='Enter'&&e.target&&e.target.id==='ttsApiKey'){e.preventDefault();saveKey();}});
  document.addEventListener('play',function(e){if(e.target&&e.target.id==='ttsAudio'){const b=$('ttsReplay');if(b){b.textContent='❚❚ Pause';b.classList.add('playing');}}},true);
  document.addEventListener('pause',function(e){if(e.target&&e.target.id==='ttsAudio'){const b=$('ttsReplay');if(b){b.textContent='▶ Play';b.classList.remove('playing');}}},true);
  document.addEventListener('ended',function(e){if(e.target&&e.target.id==='ttsAudio'){const b=$('ttsReplay');if(b){b.textContent='↻ Replay';b.classList.remove('playing');}}},true);
  try{const d=localStorage.getItem('hilao.ttsDraft');if(d)$('ttsText').value=d;}catch(e){}
- syncKey();renderVoices();
+ syncKey();renderVoices();syncAuto();
  window.SM_TTS={open:open,close:function(){close(false);},getVoice:function(){return{speaker:state.speaker,label:state.label,pace:state.pace};},generate:generate,addVoice:addVoice,preview:previewVoice,previewTyped:previewTyped,setKey:function(v){$('ttsApiKey').value=v;saveKey();},_render:renderVoices};
 })();
 </script>
