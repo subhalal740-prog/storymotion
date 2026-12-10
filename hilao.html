@@ -1364,6 +1364,20 @@ h1{ font-size:20px !important; letter-spacing:-.4px !important; }
 }
 .ad-edit-pill svg{ width:12px; height:12px; color:#e5e7eb; }
 .ad-edit-pill:hover{ background:rgba(78,81,90,.92); }
+.ad-face-pill{
+  position:absolute;left:8px;bottom:8px;z-index:4;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 9px;border-radius:999px;
+  background:rgba(22,101,52,.88);border:1px solid rgba(74,222,128,.68);
+  box-shadow:0 3px 12px rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#f0fdf4;font:700 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+  cursor:pointer;transition:.13s;
+}
+.ad-face-pill:hover{background:rgba(21,128,61,.96);transform:translateY(-1px);}
+.ad-face-pill:disabled{opacity:.72;cursor:wait;}
+.ad-face-pill .ad-face-dot{width:7px;height:7px;border-radius:50%;background:#86efac;box-shadow:0 0 0 2px rgba(134,239,172,.2);flex:none;}
+.ad-face-pill b{font-size:9.5px;letter-spacing:.4px;color:#bbf7d0;}
+@keyframes fcSpin{to{transform:rotate(360deg)}}
 .ad-star-btn{
   position:absolute; top:43px; right:9px; z-index:4;
   width:32px; height:32px; border-radius:50%;
@@ -2356,8 +2370,52 @@ function normalizeSprite(c){
 }
 async function addCharacter(meta,src,custom=false){const img=await loadImage(src),raw=scaled(img);let canvas=meta&&meta.preKeyed?raw:removeWhite(raw);if(custom)canvas=normalizeSprite(canvas);const a={...meta,src:(custom||!(meta&&meta.preKeyed))?canvas.toDataURL('image/png'):src,canvas,thumb:(meta&&meta.preKeyed)?src:canvas.toDataURL('image/png'),custom};assets.chars.set(a.id,a);return a;}
 async function addBackground(meta,src,custom=false){const img=await loadImage(src),canvas=scaled(img,1920);const a={...meta,src,canvas,custom};assets.backgrounds.set(a.id,a);return a;}
-async function loadWalkFrames(srcs){const out=[];for(const sw of srcs||[]){try{const img=await loadImage(sw);const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext('2d').drawImage(img,0,0);out.push(cv);}catch(e){}}return out;}
-async function initAssets(){for(const c of DEFAULT_CHARS){const a=await addCharacter(c,SOURCES[c.id]);const wsrc=(typeof WALKS!=='undefined')&&WALKS[c.id];if(a&&wsrc&&wsrc.length){a.walk=await loadWalkFrames(wsrc);}const wmap=(typeof WALKS_BY_VIEW!=='undefined')&&WALKS_BY_VIEW[c.id];if(a&&wmap){a.walksByView={};for(const [wk,wl] of Object.entries(wmap)){a.walksByView[wk]=await loadWalkFrames(wl);}if(a.walk&&a.walk.length&&!a.walksByView['34front'])a.walksByView['34front']=a.walk;}const vmap=(typeof CHAR_VIEWS!=='undefined')&&CHAR_VIEWS[c.id];if(a&&vmap){a.views={};a.viewSrcs=vmap;for(const [vk,vs] of Object.entries(vmap)){try{const vi=await loadImage(vs);const vc=document.createElement('canvas');vc.width=vi.naturalWidth;vc.height=vi.naturalHeight;vc.getContext('2d').drawImage(vi,0,0);a.views[vk]=vc;}catch(e){}}}const amap=(typeof CHAR_ACTIONS!=='undefined')&&CHAR_ACTIONS[c.id];if(a&&amap){a.actionFrames={};for(const [ak,al] of Object.entries(amap)){a.actionFrames[ak]=await loadWalkFrames(al);}}}await addBackground({id:'village',name:'Gaon ka aangan'},SOURCES.village);}
+async function loadWalkFrames(srcs){
+  const list=Array.from(srcs||[]),out=new Array(list.length);let next=0;
+  async function worker(){
+    while(true){const i=next++;if(i>=list.length)return;const sw=list[i];
+      try{const img=await loadImage(sw);const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;cv.getContext('2d').drawImage(img,0,0);out[i]=cv;}catch(e){}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(4,list.length)},worker));
+  return out.filter(Boolean);
+}
+async function loadCharacterMotion(a,c){
+  const wsrc=(typeof WALKS!=='undefined')&&WALKS[c.id];
+  if(wsrc&&wsrc.length)a.walk=await loadWalkFrames(wsrc);
+  const wmap=(typeof WALKS_BY_VIEW!=='undefined')&&WALKS_BY_VIEW[c.id];
+  if(wmap){
+    a.walksByView={};
+    await Promise.all(Object.entries(wmap).map(async([wk,wl])=>{a.walksByView[wk]=await loadWalkFrames(wl);}));
+    if(a.walk&&a.walk.length&&!a.walksByView['34front'])a.walksByView['34front']=a.walk;
+  }
+  const amap=(typeof CHAR_ACTIONS!=='undefined')&&CHAR_ACTIONS[c.id];
+  if(amap){
+    a.actionFrames={};
+    await Promise.all(Object.entries(amap).map(async([ak,al])=>{a.actionFrames[ak]=await loadWalkFrames(al);}));
+  }
+  return a;
+}
+async function initAssets(){
+  window.__smMotionJobs=[];
+  for(const c of DEFAULT_CHARS){
+    const a=await addCharacter(c,SOURCES[c.id]);
+    const vmap=(typeof CHAR_VIEWS!=='undefined')&&CHAR_VIEWS[c.id];
+    if(a&&vmap){
+      a.views={};a.viewSrcs=vmap;
+      await Promise.all(Object.entries(vmap).map(async([vk,vs])=>{try{const vi=await loadImage(vs);const vc=document.createElement('canvas');vc.width=vi.naturalWidth;vc.height=vi.naturalHeight;vc.getContext('2d').drawImage(vi,0,0);a.views[vk]=vc;}catch(e){}}));
+      if(a&&a.walk&&a.walk.length&&!a.walksByView['34front'])a.walksByView['34front']=a.walk;
+    }
+    if(a)window.__smMotionJobs.push(()=>loadCharacterMotion(a,c));
+  }
+  await addBackground({id:'village',name:'Gaon ka aangan'},SOURCES.village);
+}
+window.__smStartMotion=function(){
+  if(window.__smMotionReady)return window.__smMotionReady;
+  const jobs=window.__smMotionJobs||[];
+  window.__smMotionReady=(async()=>{for(const job of jobs){try{await job();}catch(e){}}return true;})();
+  return window.__smMotionReady;
+};
 async function restoreCustom(){for(const c of project.customChars||[])await addCharacter(c,c.src,true);for(const b of project.customBackgrounds||[])await addBackground(b,b.src,true);}
 
 /* WebGL renderer: cover background + transparent warped character. */
@@ -2838,6 +2896,7 @@ function charactersPanel(){
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
           <span>Edit</span>
         </button>
+        ${(c.id==='village-kaka'||c.dadaEditable)?`<button type="button" class="ad-face-pill" data-face-change="${c.id}" aria-label="Face Change ON — ${esc(c.name)}" title="Sirf Face Change ON karein — poora head badlega"><span class="ad-face-dot"></span><span>Face Change</span><b>ON</b></button>`:''}
         <button type="button" class="ad-star-btn favorite ${pinned?'active':''}" data-favorite="${c.id}" aria-label="Pin ${esc(c.name)}">
           <svg viewBox="0 0 24 24" fill="${pinned?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </button>
@@ -2867,6 +2926,16 @@ function charactersPanel(){
     <div class="ad-divider"></div>
     <div class="ad-grid">${all.map(renderCard).join('')||`<div class="ad-empty">Is category mein koi character nahi hai.<button type="button" class="ad-chip" id="adShowAll">Show All</button></div>`}</div>
   </div>`;
+}
+function drawRealCharacterWalk(ctx,W,H,frames,ph){
+  ctx.clearRect(0,0,W,H);
+  if(!frames||!frames.length)return;
+  const fr=frames[Math.floor((((ph%1)+1)%1)*frames.length)%frames.length];
+  if(!fr)return;
+  const iw=fr.naturalWidth||fr.width||1,ih=fr.naturalHeight||fr.height||1;
+  const sc=Math.min((W*.94)/iw,(H*.94)/ih),dw=iw*sc,dh=ih*sc;
+  ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(fr,(W-dw)/2,H-dh-H*.025,dw,dh);
 }
 function drawAutoDraftWhitePutla(ctx, W, H, ph, view, nowMs){
   ctx.clearRect(0, 0, W, H);
@@ -3096,6 +3165,7 @@ function putlaPanel(){
   const thumb=getCharViewSrc(c, activeV);
   const q=(putlaSearch||'').toLowerCase().trim();
   const showWalk=!q || 'walk walking chal chalna live putla animation'.includes(q);
+  const realWalk=(c.walksByView&&c.walksByView[activeV]&&c.walksByView[activeV].length)?c.walksByView[activeV]:((activeV==='front'&&c.walk&&c.walk.length)?c.walk:null);
   return `<div class="ad-chars-wrap ad-putla-wrap">
     <div class="ad-sel-banner">
       <button type="button" class="ad-sel-back" id="putlaBack" aria-label="Back to characters">
@@ -3117,9 +3187,9 @@ function putlaPanel(){
       }).join('')}
     </div>
     <div class="ad-putla-grid">
-      ${showWalk?`<button type="button" class="ad-putla-card" data-pick-action="walk" data-pick-view="${activeV}" data-char-pick="${c.id}" aria-label="Walk animation">
-        <canvas id="adWalkPutlaCv" class="ad-putla-cv" data-putla-angle="${activeV}"></canvas>
-        <span class="ad-putla-lbl">Walk</span>
+      ${showWalk?`<button type="button" class="ad-putla-card" data-pick-action="walk" data-pick-view="${activeV}" data-char-pick="${c.id}" aria-label="${realWalk?'Real character':'AutoDraft'} Walk animation" data-preview-kind="${realWalk?'real':'autodraft'}">
+        <canvas id="adWalkPutlaCv" class="ad-putla-cv" data-putla-angle="${activeV}" data-real-walk="${realWalk?'1':'0'}"></canvas>
+        <span class="ad-putla-lbl">Walk${realWalk?' · Real Rig':' · AutoDraft'}</span>
       </button>`:`<div class="ad-empty"><p>No matching animation.</p><button type="button" class="ad-chip" id="putlaShowAll">Show Walk</button></div>`}
     </div>
   </div>`;
@@ -3422,7 +3492,10 @@ function wirePanel(){
         const rh=Math.max(120,Math.round((pcv.clientHeight||178)*dpr));
         if(pcv.width!==rw||pcv.height!==rh){pcv.width=rw;pcv.height=rh;}
         const ph=window.__adPutlaForcePh!=null?window.__adPutlaForcePh:(((now-t0)%CYCLE_MS)/CYCLE_MS);
-        drawAutoDraftWhitePutla(pctx,rw,rh,ph,pAngle,now);
+        const rc=assets.chars.get(pendingChar);
+        const rf=pcv.dataset.realWalk==='1'&&rc?((rc.walksByView&&rc.walksByView[pAngle]&&rc.walksByView[pAngle].length)?rc.walksByView[pAngle]:((pAngle==='front'&&rc.walk&&rc.walk.length)?rc.walk:null)):null;
+        if(rf&&rf.length)drawRealCharacterWalk(pctx,rw,rh,rf,ph);
+        else drawAutoDraftWhitePutla(pctx,rw,rh,ph,pAngle,now);
         window.__adPutlaRAF=requestAnimationFrame(paint);
       };
       paint(t0);
@@ -3469,7 +3542,9 @@ function wirePanel(){
       ['back','Back',false],
       ['side','Side',false],
     ];
-    menu.innerHTML=views.map(([vk,lbl,live])=>`<button type="button" class="ad-edit-mi" data-ev="${vk}" role="menuitem"><span>${lbl}</span>${live?'<span class="ad-mi-dot" title="Live Rig"></span>':''}</button>`).join('');
+    menu.innerHTML=`<button type="button" class="ad-edit-mi" data-face-on="1" role="menuitem" style="background:rgba(22,163,74,.15);color:#bbf7d0;"><span>Face Change</span><span class="ad-mi-dot" style="background:#4ade80;width:8px;height:8px;" title="ON"></span></button>`+
+      `<div style="padding:6px 13px 7px;font-size:9.5px;line-height:1.35;color:#94a3b8;border-bottom:1px solid #232730;">Sirf Face Change ON karein — poora head badal kar wapas aayega.<br><span style="color:#64748b;">Manual edit:</span></div>`+
+      views.map(([vk,lbl,live])=>`<button type="button" class="ad-edit-mi" data-ev="${vk}" role="menuitem"><span>${lbl}</span>${live?'<span class="ad-mi-dot" title="Live Rig"></span>':''}</button>`).join('');
     document.body.appendChild(menu);
     const br=b.getBoundingClientRect();
     const mw=menu.offsetWidth||142, mh=menu.offsetHeight||215;
@@ -3484,8 +3559,31 @@ function wirePanel(){
       const vk=mi.dataset.ev;
       __closeEditMenu();
       try{ const snap=snapshot(); snap.__hilaoWizardProject=1; await dbPut({id:'autosave',date:Date.now(),project:snap}); }catch(_){}
-      location.href='char-edit.html?char=village-kaka&editId='+encodeURIComponent(cid)+'&view='+encodeURIComponent(vk)+'&return=hilao';
+      const editChar=(assets.chars.get(cid)||{}).charEditChar||'village-kaka';
+      location.href='char-edit.html?char='+encodeURIComponent(editChar)+'&editId='+encodeURIComponent(cid)+'&view='+encodeURIComponent(vk)+'&return=hilao';
     });
+    const faceMi=menu.querySelector('[data-face-on]');
+    if(faceMi) faceMi.onclick=async ev=>{ ev.stopPropagation(); __closeEditMenu(); await _smOneTapFaceChange(cid); };
+  });
+  // Studio one-tap: Face Change ON -> full head swap -> save -> return. No editor steps.
+  if(!window._smOneTapFaceChange){
+    window._smOneTapFaceChange=async function(cid){
+      if(window.__smFaceBusy) return;
+      window.__smFaceBusy=true;
+      try{ const snap=snapshot(); snap.__hilaoWizardProject=1; await dbPut({id:'autosave',date:Date.now(),project:snap}); }catch(_){}
+      const el=document.createElement('div');
+      el.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,.86);display:flex;align-items:center;justify-content:center;color:#f0fdf4;font:700 17px/1.4 system-ui,sans-serif;text-align:center;backdrop-filter:blur(4px);';
+      el.innerHTML='<div><div style="width:38px;height:38px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(148,163,184,.25);border-top-color:#4ade80;animation:fcSpin .8s linear infinite;"></div><div style="color:#86efac;">Face Change ON…</div><div style="font-size:12px;font-weight:500;color:#cbd5e1;margin-top:6px;">Poora head badal kar wapas la rahe hain</div></div>';
+      document.body.appendChild(el);
+      const editChar=(assets.chars.get(cid)||{}).charEditChar||((assets.chars.get(cid)||{}).wifeRig?'indian-wife':'village-kaka');
+      location.href='char-edit.html?char='+encodeURIComponent(editChar)+'&editId='+encodeURIComponent(cid||'village-kaka')+'&view=front&return=hilao&face=1&auto=1&nothumbs=1';
+    };
+  }
+  $$('[data-face-change]').forEach(b=>b.onclick=async e=>{
+    e.stopPropagation();
+    const cid=b.dataset.faceChange;
+    b.disabled=true; b.querySelector('b').textContent='…';
+    await window._smOneTapFaceChange(cid);
   });
   $$('[data-angle]').forEach(b=>b.onclick=e=>{
     e.stopPropagation();
@@ -3673,10 +3771,16 @@ async function __smLoadSavedCharEdits(){
         rec.id=newId; rec.name=migrated.name;
       }
       {
-        const baseRig=assets.chars.get('village-kaka')||{};
-        const meta={id:rec.id,name:rec.name||'Custom Dada',category:'Desi',tags:['Desi','Village','Edited'],builtin:false,preKeyed:true,defaultView:'front',dadaEditable:true,
-          head:clone(baseRig.head||{x:.29,y:.023,w:.39,h:.241}),ring:clone(baseRig.ring||{x:.49,y:.262}),
-          eyes:clone(baseRig.eyes||{x:.324,y:.143,w:.176,h:.028}),mouth:clone(baseRig.mouth||{x:.339,y:.2,w:.112,h:.025})};
+        const isWife=rec.characterType==='indian-wife-real'||rec.wifeRig===true||rec.baseChar==='indian-wife';
+        const baseRig=assets.chars.get(isWife?'indian-wife':'village-kaka')||{};
+        const fallbackHead=isWife?{x:.30,y:.018,w:.40,h:.225}:{x:.29,y:.023,w:.39,h:.241};
+        const fallbackRing=isWife?{x:.50,y:.238}:{x:.49,y:.262};
+        const fallbackEyes=isWife?{x:.345,y:.116,w:.15,h:.024}:{x:.324,y:.143,w:.176,h:.028};
+        const fallbackMouth=isWife?{x:.39,y:.171,w:.10,h:.022}:{x:.339,y:.2,w:.112,h:.025};
+        const meta={id:rec.id,name:rec.name||(isWife?'Indian Wife':'Custom Dada'),category:'Desi',tags:isWife?['Desi','Female','Edited']:['Desi','Village','Edited'],builtin:false,preKeyed:true,defaultView:'front',dadaEditable:true,
+          charEditChar:isWife?'indian-wife':'village-kaka',characterType:isWife?'indian-wife-real':'dada-custom',wifeRig:isWife||undefined,baseChar:isWife?'indian-wife':'village-kaka',
+          head:clone(rec.head||baseRig.head||fallbackHead),ring:clone(rec.ring||baseRig.ring||fallbackRing),
+          eyes:clone(rec.eyes||baseRig.eyes||fallbackEyes),mouth:clone(rec.mouth||baseRig.mouth||fallbackMouth)};
         const a={...meta,src:_normUri,canvas:cv,thumb:_normUri,custom:true,views:{front:cv},viewSrcs:{front:_normUri},walksByView:wFrames.length?{front:wFrames}:{},walk:wFrames};
         assets.chars.set(a.id,a);
         cardViewChoice[a.id]='front';
@@ -3689,7 +3793,7 @@ async function boot(){try{await initAssets();await __smLoadSavedCharEdits();proj
 /* Order 56 (user ne chuna A): editor hamesha KHAALI khule. Purana autosave
    delete nahi hota — ek baar "Saved version" me copy hota hai (History me
    "Restore" se wapas), uske baad editor blank shuru hota hai. */
-if(auto?.project?.scenes?.length){if(!auto.__arch){try{await dbPut({id:uid(),date:Date.now(),project:clone(auto.project)});await dbPut({...auto,__arch:1});}catch(e){}}}}catch{}if(window.__hilaoWizardSkip){try{const saved=(await dbAll()).find(x=>x.id==='autosave');if(saved?.project?.__hilaoWizardProject){project=clone(saved.project);await restoreCustom();}}catch(e){console.error('Could not restore project after character selection',e);}}renderer=new Renderer(preview);wire();syncProjectFields();refresh();
+if(auto?.project?.scenes?.length){if(!auto.__arch){try{await dbPut({id:uid(),date:Date.now(),project:clone(auto.project)});await dbPut({...auto,__arch:1});}catch(e){}}}}catch{}if(window.__hilaoWizardSkip){try{const saved=(await dbAll()).find(x=>x.id==='autosave');if(saved?.project?.__hilaoWizardProject){project=clone(saved.project);await restoreCustom();}}catch(e){console.error('Could not restore project after character selection',e);}}renderer=new Renderer(preview);wire();syncProjectFields();refresh();setTimeout(()=>{try{window.__smStartMotion&&window.__smStartMotion();}catch(e){}},900);
 try{
   const __retRaw=localStorage.getItem('hilao.charEditReturn');
   const __wantPanel=/[?&]panel=characters\b/.test(location.search);
@@ -3955,7 +4059,7 @@ boot();
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('[data-edit-char],[data-favorite],[data-delete-char],[data-restore-char],[data-angle]')) return;
+    if (t.closest('[data-edit-char],[data-favorite],[data-delete-char],[data-restore-char],[data-angle],[data-face-change]')) return;
     var card = t.closest('.character-card');
     if (!card || card.classList.contains('ad-card')) return;
     openPicker(card);
