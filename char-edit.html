@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>StoryMotion · Character Edit Studio v2 (Change Clothes · Zero-Tear)</title>
+<title>Village Dada · Character Studio</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
   :root{
@@ -18,14 +18,35 @@
 
   .app{
     width:100%;height:100%;height:100dvh;
-    display:grid;grid-template-rows:44px 54px 1fr 276px;
+    display:grid;grid-template-rows:50px 44px 54px 1fr 276px;
     background:var(--bg);overflow:hidden;
   }
+  .app-header{
+    position:relative;display:flex;align-items:center;gap:9px;min-width:0;
+    padding:6px 11px;background:linear-gradient(115deg,#171c27 0%,#131822 58%,#182235 100%);
+    border-bottom:1px solid #2a3242;overflow:hidden;
+  }
+  .app-header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,#3b82f6 0%,#60a5fa 38%,#f59e0b 72%,transparent 100%);opacity:.85;}
+  .brand-mark{
+    width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
+    color:#eff6ff;background:linear-gradient(145deg,#2563eb,#1d4ed8);border:1px solid #60a5fa;
+    box-shadow:0 4px 14px rgba(37,99,235,.28);font-size:12px;font-weight:900;letter-spacing:-.4px;
+  }
+  .brand-copy{min-width:0;flex:1;line-height:1.08;}
+  .brand-kicker{font-size:7.7px;font-weight:800;letter-spacing:1.55px;color:#93c5fd;margin-bottom:3px;}
+  .brand-copy h1{font-size:14px;font-weight:850;letter-spacing:-.15px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .brand-sub{font-size:8.8px;color:#a9b6c9;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .live-edit{flex:0 0 auto;display:flex;align-items:center;gap:4px;border:1px solid rgba(74,222,128,.32);
+    background:rgba(34,197,94,.09);color:#86efac;border-radius:999px;padding:4px 7px;font-size:8px;font-weight:800;letter-spacing:.45px;}
+  .live-edit i{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 7px #4ade80;}
+  @media(max-width:350px){.brand-sub{display:none}.live-edit{padding:4px 6px}.app-header{gap:7px;padding-left:8px;padding-right:8px}}
   @media(min-width:900px){
-    .app{grid-template-columns:1fr 370px;grid-template-rows:46px 56px 1fr;}
-    .view-tabs,.action-bar{grid-column:1 / -1;}
-    .stage-wrap{grid-column:1;grid-row:3;}
-    .drawer{grid-column:2;grid-row:3;border-top:none!important;border-left:1px solid var(--line);}
+    .app{grid-template-columns:1fr 370px;grid-template-rows:54px 46px 56px 1fr;}
+    .app-header,.view-tabs,.action-bar{grid-column:1 / -1;}
+    .brand-copy h1{font-size:16px}.brand-sub{font-size:9.5px}
+    .stage-wrap{grid-column:1;grid-row:4;}
+    .drawer{grid-column:2;grid-row:4;border-top:none!important;border-left:1px solid var(--line);}
   }
 
   /* Row 1: 5-View Tab Bar (exact AutoDraft layout) */
@@ -240,7 +261,8 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
   .hidden{display:none!important;}
 
-  .app{grid-template-rows:44px 54px 1fr 292px;}
+  .app{grid-template-rows:50px 44px 54px minmax(160px,1fr) 276px;}
+  @media(min-width:900px){.app{grid-template-rows:54px 46px 56px 1fr;}}
   .clothes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px;}
   .clcard{
     background:#1a1e27;border:1.6px solid var(--line);border-radius:10px;padding:4px 3px 5px;
@@ -314,7 +336,17 @@
 </head>
 <body>
 <div class="app">
-  <!-- Row 1: 5-View Tab Bar -->
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">VD</div>
+    <div class="brand-copy">
+      <div class="brand-kicker">STORYMOTION · CHARACTER STUDIO</div>
+      <h1>Village Dada</h1>
+      <div class="brand-sub">Dress · Face · Hair · Pagdi · Expressions</div>
+    </div>
+    <div class="live-edit"><i></i>LIVE EDIT</div>
+  </header>
+
+  <!-- Row 2: 5-View Tab Bar -->
   <nav class="view-tabs" aria-label="Character Views">
     <button class="back-btn" id="btnViewPicker" title="Open 5-View Character Edit Picker">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -327,7 +359,7 @@
     <button class="vtab" data-view="back">Back</button>
   </nav>
 
-  <!-- Row 2: Quick Action Bar -->
+  <!-- Row 3: Quick Action Bar -->
   <header class="action-bar">
     <button class="abtn" id="actHead" title="Select & Adjust Head">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
@@ -409,8 +441,8 @@
   <!-- Bottom / Side AutoDraft Drawer -->
   <section class="drawer">
     <div class="dtabs">
-      <button class="dtab on" data-dtab="clothes">Change Clothes</button>
-      <button class="dtab" data-dtab="head">Change Head</button>
+      <button class="dtab on" data-dtab="clothes">Dress Change</button>
+      <button class="dtab" data-dtab="head">Face / Hair / Head</button>
       <button class="dtab" data-dtab="colors">Adjust Colors</button>
       <button class="dtab" data-dtab="assets">Assets</button>
       <button class="dtab" data-dtab="skin">Body Color</button>
@@ -419,10 +451,10 @@
     </div>
 
     <div class="dbody">
-      <!-- TAB 0: CHANGE CLOTHES (AutoDraft 4-Col Zero-Tear Grid!) -->
+      <!-- TAB 0: DRESS CHANGE (AutoDraft 4-Col Zero-Tear Grid!) -->
       <div id="pane_clothes">
         <div class="sec-row">
-          <span class="sec-title">Select Clothes</span>
+          <span class="sec-title">Dress Change</span>
           <div style="display:flex;align-items:center;gap:5px;">
             <span class="badge-zt">✓ Zero-Tear Rig</span>
             <label class="mini-btn blue" for="fileBody" style="cursor:pointer;">+ Upload PNG</label>
@@ -436,11 +468,35 @@
 
       <!-- TAB: CHANGE HEAD (Pagdi Swaps + Expression + Custom Head Upload) -->
       <div id="pane_head" class="hidden">
+        <div class="sec-row"><span class="sec-title" style="font-size:11px;">Face Change</span></div>
+        <div class="chips" id="faceStyleChips">
+          <button class="chip on" data-face="classic">Classic Face</button>
+          <button class="chip" data-face="round">Round Face</button>
+          <button class="chip" data-face="slim">Slim Face</button>
+          <button class="chip" data-face="long">Long Face</button>
+          <button class="chip" data-face="elder">Elder Dada</button>
+        </div>
+        <div class="sec-row"><span class="sec-title" style="font-size:11px;">Hair / Beard Change</span></div>
+        <div class="chips" id="hairStyleChips">
+          <button class="chip on" data-hair="original">Original</button>
+          <button class="chip" data-hair="black">Black</button>
+          <button class="chip" data-hair="brown">Brown</button>
+          <button class="chip" data-hair="silver">Silver</button>
+          <button class="chip" data-hair="white">White</button>
+        </div>
+        <div class="note-box" style="padding:5px 8px;font-size:9.3px;">Face aur hair alag badalte hain — pagdi/head aur dress safe rehte hain.</div>
         <div class="sec-row">
-          <span class="sec-title">Select Pagdi / Head Style</span>
+          <span class="sec-title">Pagdi / Head Change</span>
           <label class="mini-btn blue" for="fileHead" style="cursor:pointer;">+ Upload Head PNG</label>
         </div>
         <div class="head-grid" id="headGrid"></div>
+        <div class="sec-row"><span class="sec-title" style="font-size:11px;">Pagdi Decoration</span></div>
+        <div class="chips" id="pagdiDecorChips">
+          <button class="chip on" data-pdecor="none">✦ Plain</button>
+          <button class="chip" data-pdecor="kalgi">👑 Royal Kalgi</button>
+          <button class="chip" data-pdecor="morpankh">🦚 Mor Pankh</button>
+          <button class="chip" data-pdecor="brooch">💎 Pearl Brooch</button>
+        </div>
         <div class="sec-row"><span class="sec-title" style="font-size:11px;">Face Expression</span></div>
         <div class="chips" id="headExprChips">
           <button class="chip on" data-hexpr="open">😊 Open Eyes</button>
@@ -761,6 +817,7 @@ const ST = {
   showSkel:false, skelLabels:true, hideBox:false, flipChar:false,
   preview:false, previewAct:'walk', staticPose:'rest', expr:'open', stepped9:false,
   phase:0, time:0, camZoom:1.0, camX:0, camY:0,
+  headStyle:'sky', pagdiDecor:'none', faceStyle:'classic', hairStyle:'original',
   headTx:makeDefaultTx(), bodyTx:makeDefaultTx(),
   colors:{
     kurta:makeDefaultColor(), dhoti:makeDefaultColor(), gamcha:makeDefaultColor(),
@@ -815,7 +872,16 @@ function transformRgb(r, g, b, cfg, refLum) {
   }
   return [clamp(Math.round(nr),0,255), clamp(Math.round(ng),0,255), clamp(Math.round(nb),0,255)];
 }
-const isCfgDefault = cfg => !cfg.hex && cfg.hue === 0 && cfg.sat === 100 && cfg.bri === 100;
+function pagdiPatternOn(cfg, x, y) {
+  const p = cfg && cfg.pattern;
+  if (!p || p === 'none') return false;
+  if (p === 'bandhani') return ((x % 22) < 5 && (y % 22) < 5) || (((x + 11) % 22) < 5 && ((y + 11) % 22) < 5);
+  if (p === 'leheriya') return Math.sin((x + y) * 0.22) > 0.35;
+  if (p === 'mothra') return Math.floor((x + y * 0.25) / 18) % 3 === 0;
+  if (p === 'resham') return ((x + Math.floor(y * 0.35)) % 28) < 3;
+  return false;
+}
+const isCfgDefault = cfg => !cfg.hex && cfg.hue === 0 && cfg.sat === 100 && cfg.bri === 100 && !cfg.pattern;
 function applyMasterPixel(r, g, b, ms) {
   let nr = r, ng = g, nb = b;
   if (ms.hue !== 0 || ms.sat !== 100 || ms.bri !== 100) {
@@ -832,6 +898,71 @@ function applyMasterPixel(r, g, b, ms) {
 let ARM_SPLIT = null, LEG_SPLIT = null;
 const ANKLE_L_X = 60, ANKLE_L_Y = 102, ANKLE_R_X = 48, ANKLE_R_Y = 104;
 
+const HEAD_FX_CACHE = new Map();
+function buildStyledHead(src, key) {
+  const fs = ST.faceStyle || 'classic', hs = ST.hairStyle || 'original';
+  if (fs === 'classic' && hs === 'original') return src;
+  const cacheKey = key + '|' + fs + '|' + hs;
+  const cached = HEAD_FX_CACHE.get(cacheKey);
+  if (cached) return cached;
+  const w = src.width, h = src.height;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d', { willReadFrequently:true });
+  cx.drawImage(src, 0, 0);
+  const srcImg = cx.getImageData(0, 0, w, h), sd = srcImg.data;
+  const out = cx.createImageData(w, h), od = out.data;
+  const xScale = fs === 'round' ? 1.10 : fs === 'slim' ? 0.90 : 1.0;
+  const yScale = fs === 'long' ? 1.08 : 1.0;
+  const shaped = xScale !== 1 || yScale !== 1;
+  const targets = { black:[28,24,22], brown:[86,52,30], silver:[178,180,184], white:[232,232,226] };
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const di = (y*w+x)*4;
+      let sx = x, sy = y;
+      if (shaped && y > 96) {
+        const blend = Math.min(1, (y-96)/20);
+        sx = x + (94 + (x-94)/xScale - x) * blend;
+        sy = y + (96 + (y-96)/yScale - y) * blend;
+      }
+      const ix = Math.max(0, Math.min(w-1, Math.round(sx)));
+      const iy = Math.max(0, Math.min(h-1, Math.round(sy)));
+      const si = (iy*w+ix)*4;
+      let r=sd[si], g=sd[si+1], b=sd[si+2]; const a=sd[si+3];
+      if (hs !== 'original' && a > 30 && targets[hs]) {
+        const lum = 0.299*r + 0.587*g + 0.114*b;
+        const sideHair = y > 104 && y < 195 && (x < 60 || x > 128);
+        const beard = y > 176;
+        if (lum < 128 && r > b + 6 && (sideHair || beard)) {
+          const t = targets[hs], ratio = Math.max(0.42, Math.min(1.08, lum/105));
+          r=t[0]*ratio; g=t[1]*ratio; b=t[2]*ratio;
+        }
+      }
+      od[di]=r; od[di+1]=g; od[di+2]=b; od[di+3]=a;
+    }
+  }
+  cx.putImageData(out, 0, 0);
+  if (fs === 'elder') {
+    cx.strokeStyle = 'rgba(86,45,27,0.48)'; cx.lineWidth = 1.35; cx.lineCap = 'round';
+    cx.beginPath();
+    cx.moveTo(58,126); cx.quadraticCurveTo(94,117,130,126);
+    cx.moveTo(63,133); cx.quadraticCurveTo(94,126,125,133);
+    cx.moveTo(51,157); cx.lineTo(61,154); cx.moveTo(127,154); cx.lineTo(137,157);
+    cx.moveTo(72,218); cx.quadraticCurveTo(94,226,116,218);
+    cx.stroke();
+  }
+  HEAD_FX_CACHE.set(cacheKey, cv);
+  return cv;
+}
+function syncMakeoverChips() {
+  document.querySelectorAll('#faceStyleChips [data-face]').forEach(ch => ch.classList.toggle('on', ch.dataset.face === (ST.faceStyle || 'classic')));
+  document.querySelectorAll('#hairStyleChips [data-hair]').forEach(ch => ch.classList.toggle('on', ch.dataset.hair === (ST.hairStyle || 'original')));
+}
+document.querySelectorAll('#faceStyleChips [data-face]').forEach(ch => ch.onclick = () => {
+  ST.faceStyle = ch.dataset.face; syncMakeoverChips(); rebuildRecoloredSprites(); render(); toast('Face: ' + ch.textContent.trim());
+});
+document.querySelectorAll('#hairStyleChips [data-hair]').forEach(ch => ch.onclick = () => {
+  ST.hairStyle = ch.dataset.hair; syncMakeoverChips(); rebuildRecoloredSprites(); render(); toast('Hair & beard: ' + ch.textContent.trim());
+});
 function rebuildRecoloredSprites() {
   if (!READY) return;
   const C = ST.colors, ms = C.master;
@@ -854,11 +985,14 @@ function rebuildRecoloredSprites() {
 
   const doK = !isCfgDefault(C.kurta), doD = !isCfgDefault(C.dhoti),
         doG = !isCfgDefault(C.gamcha), doT = !isCfgDefault(C.turban), doS = !isCfgDefault(C.skin);
+  const turbanAccent = C.turban.pattern && C.turban.accent ? { ...C.turban, hex:C.turban.accent, pattern:null } : null;
+  const headFX = (ST.faceStyle && ST.faceStyle !== 'classic') || (ST.hairStyle && ST.hairStyle !== 'original');
 
   for (const key of Object.keys(P)) {
-    const src = ORIG_IMGS[key]; if (!src) continue;
+    const orig = ORIG_IMGS[key]; if (!orig) continue;
+    const src = key.startsWith('head_') ? buildStyledHead(orig, key) : orig;
     const needs = anyMaster
-      || (key.startsWith('head_') && (doT || doS))
+      || (key.startsWith('head_') && (doT || doS || headFX))
       || ((key === 'torso' || key === 'torso_clean') && (doK || doG))
       || (key === 'gamcha_only' && doG)
       || ((key === 'arm_L_up' || key === 'arm_R_up') && (doK || doS))
@@ -868,7 +1002,7 @@ function rebuildRecoloredSprites() {
 
     const w = src.width, h = src.height;
     let cv = LIT_IMGS[key];
-    if (!cv || cv === src || cv.width !== w || cv.height !== h) { cv = document.createElement('canvas'); cv.width = w; cv.height = h; }
+    if (!cv || cv === src || cv.width !== w || cv.height !== h || typeof cv.getContext !== 'function') { cv = document.createElement('canvas'); cv.width = w; cv.height = h; }
     const cx = cv.getContext('2d', { willReadFrequently: true });
     cx.clearRect(0, 0, w, h); cx.drawImage(src, 0, 0);
     const id = cx.getImageData(0, 0, w, h), d = id.data;
@@ -883,7 +1017,8 @@ function rebuildRecoloredSprites() {
         if (key.startsWith('head_')) {
           const inTurban = (y < 106) || (x < 40 && y < 152) || (x > 148 && y < 152);
           if (doT && inTurban && b >= r - 12 && lum > 96) {
-            [r, g, b] = transformRgb(r, g, b, C.turban, 206);
+            const tcfg = turbanAccent && pagdiPatternOn(C.turban, x, y) ? turbanAccent : C.turban;
+            [r, g, b] = transformRgb(r, g, b, tcfg, 206);
           } else if (doS && lum > 88 && r > g + 12 && g > b + 5) {
             const isTilak = (y > 102 && y < 138 && x > 84 && x < 104 && (r - g) > 74 && g < 102);
             const isSclera = (r > 212 && g > 195 && b > 184 && (r - b) < 40);
@@ -2113,6 +2248,38 @@ function generateOutfitThumbs() {
   renderClothesGrid();
 }
 
+function drawPagdiDecoration(c) {
+  const d = ST.pagdiDecor;
+  if (!d || d === 'none') return;
+  c.save();
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  if (d === 'kalgi') {
+    c.strokeStyle = '#d6a437'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(27, -121); c.quadraticCurveTo(48, -166, 46, -218); c.stroke();
+    c.fillStyle = '#f7e7b2'; c.strokeStyle = '#b8862c'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(46, -218); c.bezierCurveTo(68, -242, 76, -206, 50, -183);
+    c.bezierCurveTo(64, -213, 52, -235, 46, -218); c.fill(); c.stroke();
+    c.fillStyle = '#c92d42'; c.beginPath(); c.arc(27, -120, 8, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#ffd77a'; c.beginPath(); c.arc(25, -122, 3, 0, Math.PI * 2); c.fill();
+  } else if (d === 'morpankh') {
+    c.strokeStyle = '#167f72'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(28, -119); c.quadraticCurveTo(48, -173, 59, -235); c.stroke();
+    c.fillStyle = '#18a889';
+    c.beginPath(); c.moveTo(59, -235); c.bezierCurveTo(35, -224, 41, -181, 54, -153);
+    c.bezierCurveTo(70, -183, 82, -218, 59, -235); c.fill();
+    c.fillStyle = '#123f73'; c.beginPath(); c.ellipse(59, -219, 11, 16, -0.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#e7b93f'; c.beginPath(); c.ellipse(59, -219, 6, 10, -0.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#17233d'; c.beginPath(); c.ellipse(59, -219, 3, 6, -0.2, 0, Math.PI * 2); c.fill();
+  } else if (d === 'brooch') {
+    c.fillStyle = '#d8a938'; c.beginPath(); c.arc(30, -120, 13, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fff4d6';
+    for (const [dx,dy] of [[0,-7],[7,-2],[4,7],[-4,7],[-7,-2]]) {
+      c.beginPath(); c.arc(30 + dx, -120 + dy, 5.2, 0, Math.PI * 2); c.fill();
+    }
+    c.fillStyle = '#c83248'; c.beginPath(); c.arc(30, -120, 4.5, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
 function drawFrontCharacter(c, pose, opts = {}) {
   const btx = ST.bodyTx, htx = ST.headTx;
   const waistX = P.torso.wx, waistY = P.torso.wy;
@@ -2200,6 +2367,7 @@ function drawFrontCharacter(c, pose, opts = {}) {
     } else {
       const pmH = P[pose.headKey], imH = LIT_IMGS[pose.headKey];
       c.drawImage(imH, -pmH.px, -pmH.py);
+      drawPagdiDecoration(c);
       if (EXTRAS_ASSETS.glasses) {
         // Round gold/dark wireframe chashma centered over Dada's eyes (local y=141 -> -67, x=76 & 118 -> -21 & +21)
         c.strokeStyle = '#29211c'; c.fillStyle = 'rgba(224,242,254,0.18)'; c.lineWidth = 2.6;
@@ -2908,31 +3076,48 @@ function renderClothesGridActive() {
   document.querySelectorAll('#clothesGrid .clcard').forEach(b => b.classList.toggle('on', b.dataset.oid===CUR_OUTFIT));
 }
 const HEAD_STYLES = [
-  { name:'Sky Pagdi',   hex:null,      disp:'#b6d5e4' },
-  { name:'White Pagdi', hex:'#f4f5f7', disp:'#f4f5f7' },
-  { name:'Cream Pagdi', hex:'#f2e6cc', disp:'#f2e6cc' },
-  { name:'Saffron',     hex:'#ea7d24', disp:'#ea7d24' },
-  { name:'Rajasthani',  hex:'#c93636', disp:'#c93636' },
-  { name:'Marigold',    hex:'#eab308', disp:'#eab308' },
-  { name:'Rani Pink',   hex:'#db4c7f', disp:'#db4c7f' },
-  { name:'Village Grn', hex:'#3c8d5a', disp:'#3c8d5a' },
+  { id:'sky',       name:'Sky Pagdi',     hex:null,      disp:'#b6d5e4' },
+  { id:'white',     name:'White Pagdi',   hex:'#f4f5f7', disp:'#f4f5f7' },
+  { id:'cream',     name:'Cream Pagdi',   hex:'#f2e6cc', disp:'#f2e6cc' },
+  { id:'saffron',   name:'Saffron',       hex:'#ea7d24', disp:'#ea7d24' },
+  { id:'rajasthani',name:'Rajasthani',    hex:'#c93636', disp:'#c93636' },
+  { id:'marigold',  name:'Marigold',      hex:'#eab308', disp:'#eab308' },
+  { id:'rani',      name:'Rani Pink',     hex:'#db4c7f', disp:'#db4c7f' },
+  { id:'village',   name:'Village Grn',   hex:'#3c8d5a', disp:'#3c8d5a' },
+  { id:'royal',     name:'Royal Blue',    hex:'#2856a5', disp:'#2856a5' },
+  { id:'maroon',    name:'Maroon',        hex:'#7f263a', disp:'#7f263a' },
+  { id:'peacock',   name:'Peacock',       hex:'#0f766e', disp:'#0f766e' },
+  { id:'mehendi',   name:'Mehendi',       hex:'#587c32', disp:'#587c32' },
+  { id:'bandhani',  name:'Bandhani',      hex:'#c93636', accent:'#ffd166', pattern:'bandhani', disp:'repeating-radial-gradient(circle at 30% 30%,#ffd166 0 2px,#c93636 3px 8px)' },
+  { id:'leheriya',  name:'Leheriya',      hex:'#0f766e', accent:'#ffd166', pattern:'leheriya', disp:'repeating-linear-gradient(135deg,#0f766e 0 7px,#ffd166 8px 10px)' },
+  { id:'mothra',    name:'Mothra',        hex:'#2f5aa8', accent:'#f4d35e', pattern:'mothra',   disp:'repeating-linear-gradient(90deg,#2f5aa8 0 7px,#f4d35e 8px 11px,#c93636 12px 15px)' },
+  { id:'resham',    name:'Resham',        hex:'#7c3f8c', accent:'#ffd166', pattern:'resham',   disp:'repeating-linear-gradient(135deg,#7c3f8c 0 8px,#ffd166 9px 11px)' },
 ];
 function renderHeadGrid() {
   const g = document.getElementById('headGrid'); if (!g) return;
   g.innerHTML = '';
   for (const hs of HEAD_STYLES) {
     const b = document.createElement('button');
-    b.className = 'hcard' + (ST.colors.turban.hex===hs.hex?' on':'');
+    b.className = 'hcard' + (ST.headStyle===hs.id?' on':'');
+    b.dataset.headStyle = hs.id;
     b.innerHTML = `<span class="hdot" style="background:${hs.disp}"></span><span>${hs.name}</span>`;
     b.onclick = () => {
       CUSTOM_HEAD_IMG = null;
-      ST.colors.turban = { hex:hs.hex, hue:0, sat:100, bri:100 };
+      ST.headStyle = hs.id;
+      ST.colors.turban = { hex:hs.hex, hue:0, sat:100, bri:100, pattern:hs.pattern||null, accent:hs.accent||null };
       renderHeadGrid(); renderPartSwatches(); syncColorSliders(); rebuildRecoloredSprites(); render();
       toast('Head: ' + hs.name);
     };
     g.appendChild(b);
   }
 }
+function syncPagdiDecorChips() {
+  document.querySelectorAll('#pagdiDecorChips [data-pdecor]').forEach(ch => ch.classList.toggle('on', ch.dataset.pdecor === (ST.pagdiDecor || 'none')));
+}
+document.querySelectorAll('#pagdiDecorChips [data-pdecor]').forEach(ch => ch.onclick = () => {
+  ST.pagdiDecor = ch.dataset.pdecor;
+  syncPagdiDecorChips(); render(); toast('Pagdi decoration: ' + ch.textContent.trim());
+});
 document.querySelectorAll('#headExprChips .chip[data-hexpr]').forEach(ch => ch.onclick = () => {
   ST.expr = ch.dataset.hexpr;
   document.querySelectorAll('#headExprChips .chip[data-hexpr]').forEach(x => x.classList.toggle('on', x===ch));
@@ -2942,8 +3127,8 @@ document.querySelectorAll('#headExprChips .chip[data-hexpr]').forEach(ch => ch.o
 const _rha = document.getElementById('btnResetHeadAll');
 if (_rha) _rha.onclick = () => {
   CUSTOM_HEAD_IMG = null; ST.headTx = makeDefaultTx(); ST.expr = 'open';
-  ST.colors.turban = makeDefaultColor(); EXTRAS_ASSETS.glasses = false;
-  renderHeadGrid(); syncAssetChips(); syncTransformUI(); rebuildRecoloredSprites(); render(); toast('Default head restored');
+  ST.headStyle = 'sky'; ST.pagdiDecor = 'none'; ST.faceStyle = 'classic'; ST.hairStyle = 'original'; ST.colors.turban = makeDefaultColor(); EXTRAS_ASSETS.glasses = false;
+  renderHeadGrid(); syncPagdiDecorChips(); syncMakeoverChips(); syncAssetChips(); syncTransformUI(); rebuildRecoloredSprites(); render(); toast('Default head restored');
 };
 function syncAssetChips() {
   document.querySelectorAll('#assetChips .chip[data-ass]').forEach(ch => ch.classList.toggle('on', !!EXTRAS_ASSETS[ch.dataset.ass]));
@@ -2959,7 +3144,7 @@ if (_bca) _bca.onclick = () => {
 };
 
 const STORE_KEY = 'sm_char_editor_v2_preset';
-const serializePreset = () => ({ ver:'sm-char-editor-v2', char:'village-dada', outfit:CUR_OUTFIT, extras:{...EXTRAS_ASSETS}, view:ST.view, flipChar:ST.flipChar, combo:ST.combo, headTx:ST.headTx, bodyTx:ST.bodyTx, colors:ST.colors });
+const serializePreset = () => ({ ver:'sm-char-editor-v2', char:'village-dada', outfit:CUR_OUTFIT, extras:{...EXTRAS_ASSETS}, view:ST.view, flipChar:ST.flipChar, combo:ST.combo, headStyle:ST.headStyle, pagdiDecor:ST.pagdiDecor, faceStyle:ST.faceStyle, hairStyle:ST.hairStyle, headTx:ST.headTx, bodyTx:ST.bodyTx, colors:ST.colors });
 function applyPreset(obj) {
   if (!obj || typeof obj !== 'object') return;
   if (obj.headTx) ST.headTx = { ...makeDefaultTx(), ...obj.headTx };
@@ -2972,7 +3157,11 @@ function applyPreset(obj) {
   if (typeof obj.outfit==='string' && OUTFITS.some(o=>o.id===obj.outfit)) CUR_OUTFIT=obj.outfit;
   if (obj.extras) Object.assign(EXTRAS_ASSETS, obj.extras);
   if (typeof obj.combo==='string') ST.combo=obj.combo;
-  renderClothesGridActive(); renderHeadGrid(); syncAssetChips(); renderCombos(); renderPartSwatches(); renderSkinGrid(); syncColorSliders(); syncSkinSliders(); syncTransformUI();
+  if (typeof obj.headStyle==='string') ST.headStyle=obj.headStyle;
+  if (typeof obj.pagdiDecor==='string') ST.pagdiDecor=obj.pagdiDecor;
+  if (typeof obj.faceStyle==='string') ST.faceStyle=obj.faceStyle;
+  if (typeof obj.hairStyle==='string') ST.hairStyle=obj.hairStyle;
+  renderClothesGridActive(); renderHeadGrid(); syncPagdiDecorChips(); syncMakeoverChips(); syncAssetChips(); renderCombos(); renderPartSwatches(); renderSkinGrid(); syncColorSliders(); syncSkinSliders(); syncTransformUI();
   rebuildRecoloredSprites(); render();
 }
 const dlUrl = (u, n) => { const a=document.createElement('a'); a.href=u; a.download=n; a.click(); };
@@ -3034,7 +3223,7 @@ window.addEventListener('resize', render);
   buildViewPickerModal(); renderCombos(); renderPartSwatches(); renderSkinGrid();
   syncColorSliders(); syncSkinSliders(); syncTransformUI();
   READY = true;
-  renderHeadGrid(); syncAssetChips();
+  renderHeadGrid(); syncPagdiDecorChips(); syncMakeoverChips(); syncAssetChips();
   generateOutfitThumbs();
   try { const sv = localStorage.getItem(STORE_KEY); if (sv) applyPreset(JSON.parse(sv)); } catch {}
   render(); requestAnimationFrame(tick);

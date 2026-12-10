@@ -1750,7 +1750,7 @@ try{ localStorage.removeItem('hilao.sel'); localStorage.removeItem('hilao.anim')
     <button type="button" class="tts-cat" data-tts-cat="all" role="tab" aria-selected="false">All voices</button>
   </div>
   <div class="tts-voice-scroll" id="ttsVoiceList" role="list" aria-label="Real Sarvam speaker voices" title="Voice par tap = aapka dialogue suno"></div>
-  <div class="tts-result" id="ttsResult" hidden><audio id="ttsAudio" controls preload="metadata" playsinline></audio><button type="button" class="tts-replay" id="ttsReplay">▶ Play</button></div>
+  <div class="tts-result" id="ttsResult" hidden style="display:none!important"><audio id="ttsAudio" preload="metadata" playsinline></audio></div>
   <footer class="tts-foot"><button type="button" class="tts-generate" id="ttsAddVoice" title="Real voice generate karke timeline me add karega">＋ Add Voice</button></footer>
   <div class="tts-status" id="ttsStatus" role="status"></div>
 </section>
@@ -3673,7 +3673,10 @@ async function __smLoadSavedCharEdits(){
         rec.id=newId; rec.name=migrated.name;
       }
       {
-        const meta={id:rec.id,name:rec.name||'Custom Dada',category:'Desi',tags:['Desi','Village','Edited'],builtin:false,preKeyed:true,defaultView:'front',dadaEditable:true};
+        const baseRig=assets.chars.get('village-kaka')||{};
+        const meta={id:rec.id,name:rec.name||'Custom Dada',category:'Desi',tags:['Desi','Village','Edited'],builtin:false,preKeyed:true,defaultView:'front',dadaEditable:true,
+          head:clone(baseRig.head||{x:.29,y:.023,w:.39,h:.241}),ring:clone(baseRig.ring||{x:.49,y:.262}),
+          eyes:clone(baseRig.eyes||{x:.324,y:.143,w:.176,h:.028}),mouth:clone(baseRig.mouth||{x:.339,y:.2,w:.112,h:.025})};
         const a={...meta,src:_normUri,canvas:cv,thumb:_normUri,custom:true,views:{front:cv},viewSrcs:{front:_normUri},walksByView:wFrames.length?{front:wFrames}:{},walk:wFrames};
         assets.chars.set(a.id,a);
         cardViewChoice[a.id]='front';
