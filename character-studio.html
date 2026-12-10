@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11151b">
+<title>StoryMotion · Master Character Studio</title>
+<style>
+:root{--bg:#0e1116;--panel:#171c23;--panel2:#1d232c;--line:#2b333f;--text:#eef3f8;--muted:#8e9aaa;--blue:#4b8df8;--green:#38b879;--red:#e25d67;--gold:#e7b85c}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:13px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{min-height:100dvh;display:flex;flex-direction:column}.topbar{height:62px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);background:#131820;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{width:35px;height:35px;border-radius:10px;background:linear-gradient(145deg,#5b96ff,#3665d9);display:grid;place-items:center;font-weight:900;letter-spacing:-1px;box-shadow:0 5px 20px #3665d944}
+.brand h1{font-size:15px;margin:0;white-space:nowrap}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px;margin-top:1px}.top-actions{margin-left:auto;display:flex;gap:7px;align-items:center}
+.btn{border:1px solid var(--line);background:#222934;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px}.btn:hover{background:#2a3341;border-color:#405069}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.primary:hover{background:#5b97fa}.btn.ghost{background:transparent}.btn.danger{color:#ff9ca4;border-color:#62363d;background:#302027}.btn.small{padding:5px 9px;min-height:29px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.live{display:flex;align-items:center;gap:6px;color:#74d9a5;font-size:10px;font-weight:800;letter-spacing:.8px;border:1px solid #285740;background:#152b22;border-radius:20px;padding:5px 9px}.live i{width:6px;height:6px;background:#48d892;border-radius:50%;box-shadow:0 0 9px #48d892}
+.viewbar{height:46px;display:flex;align-items:center;gap:5px;padding:0 14px;border-bottom:1px solid var(--line);background:#12171e;overflow-x:auto;scrollbar-width:none}.viewbar::-webkit-scrollbar{display:none}.vtab{border:0;background:transparent;color:#8794a5;padding:8px 12px;font-size:11px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}.vtab.on{color:#dbe8ff;border-bottom-color:var(--blue);font-weight:750}.vtab i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-right:5px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;flex:1;min-height:0}.stage-side{min-width:0;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 25%,#202938 0,#12171e 60%,#0e1218 100%)}
+.actionbar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid #252e39;overflow-x:auto;scrollbar-width:none}.actionbar::-webkit-scrollbar{display:none}.abtn{border:1px solid #303a48;background:#1a212b;border-radius:8px;padding:7px 10px;color:#9cabbc;font-size:10px;white-space:nowrap;cursor:pointer}.abtn.on{color:#dbe8ff;border-color:#4a72b7;background:#21324d}.abtn:hover{color:white}
+.stage-wrap{position:relative;flex:1;min-height:430px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 64px 14px}.stage-wrap:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#425069 1px,transparent 1px);background-size:22px 22px;opacity:.22;pointer-events:none}
+#stage{position:relative;width:min(100%,480px);height:min(100%,720px);object-fit:contain;touch-action:none;filter:drop-shadow(0 15px 20px #0005)}.stage-pill{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#101720df;border:1px solid #344157;border-radius:20px;padding:6px 12px;color:#aab7c8;font-size:10px;white-space:nowrap;backdrop-filter:blur(8px);pointer-events:none}.stage-pill b{color:#8db5ff}.float-tools{position:absolute;left:10px;top:56px;display:flex;flex-direction:column;gap:6px}.ftool{width:48px;min-height:44px;border:1px solid #334055;background:#17202cdd;border-radius:9px;color:#94a5b9;font-size:8px;cursor:pointer;display:grid;place-items:center;gap:2px;padding:4px}.ftool b{font-size:17px;line-height:15px;font-weight:400}.ftool.on{border-color:#5686d7;color:#bcd4ff;background:#21314b}.right-tools{position:absolute;right:10px;top:56px;display:flex;flex-direction:column;gap:7px}.rtool{border:1px solid #354258;background:#182231e8;border-radius:9px;padding:8px 9px;font-size:9px;color:#c0ccda;cursor:pointer;display:flex;align-items:center;gap:6px}.rtool.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:750}.rtool.on{border-color:#4f85e2;color:#bcd4ff}.skin-dot{width:12px;height:12px;border-radius:50%;background:#c98d64;border:1px solid #ffffff77}
+.preview-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:none;gap:4px;background:#111923ed;border:1px solid #36445a;padding:5px;border-radius:11px;backdrop-filter:blur(8px)}.preview-bar.show{display:flex}.pbtn{border:0;background:transparent;color:#8fa0b4;border-radius:7px;padding:6px 9px;font-size:9px;cursor:pointer}.pbtn.on{background:#2a3a52;color:#d7e6ff}
+.drawer{height:280px;border-top:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;flex-shrink:0}.dtabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0}.dtabs::-webkit-scrollbar{display:none}.dtab{border:0;background:transparent;color:#8190a2;padding:12px 11px 10px;font-size:10px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}.dtab.on{color:#dbe7f8;border-bottom-color:var(--blue);font-weight:700}.dbody{padding:13px 15px;overflow:auto;flex:1}.hidden{display:none!important}
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sec-title{font-size:11px;font-weight:750;color:#d5dfeb}.hint{font-size:9px;color:var(--muted)}.note{border:1px solid #303b4b;background:#1b2330;border-radius:8px;padding:8px 10px;color:#91a2b7;font-size:9px;line-height:1.6;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #344052;background:#202836;color:#a9b7c8;border-radius:7px;padding:6px 10px;font-size:10px;cursor:pointer}.chip.on{background:#294163;border-color:#5384cf;color:#e0ecff}.chip:hover{border-color:#587397}.chip.danger.on{background:#4d2930;border-color:#9c4c58;color:#ffc2c7}
+.base-grid{display:grid;grid-template-columns:repeat(6,minmax(80px,1fr));gap:8px}.base-card{border:1px solid #313c4c;background:#1d2531;border-radius:10px;padding:6px;cursor:pointer;text-align:center;color:#9fadc0;font-size:10px}.base-card.on{border-color:#5b8fda;background:#223650;color:#e0ecff}.base-card canvas{width:100%;height:94px;object-fit:contain;display:block}.base-card span{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}.field{display:flex;flex-direction:column;gap:5px}.field label,.sl-head{display:flex;align-items:center;justify-content:space-between;color:#a9b7c7;font-size:10px}.sl-head b{color:#dbe7f7;font-size:10px}.field input[type=range]{width:100%;accent-color:var(--blue)}.field select{width:100%;border:1px solid #354156;background:#202938;color:#dbe5f2;border-radius:7px;padding:8px}.color-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.color-input{width:34px;height:30px;padding:2px;border:1px solid #415069;background:#1c2532;border-radius:7px;cursor:pointer}.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid #ffffff20;cursor:pointer}.swatch.on{border-color:white;box-shadow:0 0 0 2px #4b8df8}.swatch.none{display:grid;place-items:center;background:#252e3a;color:#9eacbd;font-size:12px}
+.toggles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.toggle{border:1px solid #334055;background:#1d2633;border-radius:9px;padding:10px 6px;color:#96a7ba;font-size:10px;cursor:pointer;text-align:center}.toggle b{display:block;font-size:20px;font-weight:400;margin-bottom:3px}.toggle.on{border-color:#4d82ca;background:#243b59;color:#e0ecff}.toggle.on:after{content:"✓";float:right;color:#67d6a0;font-weight:900}
+.outfit-grid{display:grid;grid-template-columns:repeat(8,minmax(75px,1fr));gap:7px}.outfit-card{border:1px solid #333f51;background:#1d2633;border-radius:9px;padding:5px;color:#a4b2c3;font-size:9px;cursor:pointer;text-align:center}.outfit-card canvas{width:100%;height:90px;object-fit:contain}.outfit-card.on{border-color:#5b8fda;background:#233954;color:#e0ecff}.palette-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.palette{border:1px solid #364459;background:#202a38;border-radius:7px;padding:5px 8px;cursor:pointer;font-size:9px;color:#aebdce}.palette i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-2px}
+.layer-list{display:grid;gap:5px;margin-bottom:10px}.layer{display:flex;align-items:center;gap:7px;border:1px solid #303c4d;background:#1d2633;border-radius:8px;padding:6px 8px}.layer.on{border-color:#4f82c4;background:#22354e}.layer-name{flex:1;border:0;background:none;text-align:left;color:#b8c6d6;font-size:10px;cursor:pointer}.layer.on .layer-name{color:#e1edff}.layer-icon{width:28px;height:27px;border:1px solid #3a4658;background:#242f3e;border-radius:6px;color:#a9b9ca;cursor:pointer;font-size:11px}.layer-icon.off{opacity:.42}.transform-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.skel-joint{display:inline-flex;align-items:center;gap:4px;border:1px solid #354258;background:#1e2836;padding:4px 7px;border-radius:6px;font-size:9px;color:#a8b8ca}.skel-joint i{width:7px;height:7px;border-radius:50%;background:#65a1ff}
+.modal{position:fixed;inset:0;background:#070a0ed9;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(6px)}.modal.show{display:flex}.dialog{width:min(850px,100%);max-height:92dvh;overflow:auto;background:#161c25;border:1px solid #354156;border-radius:16px;box-shadow:0 30px 90px #0009}.dialog.small{width:min(430px,100%)}.dialog-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#161c25;z-index:2}.dialog-head h2{margin:0;font-size:16px}.dialog-head p{margin:2px 0 0;color:var(--muted);font-size:10px}.dialog-head .btn{margin-left:auto}.dialog-body{padding:18px}.save-name{width:100%;border:1px solid #3b4960;background:#101620;border-radius:10px;color:white;padding:12px 13px;font-size:14px;margin:7px 0 14px}.save-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save-actions .btn{height:43px}.save-progress{font-size:10px;color:#8db5f5;margin:10px 0;display:none}.save-progress.show{display:block}.more{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.more summary{cursor:pointer;color:#8e9db0;font-size:10px}.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.library-tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.library-tools input{flex:1;min-width:170px;border:1px solid #354258;background:#111720;color:#e5edf7;border-radius:8px;padding:9px 11px}.library-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.lib-card{border:1px solid #303c4d;background:#1c2430;border-radius:11px;overflow:hidden}.lib-art{height:160px;background:radial-gradient(circle,#2a3546,#141a23);display:flex;align-items:center;justify-content:center;position:relative}.lib-art img{width:100%;height:100%;object-fit:contain}.lib-new{position:absolute;inset:0;display:grid;place-items:center;color:#9eb3cd;font-size:35px}.lib-info{padding:8px 9px;border-top:1px solid #2b3645}.lib-info b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lib-info small{display:block;color:#7f8ea1;font-size:8px;margin-top:2px}.lib-actions{display:flex;gap:4px;margin-top:7px}.lib-actions .btn{flex:1;padding:4px;min-height:27px;font-size:9px}.section-label{font-size:10px;color:#8ea0b6;text-transform:uppercase;letter-spacing:1px;margin:16px 0 9px;font-weight:750}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#eef5ff;color:#142033;border-radius:9px;padding:10px 16px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:100;box-shadow:0 8px 30px #0007}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.drawer{height:300px}.stage-wrap{min-height:420px;height:52dvh}.base-grid{grid-template-columns:repeat(3,1fr)}.outfit-grid{grid-template-columns:repeat(4,1fr)}.toggles{grid-template-columns:repeat(3,1fr)}.library-grid{grid-template-columns:repeat(2,1fr)}.brand small{display:none}.topbar{padding:0 10px}.live{display:none}}
+@media(max-width:520px){.topbar{height:54px;gap:7px}.brand h1{font-size:12px}.logo{width:31px;height:31px}.top-actions{gap:4px}.top-actions .btn{padding:6px 8px;font-size:10px}.top-actions .btn.ghost{display:none}.stage-wrap{padding:8px 48px 12px;min-height:380px}.float-tools{left:5px}.right-tools{right:5px}.ftool{width:39px}.rtool{padding:7px;font-size:8px}.actionbar{padding:7px 8px}.drawer{height:320px}.control-grid{grid-template-columns:1fr}.transform-grid{grid-template-columns:1fr}.base-grid{grid-template-columns:repeat(3,1fr)}.base-card canvas{height:76px}.outfit-grid{grid-template-columns:repeat(4,1fr)}.toggles{grid-template-columns:repeat(2,1fr)}.library-grid{grid-template-columns:repeat(2,1fr)}.lib-art{height:130px}.dialog-body{padding:13px}.save-actions{grid-template-columns:1fr}.stage-pill{font-size:8px;max-width:55%;overflow:hidden;text-overflow:ellipsis}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">SM</div><div><h1>Master Character Studio</h1><small>STORYMOTION · ORIGINAL CHARACTER SYSTEM</small></div></div>
+  <div class="live"><i></i>LIVE EDIT</div>
+  <div class="top-actions"><button class="btn ghost" id="btnLibrary">My Characters</button><button class="btn ghost" id="btnBack">Studio</button><button class="btn primary" id="btnSave">Save</button></div>
+</header>
+<nav class="viewbar" id="viewBar" aria-label="Character views"></nav>
+<div class="workspace">
+  <section class="stage-side">
+    <div class="actionbar">
+      <button class="abtn on" data-action="head">Select Head</button><button class="abtn" data-action="torso">Select Clothes</button><button class="abtn" data-action="skeleton">Skeleton</button><button class="abtn" id="btnFlip">Flip</button><button class="abtn" data-tab-jump="dress">Adjust Colors</button><button class="abtn" id="btnRandom">Random Look</button>
+    </div>
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="stage" width="480" height="880" aria-label="Character preview"></canvas>
+      <div class="stage-pill" id="stagePill">FRONT · MASTER CHARACTER</div>
+      <div class="float-tools"><button class="ftool on" id="toolEdit"><b>✎</b>EDIT</button><button class="ftool" id="toolMove"><b>✋</b>MOVE</button><button class="ftool" id="toolZoomIn"><b>＋</b>ZOOM</button><button class="ftool" id="toolZoomOut"><b>－</b>ZOOM</button></div>
+      <div class="right-tools"><button class="rtool" id="btnSkin"><span class="skin-dot" id="skinDot"></span>Body color</button><button class="rtool" id="btnPreview">▶ Preview</button><button class="rtool primary" id="btnSave2">Save</button></div>
+      <div class="preview-bar" id="previewBar"><button class="pbtn on" data-preview="walk">Walk</button><button class="pbtn" data-preview="idle">Idle</button><button class="pbtn" data-preview="wave">Wave</button><button class="pbtn" data-preview="talk">Talk</button></div>
+    </main>
+    <section class="drawer">
+      <div class="dtabs" id="tabBar"></div>
+      <div class="dbody" id="panelBody"></div>
+    </section>
+  </section>
+</div>
+</div>
+
+<div class="modal" id="saveModal"><div class="dialog small"><div class="dialog-head"><div><h2>Save Character</h2><p>Library me save karke scene me use karein</p></div><button class="btn ghost small" data-close="saveModal">✕</button></div><div class="dialog-body">
+  <label class="sec-title" for="saveName">Character ka naam</label><input class="save-name" id="saveName" maxlength="32" placeholder="e.g. Sarpanch ji" autocomplete="off">
+  <div class="save-progress" id="saveProgress"></div>
+  <div class="save-actions"><button class="btn" id="saveNew">Save as new</button><button class="btn primary" id="saveUpdate">Update</button></div>
+  <details class="more"><summary>More options · PNG / JSON / Import</summary><div class="more-grid"><button class="btn small" id="exportPng">Download PNG</button><button class="btn small" id="exportJson">Download Preset</button><button class="btn small" id="importJson">Import Preset</button><button class="btn small" id="resetLook">Reset Look</button></div></div>
+  <input type="file" id="jsonFile" accept="application/json,.json" hidden>
+</div></div></div>
+
+<div class="modal" id="libraryModal"><div class="dialog"><div class="dialog-head"><div><h2>My Characters</h2><p>Edit, duplicate ya naya master character banayein</p></div><button class="btn primary small" id="newCharacter">＋ New</button><button class="btn ghost small" data-close="libraryModal">✕</button></div><div class="dialog-body">
+  <div class="library-tools"><input id="librarySearch" placeholder="Search characters"><button class="btn small" id="uploadFlat">Upload flat PNG</button></div>
+  <div class="section-label">Saved characters</div><div class="library-grid" id="savedGrid"></div>
+  <div class="section-label">Original starter bases</div><div class="library-grid" id="baseGrid"></div>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const W=480,H=880,GROUND=858;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TAU=Math.PI*2;
+const VIEWS=[['front','Front'],['34front','3/4 Front'],['side','Side'],['34back','3/4 Back'],['back','Back']];
+const TABS=[['base','Base'],['face','Face / Skin'],['hair','Hair / Headgear'],['dress','Dress'],['body','Body Shape'],['accessories','Accessories'],['layers','Layers'],['skeleton','Skeleton']];
+const BASES={
+ man:{name:'Adult Man',icon:'👨',height:1,width:1,head:1,shoulder:1,hip:.92,arm:1,leg:1,skin:'#c98d64',hair:'short',hairColor:'#202126',outfit:'kurta',primary:'#e7e0d2',secondary:'#57493c',accent:'#a85e38',beard:'none'},
+ woman:{name:'Adult Woman',icon:'👩',height:.96,width:.92,head:.96,shoulder:.88,hip:1,arm:.95,leg:.97,skin:'#d9a077',hair:'bun',hairColor:'#1b191b',outfit:'saree',primary:'#b83f5b',secondary:'#f0c35d',accent:'#74243f',beard:'none'},
+ boy:{name:'Boy',icon:'👦',height:.81,width:.84,head:1.06,shoulder:.82,hip:.82,arm:.87,leg:.82,skin:'#d6a078',hair:'sidePart',hairColor:'#242024',outfit:'shirt',primary:'#4b86c6',secondary:'#343d50',accent:'#e3b44f',beard:'none'},
+ girl:{name:'Girl',icon:'👧',height:.8,width:.82,head:1.07,shoulder:.8,hip:.83,arm:.85,leg:.81,skin:'#dda67e',hair:'ponytail',hairColor:'#242024',outfit:'gown',primary:'#8a64bd',secondary:'#e2b65e',accent:'#f0e2ee',beard:'none'},
+ elderMan:{name:'Elder Man',icon:'👴',height:.97,width:.98,head:1,shoulder:.96,hip:.94,arm:1,leg:.98,skin:'#bd835f',hair:'short',hairColor:'#b8b5b0',outfit:'dhoti',primary:'#e7ddc8',secondary:'#f1eee5',accent:'#8d6a47',beard:'full'},
+ elderWoman:{name:'Elder Woman',icon:'👵',height:.93,width:.94,head:.97,shoulder:.89,hip:1.02,arm:.94,leg:.94,skin:'#c88f6c',hair:'bun',hairColor:'#c4c0ba',outfit:'saree',primary:'#748b62',secondary:'#d0a44c',accent:'#4e5e40',beard:'none'}
+};
+const SKINS=['#f2c9a5','#e5b18a','#d9a077','#c98d64','#b87953','#9a603f','#75452f','#513123'];
+const HAIR_COLORS=['#17181b','#2b211d','#4a3022','#755037','#b4874f','#c4c0ba','#e3ded2','#753b2e'];
+const OUTFITS=[['kurta','Kurta Pyjama'],['dhoti','Dhoti Kurta'],['saree','Saree'],['salwar','Salwar Suit'],['shirt','Shirt Pants'],['gown','Long Dress'],['jacket','Jacket'],['sherwani','Sherwani']];
+const PALETTES=[
+ {name:'Classic',p:'#e7e0d2',s:'#57493c',a:'#a85e38'},
+ {name:'Royal',p:'#374f91',s:'#17243f',a:'#d7b45a'},
+ {name:'Festive',p:'#b83f5b',s:'#f0c35d',a:'#74243f'},
+ {name:'Forest',p:'#41644d',s:'#263c31',a:'#c39952'},
+ {name:'Sky',p:'#5b9bc2',s:'#304c61',a:'#e0b765'},
+ {name:'Sunset',p:'#c76a43',s:'#6d3840',a:'#efc16b'}
+];
+const LAYER_NAMES={head:'Head / Face',hair:'Hair / Headgear',torso:'Clothes / Torso',arms:'Arms / Hands',legs:'Legs / Feet'};
+function defaultLayers(){const o={};for(const k of Object.keys(LAYER_NAMES))o[k]={x:0,y:0,s:1,r:0,visible:true,locked:false};return o}
+function defaultRig(){const o={};for(const k of ['head','neck','shoulderL','shoulderR','elbowL','elbowR','wristL','wristR','hipL','hipR','kneeL','kneeR','ankleL','ankleR'])o[k]={x:0,y:0};return o}
+function makePreset(base='man'){
+ const b=BASES[base]||BASES.man;
+ return {version:1,type:'modular-master',base,name:b.name,skin:b.skin,
+  body:{height:1,width:1,head:1,arms:1,legs:1},
+  face:{shape:'oval',eyes:'round',nose:'small',expression:'smile',beard:b.beard,moustache:'none',brows:'soft'},
+  hair:{style:b.hair,color:b.hairColor},headgear:{style:'none',color:'#8e3f45'},
+  outfit:{style:b.outfit,primary:b.primary,secondary:b.secondary,accent:b.accent},
+  accessories:{glasses:false,earrings:false,necklace:false,watch:false,stick:false,bag:false,dupatta:false},
+  layers:defaultLayers(),rig:defaultRig(),flip:false};
+}
+function mergePreset(p){
+ const d=makePreset(p&&BASES[p.base]?p.base:'man');
+ if(!p||typeof p!=='object')return d;
+ const out={...d,...p,body:{...d.body,...(p.body||{})},face:{...d.face,...(p.face||{})},hair:{...d.hair,...(p.hair||{})},headgear:{...d.headgear,...(p.headgear||{})},outfit:{...d.outfit,...(p.outfit||{})},accessories:{...d.accessories,...(p.accessories||{})},rig:{...defaultRig(),...(p.rig||{})}};
+ out.layers=defaultLayers();for(const k of Object.keys(out.layers))out.layers[k]={...out.layers[k],...((p.layers&&p.layers[k])||{})};
+ return out;
+}
+function getPath(o,path){return path.split('.').reduce((a,k)=>a&&a[k],o)}
+function setPath(o,path,v){const ks=path.split('.');let a=o;for(let i=0;i<ks.length-1;i++)a=a[ks[i]];a[ks[ks.length-1]]=v}
+function shade(hex,amt=0){const n=parseInt(hex.slice(1),16);if(!Number.isFinite(n))return hex;const r=clamp((n>>16)+amt,0,255),g=clamp(((n>>8)&255)+amt,0,255),b=clamp((n&255)+amt,0,255);return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function line(c,pts,color,width){c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.stroke()}
+function ell(c,x,y,rx,ry,fill,stroke,lw=1){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,TAU);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function rr(c,x,y,w,h,r,fill,stroke,lw=1){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
+function layerTx(c,l,cx,cy){c.translate(cx+l.x,cy+l.y);c.rotate(l.r*Math.PI/180);c.scale(l.s,l.s);c.translate(-cx,-cy)}
+function joff(p,k){return p.rig&&p.rig[k]?p.rig[k]:{x:0,y:0}}
+function J(p,k,x,y){const o=joff(p,k);return[x+o.x,y+o.y]}
+function metrics(p){
+ const b=BASES[p.base]||BASES.man,bd=p.body,s=bd.height*b.height;
+ const leg=320*bd.legs*b.leg,torso=250*s,headH=150*bd.head*b.head;
+ const ankleY=GROUND-14,hipY=ankleY-leg,shoulderY=hipY-torso,neckY=shoulderY-16,headCY=neckY-headH*.52;
+ return {b,s,leg,torso,headH,ankleY,hipY,shoulderY,neckY,headCY,headW:112*bd.head*b.head,shoulderW:154*bd.width*b.shoulder,hipW:105*bd.width*b.hip,arm:238*bd.arms*b.arm,cx:W/2};
+}
+function skeletonPoints(p,opt={}){
+ const m=metrics(p),ph=opt.phase||0,walk=opt.action==='walk'?1:0,bob=opt.action==='idle'?Math.sin(ph*TAU)*2:walk?Math.abs(Math.cos(ph*TAU))*4:0;
+ const P={};P.head=J(p,'head',m.cx,m.headCY+bob);P.neck=J(p,'neck',m.cx,m.neckY+bob);
+ for(const side of [-1,1]){
+  const sk=side<0?'L':'R',sgn=side<0?0:Math.PI;
+  const hip=J(p,'hip'+sk,m.cx+side*m.hipW*.29,m.hipY+bob);
+  const a=walk?Math.sin(ph*TAU+sgn)*.52:0;
+  let knee=[hip[0]+Math.sin(a)*m.leg*.5,hip[1]+Math.cos(a)*m.leg*.5];
+  let ankle=[hip[0]+Math.sin(a*.92)*m.leg,hip[1]+Math.cos(a*.92)*m.leg];
+  const ko=joff(p,'knee'+sk),ao=joff(p,'ankle'+sk);knee=[knee[0]+ko.x,knee[1]+ko.y];ankle=[ankle[0]+ao.x,ankle[1]+ao.y];
+  P['hip'+sk]=hip;P['knee'+sk]=knee;P['ankle'+sk]=ankle;
+  const sh=J(p,'shoulder'+sk,m.cx+side*m.shoulderW*.48,m.shoulderY+bob);
+  let aa=walk?Math.sin(ph*TAU+sgn+Math.PI)*.42:0;
+  if(opt.action==='wave'&&side>0)aa=2.25+Math.sin(ph*TAU*3)*.24;
+  if(opt.action==='talk')aa=Math.sin(ph*TAU*2+sgn)*.2-.12;
+  const elbow=[sh[0]+Math.sin(aa)*m.arm*.45+side*7,sh[1]+Math.cos(aa)*m.arm*.45];
+  let wrist=[sh[0]+Math.sin(aa)*m.arm+side*12,sh[1]+Math.cos(aa)*m.arm];
+  const eo=joff(p,'elbow'+sk),wo=joff(p,'wrist'+sk);elbow[0]+=eo.x;elbow[1]+=eo.y;wrist[0]+=wo.x;wrist[1]+=wo.y;
+  P['shoulder'+sk]=sh;P['elbow'+sk]=elbow;P['wrist'+sk]=wrist;
+ }
+ return P;
+}
+function drawLimb(c,a,b,color,w1,w2){line(c,[a,b],color,w1);ell(c,b[0],b[1],w2/2,w2/2,color)}
+function drawHead(c,p,m,view,P,opt){
+ const skin=p.skin,ink='#292426',back=view==='back'||view==='34back',side=view==='side',three=view==='34front'||view==='34back';
+ const [hx,hy]=P.head,hw=m.headW*.5,hh=m.headH*.5,shape=p.face.shape;
+ ell(c,hx-hw*.88,hy+5,13,20,skin,shade(skin,-25),1.2);ell(c,hx+hw*.88,hy+5,13,20,skin,shade(skin,-25),1.2);
+ let rx=hw*(side?.82:1),ry=hh;
+ if(shape==='round'){rx=hw*.96;ry=hh*.91}if(shape==='long')ry=hh*1.12;
+ if(shape==='square')rr(c,hx-rx,hy-ry,rx*2,ry*2,24,skin,shade(skin,-28),1.5);else ell(c,hx,hy,rx,ry,skin,shade(skin,-28),1.5);
+ if(back){ell(c,hx+(view==='34back'?hw*.08:0),hy+5,hw*.62,hh*.72,shade(skin,-9));if(view==='34back'){ell(c,hx+hw*.82,hy+8,10,18,shade(skin,-12),shade(skin,-30),1);line(c,[[hx+hw*.75,hy-hh*.55],[hx+hw*.55,hy+hh*.5]],shade(p.hair.color,20),3)}else{line(c,[[hx,hy-hh*.55],[hx,hy+hh*.42]],shade(skin,-20),2)}return}
+ const dir=side?1:0,shift=three?hw*.13:0,ex=hx+shift,eyeY=hy-hh*.12,eyeGap=hw*.39;
+ const eyeStyle=p.face.eyes,brow=p.face.brows;
+ const eyes=side?[[hx+hw*.26,eyeY]]:[[ex-eyeGap,eyeY],[ex+eyeGap,eyeY]];
+ if(side){c.beginPath();c.moveTo(hx+rx-3,hy-10);c.lineTo(hx+rx+18,hy+7);c.lineTo(hx+rx-3,hy+16);c.fillStyle=skin;c.fill()}
+ for(let i=0;i<eyes.length;i++){
+  const [x,y]=eyes[i],small=three&&i===0?.78:1,ew=(eyeStyle==='sharp'?12:eyeStyle==='calm'?11:10)*small,eh=(eyeStyle==='calm'?4:eyeStyle==='round'?8:6)*small;
+  line(c,[[x-ew,y-eh-8],[x-ew*.1,y-eh-10-(brow==='strong'?2:0)],[x+ew,y-eh-7]],shade(p.hair.color,-5),brow==='strong'?4:2.5);
+  if(p.face.expression==='blink'||opt.blink){line(c,[[x-ew,y],[x+ew,y]],ink,2.4);continue}
+  ell(c,x,y,ew,eh,'#fff');ell(c,x+(side?2:0),y,ew*.48,eh*.72,'#282327');ell(c,x+2,y-2,1.7,1.7,'#fff');
+  if(p.base==='woman'||p.base==='girl'||p.base==='elderWoman')line(c,[[x-ew,y-eh],[x-ew-4,y-eh-3]],ink,1.4);
+ }
+ const ny=hy+hh*.17;
+ if(!side){const nw=p.face.nose==='broad'?7:p.face.nose==='sharp'?2:4, nl=p.face.nose==='sharp'?8:0;line(c,[[ex,eyeY+10],[ex-nw,ny+nl],[ex+nw,ny+nl]],shade(skin,-55),p.face.nose==='broad'?3:2)}
+ else {const nl=p.face.nose==='sharp'?8:0;line(c,[[hx+rx+15,hy+7],[hx+rx-2,ny+nl]],shade(skin,-55),p.face.nose==='broad'?3:2)}
+ const my=hy+hh*.52,mx=side?hx+hw*.36:ex;let exp=p.face.expression;if(opt.action==='talk'&&exp!=='blink')exp=Math.sin((opt.phase||0)*TAU*4)>0?'talk':'neutral';
+ if(exp==='laugh'||exp==='smile'||exp==='talk'){
+  c.beginPath();c.moveTo(mx-17,my-2);c.quadraticCurveTo(mx,my+(exp==='smile'?13:19),mx+17,my-2);c.closePath();c.fillStyle=exp==='smile'?'#7f3e3c':'#673338';c.fill();
+  if(exp!=='smile'){rr(c,mx-11,my+1,22,5,2,'#fff')}line(c,[[mx-16,my-2],[mx+16,my-2]],'#643337',1.5);
+ }else if(exp==='sad'){c.beginPath();c.moveTo(mx-15,my+8);c.quadraticCurveTo(mx,my-8,mx+15,my+8);c.strokeStyle='#713c3d';c.lineWidth=2.5;c.stroke()}
+ else if(exp==='angry'){line(c,[[mx-13,my+4],[mx+13,my+4]],'#713c3d',2.5)}
+ else line(c,[[mx-13,my+2],[mx+13,my+2]],'#713c3d',2.2);
+ if(p.face.moustache!=='none'&&!side){const mw=p.face.moustache==='thick'?23:18;c.beginPath();c.moveTo(mx-mw,my-10);c.quadraticCurveTo(mx-7,my-17,mx,my-9);c.quadraticCurveTo(mx+7,my-17,mx+mw,my-10);c.quadraticCurveTo(mx+8,my-5,mx,my-9);c.quadraticCurveTo(mx-8,my-5,mx-mw,my-10);c.fillStyle=p.hair.color;c.fill()}
+ if(p.face.beard!=='none'){const bl=p.face.beard==='full'?hh*.72:p.face.beard==='medium'?hh*.48:hh*.25;c.beginPath();c.moveTo(hx-rx*.75,hy+hh*.25);c.quadraticCurveTo(hx,hy+hh+bl,hx+rx*.75,hy+hh*.25);c.quadraticCurveTo(hx,hy+hh*.78,hx-rx*.75,hy+hh*.25);c.fillStyle=p.hair.color;c.globalAlpha=.92;c.fill();c.globalAlpha=1}
+ if(p.accessories.earrings){ell(c,hx-hw*.91,hy+25,4,7,'#e5bd52');ell(c,hx+hw*.91,hy+25,4,7,'#e5bd52')}
+ if(p.accessories.glasses){const gy=eyeY,gx=side?hx+hw*.26:ex;c.strokeStyle='#272b33';c.lineWidth=3;if(side){rr(c,gx-13,gy-9,27,20,7,null,'#272b33',3)}else{rr(c,gx-eyeGap-14,gy-10,29,21,7,null,'#272b33',3);rr(c,gx+eyeGap-15,gy-10,29,21,7,null,'#272b33',3);line(c,[[gx-eyeGap+15,gy-4],[gx+eyeGap-15,gy-4]],'#272b33',3)}}
+}
+function drawHairBack(c,p,m,P,view){
+ if(p.layers.hair.visible===false)return;const st=p.hair.style,col=p.hair.color,[x,y]=P.head,hw=m.headW*.53,hh=m.headH*.53;
+ if(st==='long'||st==='ponytail'){
+  c.save();layerTx(c,p.layers.hair,x,y);c.fillStyle=col;c.beginPath();c.moveTo(x-hw,y-hh*.45);c.quadraticCurveTo(x,y-hh*1.25,x+hw,y-hh*.4);c.lineTo(x+hw*1.05,y+hh*1.75);c.quadraticCurveTo(x,y+hh*2.05,x-hw*1.05,y+hh*1.7);c.closePath();c.fill();
+  if(st==='ponytail'){ell(c,x+hw*.9,y+hh*.5,25,62,col);line(c,[[x+hw*.75,y+hh*.1],[x+hw*1.15,y+hh*.6]],shade(col,20),7)}c.restore();
+ }
+}
+function drawHairFront(c,p,m,P,view){
+ if(p.layers.hair.visible===false)return;const st=p.hair.style,col=p.hair.color,hg=p.headgear.style,hc=p.headgear.color,[x,y]=P.head,hw=m.headW*.52,hh=m.headH*.52;
+ c.save();layerTx(c,p.layers.hair,x,y);
+ if(st!=='none'&&hg!=='turban'){
+  c.fillStyle=col;c.beginPath();c.arc(x,y-hh*.12,hw*1.02,Math.PI,TAU);c.lineTo(x+hw,y-hh*.25);c.quadraticCurveTo(x+hw*.5,y-hh*.9,x,y-hh*.72);c.quadraticCurveTo(x-hw*.5,y-hh*.95,x-hw,y-hh*.25);c.closePath();c.fill();
+  if(st==='sidePart')line(c,[[x-hw*.1,y-hh*.93],[x+hw*.25,y-hh*.45]],shade(col,32),3);
+  if(st==='curly'){for(let i=0;i<9;i++){const a=Math.PI+(i/8)*Math.PI;ell(c,x+Math.cos(a)*hw*.86,y-hh*.45+Math.sin(a)*hh*.55,19,21,col)}}
+  if(st==='bun'){ell(c,x,y-hh*1.02,hw*.48,hw*.43,col);line(c,[[x-hw*.4,y-hh*.82],[x+hw*.4,y-hh*.82]],shade(col,25),3)}
+  if(st==='ponytail'){ell(c,x+hw*.93,y-hh*.32,22,38,col)}
+ }
+ if(hg==='cap'){c.beginPath();c.arc(x,y-hh*.42,hw*1.02,Math.PI,TAU);c.lineTo(x+hw*1.12,y-hh*.25);c.lineTo(x-hw*1.05,y-hh*.25);c.fillStyle=hc;c.fill();rr(c,x-hw*1.08,y-hh*.3,hw*2.15,10,5,shade(hc,-20))}
+ if(hg==='turban'){
+  c.fillStyle=hc;c.beginPath();c.ellipse(x,y-hh*.55,hw*1.12,hh*.66,0,Math.PI,TAU);c.lineTo(x+hw*1.08,y-hh*.3);c.quadraticCurveTo(x,y-hh*.75,x-hw*1.08,y-hh*.3);c.closePath();c.fill();
+  for(let i=0;i<4;i++)line(c,[[x-hw*(.85-i*.14),y-hh*(.75+i*.09)],[x+hw*(.8-i*.12),y-hh*(.48+i*.11)]],shade(hc,i%2?16:-12),7);
+  ell(c,x+hw*.35,y-hh*1.13,10,22,'#e6d6b0');
+ }
+ if(hg==='scarf'){c.strokeStyle=hc;c.lineWidth=18;c.beginPath();c.arc(x,y-hh*.22,hw*1.04,Math.PI*1.05,Math.PI*1.95);c.stroke();line(c,[[x+hw*.85,y-hh*.35],[x+hw*1.05,y+hh*1.15]],hc,18)}
+ c.restore();
+}
+function drawTorso(c,p,m,P,view,opt){
+ const st=p.outfit.style,pr=p.outfit.primary,se=p.outfit.secondary,ac=p.outfit.accent,skin=p.skin;
+ const top=m.shoulderY,hip=m.hipY,sw=m.shoulderW,hw=m.hipW,cx=m.cx;
+ c.save();layerTx(c,p.layers.torso,cx,(top+hip)/2);
+ const long=st==='saree'||st==='gown'||st==='sherwani';
+ const hem=st==='kurta'||st==='salwar'||st==='sherwani'?hip+55:st==='jacket'||st==='shirt'?hip+24:hip+12;
+ c.beginPath();c.moveTo(cx-sw*.5,top+8);c.quadraticCurveTo(cx,top-15,cx+sw*.5,top+8);c.lineTo(cx+hw*.62,hem);c.quadraticCurveTo(cx,hem+15,cx-hw*.62,hem);c.closePath();c.fillStyle=pr;c.fill();c.strokeStyle=shade(pr,-32);c.lineWidth=1.5;c.stroke();
+ const isBack=view==='back'||view==='34back';
+ if(isBack){
+  c.beginPath();c.moveTo(cx-24,top+3);c.quadraticCurveTo(cx,top+28,cx+24,top+3);c.strokeStyle=shade(pr,-35);c.lineWidth=3;c.stroke();
+  line(c,[[cx,top+28],[cx,hem]],shade(pr,-30),2);line(c,[[cx-hw*.52,hip+4],[cx+hw*.52,hip+4]],shade(pr,-36),3);
+  if(view==='34back')line(c,[[cx+hw*.42,top+35],[cx+hw*.5,hem]],shade(pr,-24),2);
+  c.restore();return {long,hem};
+ }
+ if(st==='shirt'||st==='jacket'){line(c,[[cx-25,top+2],[cx,top+40],[cx+25,top+2]],'#f1f2f0',3);line(c,[[cx,top+38],[cx,hem]],shade(pr,-40),2);for(let y=top+65;y<hem-10;y+=38)ell(c,cx+5,y,2.5,2.5,ac)}
+ if(st==='sherwani'){line(c,[[cx,top+20],[cx,hem]],ac,4);for(let y=top+45;y<hem-10;y+=31)line(c,[[cx-10,y],[cx+10,y]],ac,3)}
+ if(st==='dhoti'){c.beginPath();c.moveTo(cx-hw*.65,hip-5);c.lineTo(cx+hw*.65,hip-5);c.lineTo(cx+hw*.75,hip+115);c.quadraticCurveTo(cx,hip+140,cx-hw*.75,hip+115);c.closePath();c.fillStyle=se;c.fill();line(c,[[cx-hw*.55,hip+25],[cx+hw*.55,hip+25]],ac,5)}
+ if(st==='saree'){
+  c.beginPath();c.moveTo(cx-sw*.42,top+10);c.lineTo(cx+hw*.55,hem+35);c.lineTo(cx+hw*.72,hem+80);c.lineTo(cx-hw*.55,top+45);c.closePath();c.fillStyle=se;c.fill();line(c,[[cx-sw*.42,top+10],[cx-hw*.55,top+45]],ac,8);
+  for(let i=0;i<4;i++)line(c,[[cx-hw*.45+i*8,top+40],[cx+hw*.42+i*5,hem+30]],shade(se,15),2);
+  ell(c,cx,top+65,38,15,shade(pr,-15));
+ }
+ if(st==='salwar'){line(c,[[cx-25,top],[cx,top+45],[cx+25,top]],ac,4);line(c,[[cx,top+43],[cx,hem]],shade(pr,-35),2)}
+ if(st==='gown'){line(c,[[cx-hw*.58,hip+5],[cx+hw*.58,hip+5]],ac,6);c.beginPath();c.moveTo(cx-hw*.55,hip);c.lineTo(cx+hw*.55,hip);c.lineTo(cx+hw*.95,m.ankleY+5);c.lineTo(cx-hw*.95,m.ankleY+5);c.closePath();c.fillStyle=pr;c.fill();line(c,[[cx-hw*.72,m.ankleY-15],[cx+hw*.72,m.ankleY-15]],ac,7)}
+ if(st==='kurta'||st==='jacket'||st==='shirt'||st==='salwar'||st==='sherwani'){line(c,[[cx-hw*.55,hip+4],[cx+hw*.55,hip+4]],shade(pr,-38),4)}
+ if(p.accessories.necklace){c.beginPath();c.arc(cx,top+22,29,0,Math.PI);c.strokeStyle='#e5bd52';c.lineWidth=3;c.stroke();ell(c,cx,top+51,6,8,'#e5bd52')}
+ if(p.accessories.dupatta){c.beginPath();c.moveTo(cx-sw*.45,top+12);c.quadraticCurveTo(cx-sw*.7,hip,cx-hw*.6,hip+125);c.lineTo(cx-hw*.25,hip+110);c.quadraticCurveTo(cx-sw*.35,top+75,cx+sw*.35,top+12);c.closePath();c.fillStyle=se;c.globalAlpha=.92;c.fill();c.globalAlpha=1;line(c,[[cx-hw*.48,hip+100],[cx-hw*.27,hip+100]],ac,4)}
+ c.restore();
+ return {long,hem};
+}
+function drawLegs(c,p,m,P,view,opt,torsoInfo){
+ const st=p.outfit.style,se=p.outfit.secondary,pr=p.outfit.primary,skin=p.skin,long=torsoInfo.long;
+ c.save();layerTx(c,p.layers.legs,m.cx,m.hipY);
+ for(const side of [-1,1]){
+  const sk=side<0?'L':'R',hip=P['hip'+sk],knee=P['knee'+sk],ankle=P['ankle'+sk];
+  const cloth=st==='dhoti'?se:(st==='shirt'||st==='jacket'?se:pr);
+  const pants=st!=='saree'&&st!=='gown'&&st!=='dhoti';
+  if(pants){drawLimb(c,hip,knee,cloth,38,34);drawLimb(c,knee,ankle,shade(cloth,-8),31,27)}
+  else if(st==='dhoti'){drawLimb(c,hip,knee,se,43,40);drawLimb(c,knee,ankle,skin,26,22)}
+  else {drawLimb(c,hip,knee,skin,30,27);drawLimb(c,knee,ankle,skin,24,20)}
+  if(st!=='saree'&&st!=='gown'){
+   c.save();c.translate(ankle[0],ankle[1]);c.rotate(side*.08);ell(c,8,7,28,12,'#292b31');ell(c,10,3,23,7,shade('#292b31',25));c.restore();
+  }
+ }
+ if(st==='saree'||st==='gown'){
+  c.beginPath();c.moveTo(m.cx-m.hipW*.62,m.hipY-8);c.quadraticCurveTo(m.cx,m.hipY-20,m.cx+m.hipW*.62,m.hipY-8);c.lineTo(m.cx+m.hipW*.82,m.ankleY+5);c.quadraticCurveTo(m.cx,m.ankleY+20,m.cx-m.hipW*.82,m.ankleY+5);c.closePath();c.fillStyle=pr;c.fill();
+  line(c,[[m.cx-m.hipW*.76,m.ankleY-12],[m.cx+m.hipW*.76,m.ankleY-12]],p.outfit.accent,8);
+  for(let i=0;i<5;i++)line(c,[[m.cx-m.hipW*.45+i*17,m.hipY+25],[m.cx-m.hipW*.5+i*20,m.ankleY-20]],shade(pr,12),2);
+ }
+ c.restore();
+}
+function drawArms(c,p,m,P,view,opt,back=false){
+ const st=p.outfit.style,pr=p.outfit.primary,skin=p.skin;
+ c.save();layerTx(c,p.layers.arms,m.cx,m.shoulderY);
+ for(const side of [-1,1]){
+  const sk=side<0?'L':'R',sh=P['shoulder'+sk],el=P['elbow'+sk],wr=P['wrist'+sk];
+  if((back&&side>0)||(!back&&side<0))continue;
+  const full=st==='shirt'||st==='jacket'||st==='sherwani';
+  drawLimb(c,sh,el,pr,35,31);ell(c,el[0],el[1],18,18,pr);
+  drawLimb(c,el,wr,full?shade(pr,-5):skin,full?29:23,full?25:19);
+  ell(c,wr[0],wr[1],15,17,skin,shade(skin,-25),1);
+  line(c,[[wr[0]-7,wr[1]+2],[wr[0]-10,wr[1]+10]],shade(skin,-35),1.2);line(c,[[wr[0]+1,wr[1]+4],[wr[0]-1,wr[1]+13]],shade(skin,-35),1.2);
+  if(p.accessories.watch&&side>0){c.save();c.translate(wr[0],wr[1]);c.rotate(.25);rr(c,-13,-10,26,13,3,'#273342',null);rr(c,-8,-8,16,9,2,'#a9c7df',null);c.restore()}
+ }
+ c.restore();
+}
+function drawAccessoriesBack(c,p,m,P){
+ if(p.accessories.bag){const x=m.cx+m.shoulderW*.55,y=m.hipY-30;rr(c,x-20,y,55,85,12,'#704936','#4c3025',2);c.beginPath();c.arc(x+8,y,25,Math.PI,TAU);c.strokeStyle='#4c3025';c.lineWidth=7;c.stroke();line(c,[[x-20,y+20],[x-50,y-55]],'#4c3025',7)}
+ if(p.accessories.stick){const wr=P.wristR;line(c,[[wr[0]+9,wr[1]],[wr[0]+20,GROUND]],'#704326',8);ell(c,wr[0]+10,wr[1],12,8,'#8b6238')}
+}
+function drawSkeleton(c,p,P,selected){
+ const pairs=[['head','neck'],['neck','shoulderL'],['neck','shoulderR'],['shoulderL','elbowL'],['elbowL','wristL'],['shoulderR','elbowR'],['elbowR','wristR'],['neck','hipL'],['neck','hipR'],['hipL','kneeL'],['kneeL','ankleL'],['hipR','kneeR'],['kneeR','ankleR'],['hipL','hipR'],['shoulderL','shoulderR']];
+ c.save();c.strokeStyle='#55a7ffbb';c.lineWidth=2;for(const [a,b] of pairs){line(c,[P[a],P[b]],'#55a7ffbb',2)}
+ for(const [k,pt] of Object.entries(P)){ell(c,pt[0],pt[1],selected===k?8:5,selected===k?8:5,selected===k?'#ffd166':'#d9ecff','#2474c9',1.5);if(selected===k){c.fillStyle='#fff';c.font='10px system-ui';c.fillText(k,pt[0]+10,pt[1]-8)}}
+ c.restore();
+}
+function drawCharacter(c,p,opt={}){
+ const view=opt.view||'front',m=metrics(p),P=skeletonPoints(p,opt),showSkel=opt.skeleton;
+ c.save();if(p.flip){c.translate(W,0);c.scale(-1,1)}
+ const vw={front:1,'34front':.94,side:.78,'34back':.9,back:1}[view]||1;if(vw!==1){c.translate(m.cx,0);c.scale(vw,1);c.translate(-m.cx,0)}
+ if(opt.shadow!==false){ell(c,m.cx,GROUND+2,120*m.b.width,16,'#00000028')}
+ drawAccessoriesBack(c,p,m,P);
+ c.save();layerTx(c,p.layers.head,m.cx,m.headCY);drawHairBack(c,p,m,P,view);c.restore();
+ const torsoInfo=p.layers.torso.visible!==false?drawTorso(c,p,m,P,view,opt):{long:['saree','gown','sherwani'].includes(p.outfit.style),hem:m.hipY+30};
+ if(p.layers.legs.visible!==false)drawLegs(c,p,m,P,view,opt,torsoInfo);
+ if(p.layers.arms.visible!==false)drawArms(c,p,m,P,view,opt,true);
+ c.save();layerTx(c,p.layers.head,m.cx,m.headCY);if(p.layers.head.visible!==false){rr(c,m.cx-21,m.neckY-4,42,37,10,p.skin,shade(p.skin,-25),1);drawHead(c,p,m,view,P,opt)}c.restore();
+ c.save();layerTx(c,p.layers.head,m.cx,m.headCY);drawHairFront(c,p,m,P,view);c.restore();
+ if(p.layers.arms.visible!==false)drawArms(c,p,m,P,view,opt,false);
+ if(showSkel)drawSkeleton(c,p,P,opt.selectedJoint);
+ if(opt.selection){const l=p.layers[opt.selection];if(l){c.save();c.strokeStyle='#65a7ff';c.lineWidth=1.5;c.setLineDash([7,5]);let box=opt.selection==='head'||opt.selection==='hair'?[m.cx-m.headW*.75+l.x,m.headCY-m.headH*.75+l.y,m.headW*1.5*l.s,m.headH*1.45*l.s]:opt.selection==='legs'?[m.cx-m.hipW+l.x,m.hipY-25+l.y,m.hipW*2,m.leg+65]:[m.cx-m.shoulderW*.75+l.x,m.shoulderY-25+l.y,m.shoulderW*1.5,m.hipY-m.shoulderY+75];c.strokeRect(...box);c.restore()}}
+ c.restore();
+}
+// ---------- application state ----------
+const QS=new URLSearchParams(location.search);
+let editId=QS.get('editId')||'',current=makePreset(QS.get('base')||'man'),loadedName='';
+let activeTab='base',currentView=QS.get('view')||'front',selectedLayer='torso',selectedJoint=null,showSkeleton=false,tool='edit',preview=false,previewAction='walk',phase=0,zoom=1,flip=false,dirty=false;
+const canvas=$('stage'),ctx=canvas.getContext('2d');
+function render(){ctx.clearRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);drawCharacter(ctx,current,{view:currentView,action:preview?previewAction:'idle',phase,skeleton:showSkeleton,selectedJoint,selection:selectedLayer&&tool==='edit'&&!preview?selectedLayer:null,shadow:true});ctx.restore();$('stagePill').textContent=VIEWS.find(v=>v[0]===currentView)[1].toUpperCase()+' · '+(current.name||'MASTER CHARACTER').toUpperCase()+(preview?' · '+previewAction.toUpperCase():'');$('skinDot').style.background=current.skin}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1900)}
+function changed(rebuild){dirty=true;render();if(rebuild)renderPanel()}
+function setTab(tab){activeTab=tab;renderPanel()}
+function chip(path,value,label,cls=''){return `<button class="chip ${cls}" data-path="${path}" data-value="${value}">${label}</button>`}
+function range(path,label,min,max,step=1){const v=getPath(current,path);const lk=path.startsWith('layers.')&&current.layers[selectedLayer]&&current.layers[selectedLayer].locked;return `<div class="field"><div class="sl-head"><span>${label}</span><b data-out="${path}">${v}${step<1?'×':''}</b></div><input type="range" data-path="${path}" min="${min}" max="${max}" step="${step}" value="${v}" ${lk?'disabled':''}></div>`}
+function colorField(path,label){return `<div class="field"><label>${label}</label><div class="color-row"><input class="color-input" type="color" data-path="${path}" value="${getPath(current,path)}"><span class="hint" data-color-label="${path}">${getPath(current,path)}</span></div></div>`}
+function renderPanel(){
+ $$('.dtab').forEach(b=>b.classList.toggle('on',b.dataset.tab===activeTab));
+ const p=current;let h='';
+ if(activeTab==='base'){
+  h=`<div class="sec-row"><span class="sec-title">Character base</span><span class="hint">Base badalne par body structure badlega; colours safe rahenge</span></div><div class="base-grid">${Object.entries(BASES).map(([k,b])=>`<button class="base-card ${p.base===k?'on':''}" data-base="${k}"><canvas width="130" height="150" data-base-preview="${k}"></canvas><span>${b.name}</span></button>`).join('')}</div><div class="note">Ye 6 original starter bases hain. Inme se kisi ko bhi Edit karke apna story character banayein—face, hair, dress aur body alag-alag customize honge.</div>`;
+ }else if(activeTab==='face'){
+  h=`<div class="sec-row"><span class="sec-title">Face & skin</span><span class="hint">Poora head independent layer hai</span></div><div class="control-grid"><div class="field"><label>Skin tone</label><div class="swatches">${SKINS.map(s=>`<button class="swatch ${p.skin===s?'on':''}" data-path="skin" data-value="${s}" style="background:${s}" title="${s}"></button>`).join('')}<input class="color-input" type="color" data-path="skin" value="${p.skin}"></div></div><div class="field"><label>Head shape</label><div class="chips">${chip('face.shape','oval','Oval')}${chip('face.shape','round','Round')}${chip('face.shape','square','Square')}${chip('face.shape','long','Long')}</div></div><div class="field"><label>Eyes</label><div class="chips">${chip('face.eyes','round','Round')}${chip('face.eyes','sharp','Sharp')}${chip('face.eyes','calm','Calm')}</div></div><div class="field"><label>Eyebrows</label><div class="chips">${chip('face.brows','soft','Soft')}${chip('face.brows','strong','Strong')}</div></div><div class="field"><label>Nose</label><div class="chips">${chip('face.nose','small','Small')}${chip('face.nose','sharp','Sharp')}${chip('face.nose','broad','Broad')}</div></div><div class="field"><label>Expression</label><div class="chips">${chip('face.expression','smile','Smile')}${chip('face.expression','neutral','Neutral')}${chip('face.expression','laugh','Laugh')}${chip('face.expression','talk','Talk')}${chip('face.expression','sad','Sad')}${chip('face.expression','angry','Angry')}${chip('face.expression','blink','Blink')}</div></div><div class="field"><label>Beard</label><div class="chips">${chip('face.beard','none','None')}${chip('face.beard','stubble','Stubble')}${chip('face.beard','medium','Medium')}${chip('face.beard','full','Full')}</div></div><div class="field"><label>Moustache</label><div class="chips">${chip('face.moustache','none','None')}${chip('face.moustache','thin','Thin')}${chip('face.moustache','thick','Thick')}</div></div></div>`;
+ }else if(activeTab==='hair'){
+  h=`<div class="sec-row"><span class="sec-title">Hair & headgear</span><span class="hint">Dono alag replaceable layers hain</span></div><div class="control-grid"><div class="field"><label>Hair style</label><div class="chips">${[['none','None'],['short','Short'],['sidePart','Side Part'],['curly','Curly'],['long','Long'],['bun','Bun'],['ponytail','Ponytail']].map(x=>chip('hair.style',x[0],x[1])).join('')}</div></div><div class="field"><label>Hair colour</label><div class="swatches">${HAIR_COLORS.map(s=>`<button class="swatch ${p.hair.color===s?'on':''}" data-path="hair.color" data-value="${s}" style="background:${s}"></button>`).join('')}<input class="color-input" type="color" data-path="hair.color" value="${p.hair.color}"></div></div><div class="field"><label>Headgear</label><div class="chips">${chip('headgear.style','none','None')}${chip('headgear.style','cap','Cap')}${chip('headgear.style','turban','Pagdi / Turban')}${chip('headgear.style','scarf','Scarf')}</div></div>${colorField('headgear.color','Headgear colour')}</div>`;
+ }else if(activeTab==='dress'){
+  h=`<div class="sec-row"><span class="sec-title">Dress / outfit</span><span class="hint">Outfit badalne par face, hair aur rig safe rehte hain</span></div><div class="outfit-grid">${OUTFITS.map(([k,n])=>`<button class="outfit-card ${p.outfit.style===k?'on':''}" data-path="outfit.style" data-value="${k}"><canvas width="130" height="150" data-outfit-preview="${k}"></canvas>${n}</button>`).join('')}</div><div class="control-grid" style="margin-top:13px">${colorField('outfit.primary','Main cloth colour')}${colorField('outfit.secondary','Second cloth colour')}${colorField('outfit.accent','Border / detail colour')}</div><div class="palette-row">${PALETTES.map((x,i)=>`<button class="palette" data-palette="${i}"><i style="background:${x.p}"></i><i style="background:${x.s}"></i><i style="background:${x.a}"></i>${x.name}</button>`).join('')}</div>`;
+ }else if(activeTab==='body'){
+  h=`<div class="sec-row"><span class="sec-title">Body proportions</span><span class="hint">Har part ka naap independently badlein</span></div><div class="control-grid">${range('body.height','Height',.78,1.18,.01)}${range('body.width','Body width',.75,1.25,.01)}${range('body.head','Head size',.75,1.3,.01)}${range('body.arms','Arm length',.75,1.25,.01)}${range('body.legs','Leg length',.78,1.22,.01)}</div><div class="note">Auto Fit sab proportions ko default par laata hai. Head size sirf head/face badalta hai; dress aur rig apni jagah rehte hain.</div><button class="btn small" id="autoFit" style="margin-top:10px">Auto Fit All</button>`;
+ }else if(activeTab==='accessories'){
+  const items=[['glasses','👓','Glasses'],['earrings','✨','Earrings'],['necklace','📿','Necklace'],['watch','⌚','Watch'],['stick','🦯','Walking Stick'],['bag','👜','Side Bag'],['dupatta','🧣','Dupatta']];
+  h=`<div class="sec-row"><span class="sec-title">Accessories</span><span class="hint">ON/OFF independently</span></div><div class="toggles">${items.map(([k,ic,n])=>`<button class="toggle ${p.accessories[k]?'on':''}" data-toggle="accessories.${k}"><b>${ic}</b>${n}</button>`).join('')}</div><div class="note">Accessories character preset ke saath save hote hain. Walking stick preview aur saved walk frames me bhi dikhegi.</div>`;
+ }else if(activeTab==='layers'){
+  h=`<div class="sec-row"><span class="sec-title">Editable layers</span><span class="hint">Select → Move/Scale/Rotate · Lock/Hide</span></div><div class="layer-list">${Object.entries(LAYER_NAMES).map(([k,n])=>`<div class="layer ${selectedLayer===k?'on':''}"><button class="layer-name" data-layer="${k}">${n}</button><button class="layer-icon ${p.layers[k].visible===false?'off':''}" data-layer-vis="${k}" title="Show/Hide">${p.layers[k].visible===false?'○':'●'}</button><button class="layer-icon ${p.layers[k].locked?'on':''}" data-layer-lock="${k}" title="Lock/Unlock">${p.layers[k].locked?'🔒':'🔓'}</button><button class="layer-icon" data-layer-reset="${k}" title="Reset">↺</button></div>`).join('')}</div><div class="sec-row"><span class="sec-title">Adjust: ${LAYER_NAMES[selectedLayer]}</span><span class="hint">Layer transform saved preset me rahega</span></div><div class="transform-grid">${range('layers.'+selectedLayer+'.x','Move X',-100,100,1)}${range('layers.'+selectedLayer+'.y','Move Y',-100,100,1)}${range('layers.'+selectedLayer+'.s','Scale',.65,1.45,.01)}${range('layers.'+selectedLayer+'.r','Rotate',-35,35,1)}</div>`;
+ }else if(activeTab==='skeleton'){
+  h=`<div class="sec-row"><span class="sec-title">Skeleton mode</span><button class="btn small ${showSkeleton?'primary':''}" id="toggleSkeleton">${showSkeleton?'Hide Skeleton':'Show Skeleton'}</button></div><div class="note">Skeleton ON karke blue joints ko drag karein. Head, shoulders, elbows, wrists, hips, knees aur ankles ki alignment badlegi. Ye changes walk animation me bhi apply honge.</div><div class="chips" style="margin-top:10px">${Object.keys(defaultRig()).map(k=>`<span class="skel-joint"><i></i>${k}</span>`).join('')}</div><button class="btn small" id="resetRig" style="margin-top:12px">Reset Skeleton Alignment</button>`;
+ }
+ $('panelBody').innerHTML=h;syncControls();
+ $$('[data-base-preview]').forEach(cv=>{const q=makePreset(cv.dataset.basePreview);const c=cv.getContext('2d');c.scale(cv.width/W,cv.height/H);drawCharacter(c,q,{view:'front',shadow:false})});
+ $$('[data-outfit-preview]').forEach(cv=>{const q=mergePreset({...clone(current),outfit:{...current.outfit,style:cv.dataset.outfitPreview}});const c=cv.getContext('2d');c.scale(cv.width/W,cv.height/H);drawCharacter(c,q,{view:'front',shadow:false})});
+}
+function syncControls(){
+ $$('#panelBody [data-path]').forEach(el=>{const v=getPath(current,el.dataset.path);if(el.type==='range'||el.type==='color'){if(document.activeElement!==el)el.value=v;const out=document.querySelector(`[data-out="${el.dataset.path}"]`);if(out)out.textContent=v+(el.step&&Number(el.step)<1?'×':'');const cl=document.querySelector(`[data-color-label="${el.dataset.path}"]`);if(cl)cl.textContent=v}else el.classList.toggle('on',String(v)===el.dataset.value)});
+ $$('[data-action]').forEach(b=>b.classList.toggle('on',b.dataset.action===(showSkeleton?'skeleton':selectedLayer==='head'?'head':'torso')));
+}
+function buildChrome(){
+ $('viewBar').innerHTML=VIEWS.map(([k,n])=>`<button class="vtab ${currentView===k?'on':''}" data-view="${k}">${currentView===k?'<i></i>':''}${n}</button>`).join('');
+ $('tabBar').innerHTML=TABS.map(([k,n])=>`<button class="dtab ${activeTab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
+}
+function pointerPos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+function logicalPos(e){const q=pointerPos(e);return{x:(q.x-W/2)/zoom+W/2,y:(q.y-H/2)/zoom+H/2}}
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{
+ if(preview)return;const q=logicalPos(e);const P=skeletonPoints(current,{});
+ if(showSkeleton){let best=null,bd=18;for(const [k,pt] of Object.entries(P)){const d=Math.hypot(q.x-pt[0],q.y-pt[1]);if(d<bd){bd=d;best=k}}if(best){selectedJoint=best;drag={kind:'joint',key:best,start:q,orig:{...current.rig[best]}};canvas.setPointerCapture(e.pointerId);render();return}}
+ const m=metrics(current);let hit=null;
+ if(Math.hypot(q.x-m.cx,q.y-m.headCY)<m.headW*.85)hit='head';else if(q.y>m.shoulderY-20&&q.y<m.hipY+50&&Math.abs(q.x-m.cx)<m.shoulderW*.75)hit='torso';else if(q.y>m.hipY&&q.y<m.ankleY+20)hit='legs';else if(q.y>m.shoulderY&&q.y<m.hipY+100)hit='arms';
+ if(hit){selectedLayer=hit;drag={kind:'layer',key:hit,start:q,orig:{...current.layers[hit]}};canvas.setPointerCapture(e.pointerId);if(activeTab==='layers')renderPanel();render()}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag)return;const q=logicalPos(e),dx=q.x-drag.start.x,dy=q.y-drag.start.y;
+ if(drag.kind==='joint'){current.rig[drag.key]={x:clamp(drag.orig.x+dx,-90,90),y:clamp(drag.orig.y+dy,-90,90)}}
+ else{const l=current.layers[drag.key];if(l.locked)return;l.x=clamp(drag.orig.x+dx,-130,130);l.y=clamp(drag.orig.y+dy,-130,130)}
+ changed(false);
+});
+canvas.addEventListener('pointerup',()=>{if(drag){drag=null;dirty=true;if(activeTab==='layers')syncControls()}});canvas.addEventListener('pointercancel',()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(e.deltaY<0?1.08:.92),.65,1.8);render()},{passive:false});
+// ---------- IndexedDB library ----------
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open('hilao-char-edits',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('looks'))r.result.createObjectStore('looks',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function dbAll(){const d=await db();return new Promise(res=>{const q=d.transaction('looks','readonly').objectStore('looks').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}
+async function dbGet(id){if(!id)return null;const d=await db();return new Promise(res=>{const q=d.transaction('looks','readonly').objectStore('looks').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
+async function dbPut(rec){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('looks','readwrite');t.objectStore('looks').put(rec);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function dbDel(id){const d=await db();return new Promise(res=>{const t=d.transaction('looks','readwrite');t.objectStore('looks').delete(id);t.oncomplete=()=>res();t.onerror=()=>res()})}
+function encode(cv,q=.86){try{const u=cv.toDataURL('image/webp',q);if(u.startsWith('data:image/webp'))return u}catch(e){}return cv.toDataURL('image/png')}
+function rawFrame(p,view,action,ph){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');drawCharacter(c,p,{view,action,phase:ph,shadow:false});return cv}
+function alphaBox(cv){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let x0=cv.width,y0=cv.height,x1=-1,y1=-1;for(let y=0;y<cv.height;y++)for(let x=0;x<cv.width;x++){if(d[(y*cv.width+x)*4+3]>12){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}return x1>x0&&y1>y0?{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}:{x:0,y:0,w:W,h:H}}
+function cardUri(p,view){const raw=rawFrame(p,view,'idle',0),b=alphaBox(raw),cv=document.createElement('canvas');cv.width=410;cv.height=870;const c=cv.getContext('2d');const sc=Math.min(358/b.w,820/b.h),dw=Math.max(1,Math.round(b.w*sc)),dh=Math.max(1,Math.round(b.h*sc));c.drawImage(raw,b.x,b.y,b.w,b.h,Math.round((410-dw)/2),Math.round(844-dh),dw,dh);return encode(cv,.9)}
+function walkUri(p,i,view='front'){const cv=document.createElement('canvas');cv.width=360;cv.height=572;const c=cv.getContext('2d'),sc=572/H;c.translate((360-W*sc)/2,0);c.scale(sc,sc);drawCharacter(c,p,{view:view||'front',action:'walk',phase:i/16,shadow:false});return encode(cv,.78)}
+async function saveStudio(mode){
+ const prog=$('saveProgress');prog.classList.add('show');prog.textContent='⏳ 5 views + 80 walk frames taiyaar ho rahe hain…';$('saveNew').disabled=$('saveUpdate').disabled=true;
+ await new Promise(r=>setTimeout(r,30));
+ try{
+  const name=($('saveName').value||'').trim()||current.name||'My Character';current.name=name;
+  const viewUris={};for(const [v] of VIEWS){viewUris[v]=cardUri(current,v);await new Promise(r=>setTimeout(r,0))}
+  const walkFramesByView={};for(const [v] of VIEWS){const fr=[];for(let i=0;i<16;i++){fr.push(walkUri(current,i,v));if(i%4===3)await new Promise(r=>setTimeout(r,0))}walkFramesByView[v]=fr;prog.textContent='⏳ '+v.toUpperCase()+' walk ready…';await new Promise(r=>setTimeout(r,0))}
+  const walkFrames=walkFramesByView.front;
+  const isUpdate=mode==='replace'&&editId&&editId!=='master-character';const id=isUpdate?editId:'master-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,5);
+  const rec={id,mode:'new',baseChar:'master-character',characterType:'modular-master',studio:true,name,preset:clone(current),standUri:viewUris.front,viewUris,walkFrames,walkFramesByView,updatedAt:Date.now(),head:{x:.29,y:.023,w:.42,h:.245},ring:{x:.5,y:.262},eyes:{x:.345,y:.128,w:.30,h:.035},mouth:{x:.415,y:.185,w:.17,h:.035}};
+  await dbPut(rec);editId=id;loadedName=name;dirty=false;
+  try{localStorage.setItem('hilao.charEditReturn',JSON.stringify({id,name,mode:'new',ts:Date.now()}))}catch(e){}
+  prog.textContent='✅ Save ho gaya! Character library khul rahi hai…';toast('Character save ho gaya');
+  if(QS.get('return')==='hilao')setTimeout(()=>location.href='hilao.html?panel=characters',350);
+  else setTimeout(()=>{closeSave();openLibrary()},350);
+ }catch(err){console.error(err);prog.textContent='❌ Save error: '+(err.message||err);toast('Save nahi hua')}
+ finally{$('saveNew').disabled=$('saveUpdate').disabled=false}
+}
+function openSave(){$('saveName').value=loadedName||current.name||'My Character';$('saveProgress').classList.remove('show');$('saveUpdate').disabled=!editId||editId==='master-character';$('saveModal').classList.add('show');setTimeout(()=>{$('saveName').focus();$('saveName').select()},50)}
+function closeSave(){$('saveModal').classList.remove('show')}
+async function openLibrary(){$('libraryModal').classList.add('show');await renderLibrary()}
+async function renderLibrary(){
+ const all=(await dbAll()).filter(r=>r.studio&&r.characterType==='modular-master').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));const q=($('librarySearch').value||'').toLowerCase();
+ $('savedGrid').innerHTML=all.filter(r=>(r.name||'').toLowerCase().includes(q)).map(r=>`<div class="lib-card"><div class="lib-art"><img src="${r.standUri}" alt=""></div><div class="lib-info"><b>${escapeHtml(r.name)}</b><small>Updated ${new Date(r.updatedAt||Date.now()).toLocaleDateString()}</small><div class="lib-actions"><button class="btn primary" data-lib-edit="${r.id}">Edit</button><button class="btn" data-lib-dup="${r.id}">Copy</button><button class="btn danger" data-lib-del="${r.id}">Delete</button></div></div></div>`).join('')||'<div class="note">Abhi koi saved master character nahi. New dabakar banayein.</div>';
+ $('baseGrid').innerHTML=Object.entries(BASES).map(([k,b])=>`<div class="lib-card"><div class="lib-art"><canvas width="160" height="210" data-lib-base="${k}"></canvas></div><div class="lib-info"><b>${b.name}</b><small>Original editable base</small><div class="lib-actions"><button class="btn primary" data-new-base="${k}">Create</button></div></div></div>`).join('');
+ $$('[data-lib-base]').forEach(cv=>{const q=makePreset(cv.dataset.libBase),c=cv.getContext('2d'),sc=Math.min(cv.width/W,cv.height/H);c.translate((cv.width-W*sc)/2,0);c.scale(sc,sc);drawCharacter(c,q,{view:'front',shadow:false})});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadIntoEditor(rec){current=mergePreset(rec.preset);editId=rec.id;loadedName=rec.name;currentView='front';selectedLayer='torso';showSkeleton=false;dirty=false;buildChrome();renderPanel();render();closeAllModals()}
+function closeAllModals(){$$('.modal').forEach(m=>m.classList.remove('show'))}
+// ---------- global controls ----------
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.close){$(b.dataset.close).classList.remove('show');return}
+ if(b.dataset.tab){setTab(b.dataset.tab);return}if(b.dataset.tabJump){setTab(b.dataset.tabJump);return}
+ if(b.dataset.view){currentView=b.dataset.view;buildChrome();render();return}
+ if(b.dataset.base){const old=current;current=makePreset(b.dataset.base);current.name=old.name===BASES[old.base].name?BASES[current.base].name:old.name;current.skin=old.skin;current.outfit.primary=old.outfit.primary;current.outfit.secondary=old.outfit.secondary;current.outfit.accent=old.outfit.accent;changed(true);return}
+ if(b.dataset.path){const path=b.dataset.path;let v=b.dataset.value;if(v==='true')v=true;if(v==='false')v=false;setPath(current,path,v);changed(activeTab==='dress'||activeTab==='base');return}
+ if(b.dataset.toggle){setPath(current,b.dataset.toggle,!getPath(current,b.dataset.toggle));changed(true);return}
+ if(b.dataset.palette!==undefined){const x=PALETTES[+b.dataset.palette];current.outfit.primary=x.p;current.outfit.secondary=x.s;current.outfit.accent=x.a;changed(true);return}
+ if(b.dataset.layer){selectedLayer=b.dataset.layer;renderPanel();render();return}
+ if(b.dataset.layerVis){const l=current.layers[b.dataset.layerVis];l.visible=l.visible===false;changed(true);return}
+ if(b.dataset.layerLock){const l=current.layers[b.dataset.layerLock];l.locked=!l.locked;changed(true);return}
+ if(b.dataset.layerReset){current.layers[b.dataset.layerReset]={x:0,y:0,s:1,r:0,visible:true,locked:false};changed(true);return}
+ if(b.dataset.action){const a=b.dataset.action;if(a==='skeleton'){showSkeleton=!showSkeleton;selectedJoint=null;renderPanel();render()}else{selectedLayer=a==='head'?'head':'torso';showSkeleton=false;setTab(a==='head'?'face':'dress');render()}return}
+ if(b.dataset.preview){previewAction=b.dataset.preview;phase=0;$$('[data-preview]').forEach(x=>x.classList.toggle('on',x===b));render();return}
+ if(b.dataset.libEdit){const r=await dbGet(b.dataset.libEdit);if(r)loadIntoEditor(r);return}
+ if(b.dataset.libDup){const r=await dbGet(b.dataset.libDup);if(r){const n={...r,id:'master-'+Date.now().toString(36),name:(r.name||'Character')+' Copy',updatedAt:Date.now()};await dbPut(n);toast('Copy ban gayi');renderLibrary()}return}
+ if(b.dataset.libDel){const r=await dbGet(b.dataset.libDel);if(r&&confirm('"'+r.name+'" delete karna hai?')){await dbDel(r.id);toast('Character delete ho gaya');renderLibrary()}return}
+ if(b.dataset.newBase){current=makePreset(b.dataset.newBase);editId='';loadedName='';dirty=true;currentView='front';buildChrome();renderPanel();render();closeAllModals();return}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;if(el.dataset.path){let v=el.type==='range'?Number(el.value):el.value;setPath(current,el.dataset.path,v);changed(false);const out=document.querySelector(`[data-out="${el.dataset.path}"]`);if(out)out.textContent=el.value+(el.step&&Number(el.step)<1?'×':'');const cl=document.querySelector(`[data-color-label="${el.dataset.path}"]`);if(cl)cl.textContent=el.value;return}
+ if(el.id==='librarySearch')renderLibrary();
+});
+$('btnSave').onclick=openSave;$('btnSave2').onclick=openSave;$('saveNew').onclick=()=>saveStudio('new');$('saveUpdate').onclick=()=>saveStudio('replace');
+$('btnLibrary').onclick=openLibrary;$('newCharacter').onclick=()=>{current=makePreset('man');editId='';loadedName='';dirty=true;buildChrome();renderPanel();render();closeAllModals()};
+$('btnBack').onclick=()=>location.href=QS.get('return')==='hilao'?'hilao.html?panel=characters':'hilao.html';
+$('btnSkin').onclick=()=>setTab('face');$('btnRandom').onclick=()=>{const bases=Object.keys(BASES),b=bases[Math.floor(Math.random()*bases.length)],n=current.name;current=makePreset(b);current.name=n;const pals=PALETTES[Math.floor(Math.random()*PALETTES.length)];current.outfit.primary=pals.p;current.outfit.secondary=pals.s;current.outfit.accent=pals.a;current.hair.color=HAIR_COLORS[Math.floor(Math.random()*HAIR_COLORS.length)];current.skin=SKINS[Math.floor(Math.random()*SKINS.length)];changed(true);toast('Random original look')};
+$('btnFlip').onclick=()=>{current.flip=!current.flip;render()};
+$('btnPreview').onclick=()=>{preview=!preview;$('btnPreview').classList.toggle('on',preview);$('btnPreview').textContent=preview?'■ Stop':'▶ Preview';$('previewBar').classList.toggle('show',preview);if(preview&&currentView!=='front'){currentView='front';buildChrome()}render()};
+$('toolEdit').onclick=()=>{tool='edit';$('toolEdit').classList.add('on');$('toolMove').classList.remove('on');render()};$('toolMove').onclick=()=>{tool='move';$('toolMove').classList.add('on');$('toolEdit').classList.remove('on');render()};
+$('toolZoomIn').onclick=()=>{zoom=clamp(zoom*1.15,.65,1.8);render()};$('toolZoomOut').onclick=()=>{zoom=clamp(zoom/1.15,.65,1.8);render()};
+document.addEventListener('click',e=>{const b=e.target.closest('#toggleSkeleton');if(b){showSkeleton=!showSkeleton;renderPanel();render()}const r=e.target.closest('#resetRig');if(r){current.rig=defaultRig();changed(true);toast('Skeleton reset')}const f=e.target.closest('#autoFit');if(f){current.body={height:1,width:1,head:1,arms:1,legs:1};changed(true);toast('Auto Fit applied')}const x=e.target.closest('#resetLook');if(x){const n=current.name;current=makePreset(current.base);current.name=n;changed(true);closeSave();toast('Original look restored')}});
+$('exportPng').onclick=()=>{const cv=document.createElement('canvas');cv.width=820;cv.height=1740;const c=cv.getContext('2d');c.scale(2,2);drawCharacter(c,current,{view:currentView,shadow:false});const a=document.createElement('a');a.download=(current.name||'character')+'.png';a.href=cv.toDataURL('image/png');a.click()};
+$('exportJson').onclick=()=>{const a=document.createElement('a');a.download=(current.name||'character')+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));a.click()};
+$('importJson').onclick=()=>$('jsonFile').click();$('jsonFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{current=mergePreset(JSON.parse(r.result));loadedName=current.name;dirty=true;renderPanel();render();closeSave();toast('Preset loaded')}catch(err){toast('Invalid preset')}};r.readAsText(f);e.target.value=''};
+$('uploadFlat').onclick=()=>location.href='hilao.html?panel=characters&upload=1';
+$('libraryModal').onclick=e=>{if(e.target.id==='libraryModal')e.target.classList.remove('show')};$('saveModal').onclick=e=>{if(e.target.id==='saveModal')closeSave()};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+let last=performance.now();function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(preview){phase=(phase+dt*(previewAction==='walk'?.85:previewAction==='idle'?.3:1.1))%1;render()}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+(async function boot(){buildChrome();renderPanel();render();if(editId){const r=await dbGet(editId);if(r&&r.preset){current=mergePreset(r.preset);loadedName=r.name;buildChrome();renderPanel();render()}}if(QS.get('library')==='1')openLibrary();window.__SM_MASTER={get preset(){return clone(current)},setPreset(p){current=mergePreset(p);renderPanel();render()},save:saveStudio,render:render,isReady:()=>true,get editId(){return editId},dbAll,drawCharacter,makePreset,skeletonPoints}})();
+})();
+</script>
+</body>
+</html>
