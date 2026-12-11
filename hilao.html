@@ -2394,18 +2394,6 @@ async function initAssets(){
     }
     if(a)window.__smMotionJobs.push(()=>loadCharacterMotion(a,c));
   }
-  /* Original fully modular master character: all editable cards can start here. */
-  try{
-    if(!assets.chars.has('master-character')){
-      const mm={id:'master-character',name:'Master Character',category:'Desi',tags:['Desi','Master','Latest'],builtin:false,preKeyed:true,defaultView:'front',showName:true,dadaEditable:true,charEditChar:'master',characterType:'modular-master',studioBase:'man',head:{x:.29,y:.023,w:.42,h:.245},ring:{x:.5,y:.262},eyes:{x:.345,y:.128,w:.30,h:.035},mouth:{x:.415,y:.185,w:.17,h:.035}};
-      const ma=await addCharacter(mm,'master-character.png');
-      if(ma){
-        const mv={front:'master-character.png','34front':'master-character-34front.png',side:'master-character-side.png','34back':'master-character-34back.png',back:'master-character-back.png'};
-        Object.assign(ma,{showName:true,dadaEditable:true,charEditChar:'master',characterType:'modular-master',studioBase:'man',viewSrcs:mv,views:{front:ma.canvas}});
-        await Promise.all(Object.entries(mv).map(async([vk,vs])=>{try{const im=await loadImage(vs);const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);ma.views[vk]=cv;}catch(e){}}));
-      }
-    }
-  }catch(e){console.warn('Master character load skip:',e);}
   await addBackground({id:'village',name:'Gaon ka aangan'},SOURCES.village);
 }
 window.__smStartMotion=function(){
@@ -2865,7 +2853,7 @@ function charactersPanel(){
   const hidden=project.hiddenChars||[];
   let roster=[...assets.chars.values()].filter(c=>(!HIDE_BUILTIN_CHARS||c.custom||c.builtin===false)&&(charCategory==='Hidden'?hidden.includes(c.id):(c.id==='village-kaka'?(!project._dadaHidden):!hidden.includes(c.id))));
   if(charCategory==='Latest'){
-    const order=[...project.customChars].reverse().map(c=>c.id).concat(['master-character','village-kaka'],[...DEFAULT_CHARS].reverse().map(c=>c.id));
+    const order=[...project.customChars].reverse().map(c=>c.id).concat(['village-kaka'],[...DEFAULT_CHARS].reverse().map(c=>c.id));
     roster.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
   } else {
     roster.sort((a,b)=>(a.id==='village-kaka'?-1:b.id==='village-kaka'?1:0));
@@ -2903,7 +2891,7 @@ function charactersPanel(){
       <div class="ad-views-bar" role="tablist" aria-label="${esc(c.name)} views">
         <div class="ad-vrow">${vBtn('front','FRONT')}<span class="ad-sep"></span>${vBtn('34front','3/4 FRONT')}<span class="ad-sep"></span>${vBtn('34back','3/4 BACK')}</div>
         <div class="ad-vrow ad-vrow2"><span class="ad-sep"></span>${vBtn('back','BACK')}<span class="ad-sep"></span>${vBtn('side','SIDE')}</div>
-      ${(c.custom||c.showName)?`<div style="font-size:10px;font-weight:700;color:#93c5fd;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>`:""}</div>
+      ${c.custom?`<div style="font-size:10px;font-weight:700;color:#93c5fd;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>`:""}</div>
     </div>`;
   };
   return `<div class="ad-chars-wrap">
@@ -3554,14 +3542,8 @@ function wirePanel(){
       const vk=mi.dataset.ev;
       __closeEditMenu();
       try{ const snap=snapshot(); snap.__hilaoWizardProject=1; await dbPut({id:'autosave',date:Date.now(),project:snap}); }catch(_){}
-      const editAsset=assets.chars.get(cid)||{};
-      const editChar=editAsset.charEditChar||'village-kaka';
-      if(cid==='master-character'||editAsset.characterType==='modular-master'||editChar==='master'){
-        const qp=cid==='master-character'?('base='+encodeURIComponent(editAsset.studioBase||'man')):('editId='+encodeURIComponent(cid));
-        location.href='character-studio.html?'+qp+'&view='+encodeURIComponent(vk)+'&return=hilao';
-      }else{
-        location.href='char-edit.html?char='+encodeURIComponent(editChar)+'&editId='+encodeURIComponent(cid)+'&view='+encodeURIComponent(vk)+'&return=hilao';
-      }
+      const editChar=(assets.chars.get(cid)||{}).charEditChar||'village-kaka';
+      location.href='char-edit.html?char='+encodeURIComponent(editChar)+'&editId='+encodeURIComponent(cid)+'&view='+encodeURIComponent(vk)+'&return=hilao';
     });
   });
   $$('[data-angle]').forEach(b=>b.onclick=e=>{
@@ -3682,7 +3664,7 @@ function wire(){
  wireCamBox();
  $('gutterRescue').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();setGutter(false);});
  $('rulerGutter').addEventListener('pointerdown',e=>{if(!$('timeline').classList.contains('gutter-closed'))return;e.preventDefault();e.stopPropagation();setGutter(false);});
- $('timeline').addEventListener('pointerdown',e=>{if(!$('timeline').classList.contains('gutter-closed'))return;if(window.__evtEl(e).closest('.track-icon')){e.preventDefault();e.stopPropagation();setGutter(false);}},true); $$('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));$$('.dock [data-panel]').forEach(b=>b.onclick=()=>{activePanel===b.dataset.panel?closePanel():openPanel(b.dataset.panel);});$('createCharBtn').onclick=()=>{location.href='character-studio.html?new=1&return=hilao';};$('closePanel').onclick=closePanel;$('layerMenuClose').onclick=clearLayer;$('audioClip').onclick=()=>selectLayer('audio');$('panelBackdrop').onclick=closePanel;
+ $('timeline').addEventListener('pointerdown',e=>{if(!$('timeline').classList.contains('gutter-closed'))return;if(window.__evtEl(e).closest('.track-icon')){e.preventDefault();e.stopPropagation();setGutter(false);}},true); $$('[data-panel]').forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));$$('.dock [data-panel]').forEach(b=>b.onclick=()=>{activePanel===b.dataset.panel?closePanel():openPanel(b.dataset.panel);});$('createCharBtn').onclick=()=>$('characterUpload').click();$('closePanel').onclick=closePanel;$('layerMenuClose').onclick=clearLayer;$('audioClip').onclick=()=>selectLayer('audio');$('panelBackdrop').onclick=closePanel;
  $('historyBtn').onclick=()=>openPanel('history');$('saveBtn').onclick=saveProject;$('framesBtn').onclick=()=>openPanel('frames');$('downloadBtn').onclick=()=>openPanel('download');$('projectBtn').onclick=()=>window.__hilaoOpenBackgroundFromEditor&&window.__hilaoOpenBackgroundFromEditor();$('settingsBtn').onclick=()=>openPanel('project');$('ratioChip').onclick=()=>openPanel('ratio');$('sceneSettings').onclick=()=>openPanel('scene');
  $('projectTitle').onchange=e=>{pushUndo();project.title=e.target.value||'Untitled';markDirty();};$('playBtn').onclick=togglePlay;$('prevFrame').onclick=()=>seek(currentTime-1/30);$('nextFrame').onclick=()=>seek(currentTime+1/30);$('canvasLayer').onclick=()=>openPanel('layers');$('playbackSpeed').onclick=()=>{playbackRate=playbackRate===1?1.5:playbackRate===1.5?2:.5==playbackRate?1:.5;$('playbackSpeed').textContent=playbackRate+'x';if(audioEl)audioEl.playbackRate=playbackRate;};
  $('zoomIn').onclick=()=>change(()=>current().zoom=clamp(current().zoom+.15,.4,3.5));$('zoomOut').onclick=()=>change(()=>current().zoom=clamp(current().zoom-.15,.4,3.5));$('resetView').onclick=()=>change(()=>frame('full'));document.addEventListener('fullscreenchange',resize);
@@ -3716,24 +3698,6 @@ async function __smLoadSavedCharEdits(){
     list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
     for(const rec of list){
       if(!rec||!rec.standUri) continue;
-      const isModular=rec.characterType==='modular-master'||rec.studio===true;
-      if(isModular){
-        const vSrc=Object.assign({front:rec.standUri},rec.viewUris||{});
-        const views={};
-        await Promise.all(Object.entries(vSrc).map(async([vk,vs])=>{try{const im=await loadImage(vs);const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0);views[vk]=cv;}catch(e){}}));
-        const frontCv=views.front||Object.values(views)[0];
-        if(!frontCv)continue;
-        const wFrames=(rec.walkFrames&&rec.walkFrames.length)?await loadWalkFrames(rec.walkFrames):[];
-        const walksByView={};
-        if(rec.walkFramesByView){for(const [vk,fr] of Object.entries(rec.walkFramesByView)){if(fr&&fr.length)walksByView[vk]=await loadWalkFrames(fr);}}
-        if(!walksByView.front&&wFrames.length)walksByView.front=wFrames;
-        const nm=rec.name||'Master Character';
-        const meta={id:rec.id,name:nm,category:'Desi',tags:['Desi','Master','Edited'],builtin:false,preKeyed:true,defaultView:'front',showName:true,dadaEditable:true,charEditChar:'master',characterType:'modular-master',baseChar:'master-character',studioEditable:true,
-          head:clone(rec.head||{x:.29,y:.023,w:.42,h:.245}),ring:clone(rec.ring||{x:.5,y:.262}),eyes:clone(rec.eyes||{x:.345,y:.128,w:.30,h:.035}),mouth:clone(rec.mouth||{x:.415,y:.185,w:.17,h:.035})};
-        const a={...meta,src:vSrc.front,canvas:frontCv,thumb:vSrc.front,custom:true,views,viewSrcs:vSrc,walksByView,walk:walksByView.front||wFrames};
-        assets.chars.set(a.id,a);cardViewChoice[a.id]='front';
-        continue;
-      }
       const wFrames=(rec.walkFrames&&rec.walkFrames.length)?await loadWalkFrames(rec.walkFrames):[];
       const img=await loadImage(rec.standUri);
       const cv=document.createElement('canvas'); cv.width=410; cv.height=870;
@@ -3809,7 +3773,6 @@ try{
     const stEl=document.getElementById('hilaoStart'); if(stEl) stEl.hidden=true;
     openPanel('characters');
   }
-  if(/[?&]upload=1\b/.test(location.search))setTimeout(()=>{try{openPanel('characters');$('characterUpload').click();}catch(e){}},350);
 }catch(_){}
 /* Order 60 — putla page (animations.html) se aaya character: asli layer banao
    (timeline me uski track aati hai). Sirf user ke tap par — khud se nahi. */

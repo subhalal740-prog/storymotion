@@ -35,9 +35,9 @@
   "size": 4086271
  },
  "hilao.html": {
-  "file_id": "1vxwWqktP5FbN8TsHsb6UX8GDoFoW-uIv",
-  "sha256": "9fd56e4672a3c87c3ae9eef064ccc91aa52700121ebdbad22b698242da6d61c1",
-  "size": 9900098
+  "file_id": "1vrf1bqBNXNlCdLYPbxy_yxJPqSDedNaC",
+  "sha256": "0c3dd5f17fe1bb9a4f50f84b5f2e04b8176d0dabacfcc4888a96ff973b63bc8e",
+  "size": 9896547
  },
  "posewalk.html": {
   "file_id": "1mQfd16uSZcJN8yk9LVwrT53G5gzmko6f",
@@ -80,43 +80,13 @@
   "size": 236246
  },
  "char-edit.html": {
-  "file_id": "1pAIDCRj_MYjQzm7ACWPzlQeLt4gFnSKw",
-  "sha256": "bdb688b11af3099169f61423bb40bbb34128eed584a66ddad5ad331c337b6a9b",
-  "size": 4243007
+  "file_id": "1T3Ibdoon0WgjFLOMZ4BHGU_pPGU96YJD",
+  "sha256": "4cb8682f4b6fceba9a129fec16adfd63eb513d56314c47dee8b85b96fea5103e",
+  "size": 4242631
  },
  "Indian_Wife_Real_Trace_Rig_v1.html": {
   "file_id": "1qYJ7cBn1tFK_RaKuwlsXt_zrcBHpEqa7",
   "sha256": "71ab94310866826e04a8e8e9f5711ae67614e5a81ecee489b20dccaa7ab0ae1b",
   "size": 3074208
- },
- "character-studio.html": {
-  "file_id": "1ogWgW49KEhcAyss8OCdd97bZUazwDfdl",
-  "sha256": "30c82eb76255bdc48c8f87dbaedc371aecd7ad435c103c490af36508a64f68eb",
-  "size": 67645
- },
- "master-character.png": {
-  "file_id": "1NPHmMK8_ypNw2fAK9oJp7miELeaFE9lY",
-  "sha256": "618233ea8dda378374bcd6436f4e8ef54cd0a476b4965b8e26c45c77cbd22712",
-  "size": 54110
- },
- "master-character-34front.png": {
-  "file_id": "1f8abSzgg96uSBqKE7-Y9d2_8JdNNgpAh",
-  "sha256": "82704dafa33d654f313e700b1a72d7cf3548a1a99b818d466cd752ba594bb242",
-  "size": 53246
- },
- "master-character-side.png": {
-  "file_id": "1TUiifavu0V0pwrNdNyb8vy_Iyf4a6rSa",
-  "sha256": "67687f2f8b6fca0d61a0f885daeb6ac675748d317dc52919626cdc524c31e068",
-  "size": 49440
- },
- "master-character-34back.png": {
-  "file_id": "1BBH9lbbCV68xH-nW-EwmKFnpZlQU6Fnj",
-  "sha256": "6c493e67166cf3da8cccf6961f23c0480c635bd28947ecd979ea1fd8338dcfb5",
-  "size": 54258
- },
- "master-character-back.png": {
-  "file_id": "1DW5TAikjzhDv4GDY8JBD5Fr303BJsZzk",
-  "sha256": "4af252c46e5ba3e7a669d61f90b8bfd3735edbc921e6b7003394d0a35983cd1f",
-  "size": 52007
  }
 }
